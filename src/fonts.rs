@@ -1,0 +1,105 @@
+//! Font yükleme: gömülü font varsa onu kullan, yoksa sistem fontuna düş.
+//!
+//! Depoda font ikilileri bulunmaz. Derleme makinesinde `assets/fonts/*.ttf` ya da
+//! `*.ttf.b64` varsa `build.rs` bunları derlemeye gömer (zip kurulumu böyle çalışır
+//! ve çıktı birebir aynıdır). Gömülü font yoksa çalışma anında sistem fontu
+//! kullanılır: Windows'ta Arial, Linux'ta Liberation Sans / DejaVu Sans, macOS'ta
+//! Arial — tümü Liberation Sans ile metrik uyumludur, çıktı düzeni değişmez.
+
+use std::path::PathBuf;
+use std::sync::OnceLock;
+
+#[cfg(has_embedded_fonts)]
+static EMBED_REG: &[u8] = include_bytes!(env!("PN_REG_TTF"));
+#[cfg(has_embedded_fonts)]
+static EMBED_BOLD: &[u8] = include_bytes!(env!("PN_BOLD_TTF"));
+
+static FONTS: OnceLock<(&'static [u8], &'static [u8])> = OnceLock::new();
+
+/// (regular, bold) font ikilileri; ilk çağrıda yüklenip ömür boyu saklanır.
+pub fn pair() -> (&'static [u8], &'static [u8]) {
+    *FONTS.get_or_init(|| {
+        let reg = load(false);
+        let bold = load(true);
+        (leak(reg), leak(bold))
+    })
+}
+
+fn leak(v: Vec<u8>) -> &'static [u8] {
+    Box::leak(v.into_boxed_slice())
+}
+
+#[cfg(has_embedded_fonts)]
+fn load(bold: bool) -> Vec<u8> {
+    let e: &[u8] = if bold { EMBED_BOLD } else { EMBED_REG };
+    if !e.is_empty() {
+        return e.to_vec();
+    }
+    system_bytes(bold).unwrap_or_else(|e| panic!("Font yüklenemedi: {e}"))
+}
+
+#[cfg(not(has_embedded_fonts))]
+fn load(bold: bool) -> Vec<u8> {
+    system_bytes(bold).unwrap_or_else(|e| panic!("Font yüklenemedi: {e}"))
+}
+
+/// Sistem fontu yolları (sırayla denenir).
+fn system_bytes(bold: bool) -> Result<Vec<u8>, String> {
+    let name = if bold { "LiberationSans-Bold" } else { "LiberationSans-Regular" };
+    let arial = if bold { "arialbd.ttf" } else { "arial.ttf" };
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    if let Ok(windir) = std::env::var("WINDIR") {
+        candidates.push(PathBuf::from(windir).join("Fonts").join(arial));
+    }
+    candidates.push(PathBuf::from(format!(r"C:\Windows\Fonts\{arial}")));
+    for base in [
+        "/usr/share/fonts/truetype/liberation",
+        "/usr/share/fonts/truetype/liberation2",
+        "/usr/share/fonts/TTF",
+        "/usr/share/fonts/liberation",
+    ] {
+        candidates.push(PathBuf::from(format!("{base}/{name}.ttf")));
+    }
+    candidates.push(PathBuf::from(if bold {
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    } else {
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    }));
+    candidates.push(PathBuf::from(format!(
+        "/System/Library/Fonts/Supplemental/{}",
+        if bold { "Arial Bold.ttf" } else { "Arial.ttf" }
+    )));
+    for c in &candidates {
+        if let Ok(data) = std::fs::read(c) {
+            if data.len() > 1000 {
+                return Ok(data);
+            }
+        }
+    }
+    Err(format!(
+        "sistem fontu bulunamadı (arılanan: {} …). assets/fonts altına {} koyun.",
+        candidates.first().map(|p| p.display().to_string()).unwrap_or_default(),
+        if bold { "LiberationSans-Bold.ttf" } else { "LiberationSans-Regular.ttf" }
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_fonts_loadable() {
+        let (reg, bold) = pair();
+        assert!(reg.len() > 10000, "regular font yüklendi ({})", reg.len());
+        assert!(bold.len() > 10000, "bold font yüklendi ({})", bold.len());
+        // Türkçe glifleri var mı? (ı İ ğ ş ç ö ü) — 0. indeks .notdef'tir
+        let f = fontdue::Font::from_bytes(
+            reg,
+            fontdue::FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true },
+        )
+        .expect("regular font parse");
+        for ch in ['ı', 'İ', 'ğ', 'ş', 'ç', 'ö', 'ü'] {
+            assert!(f.lookup_glyph_index(ch) != 0, "glif eksik: {ch}");
+        }
+    }
+}
