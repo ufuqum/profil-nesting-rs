@@ -12,8 +12,10 @@ parça etiketleri, teklif ve Excel çıktıları üretir. Modern, kart ve tablo
 tabanlı bir tasarım kullanır (yan menü: Parçalar / Stok Boyları / Yerleşim
 Planı / Özet / Teklif / Hakkında).
 
-**Sürüm 1.11.1** — Çift dil desteği (Türkçe / İngilizce, tam çeviri), Hakkında
-sekmesi ve GitHub üzerinden güncelleme kontrolü eklendi.
+**Sürüm 1.11.2** — Hakkında sekmesi yenilendi (profesyonel düzen: özellik
+karoları, adım ızgarası, ayar formu). Önceki sürümde çift dil desteği
+(Türkçe / İngilizce, tam çeviri) ve GitHub üzerinden güncelleme kontrolü
+eklenmişti.
 
 Depo: <https://github.com/ufuqum/profil-nesting-rs>
 
@@ -184,8 +186,10 @@ produces layout plans, cutting sheets, part labels, quotes and Excel outputs. It
 a modern, card- and table-based design (side menu: Parts / Stock Bars / Layout Plan /
 Summary / Quote / About).
 
-**Version 1.11.1** — Bilingual support (Turkish / English, fully translated UI),
-an About tab and GitHub-based update checking were added.
+**Version 1.11.2** — The About tab was redesigned (professional layout:
+feature tiles, step grid, settings form). The previous release added
+bilingual support (Turkish / English, fully translated UI), the About tab
+and GitHub-based update checking.
 
 Repository: <https://github.com/ufuqum/profil-nesting-rs>
 
