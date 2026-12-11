@@ -3195,25 +3195,197 @@ fn total_row(ui: &mut egui::Ui, cap: &str, val: &str, strong: bool, w: f32) {
 // sayfa: Hakkında
 // ============================================================================
 
-/// Hakkında sayfasındaki numaralı/maddeli satır: küçük mavi numara/rota + metin.
-fn about_row(ui: &mut egui::Ui, badge: &str, text: &str) {
-    ui.horizontal_wrapped(|ui| {
-        ui.add_sized(
-            [22.0, 16.0],
-            Label::new(RichText::new(badge).strong().size(11.0).color(theme::ACCENT)),
-        );
-        ui.label(RichText::new(text).size(12.5).color(theme::TEXT_2));
-    });
-    ui.add_space(3.0);
+/// Hakkında sayfası özellik karoları simgeleri.
+#[derive(Clone, Copy)]
+enum AboutIcon {
+    Shuffle,
+    Sliders,
+    Doc,
+    Tray,
+    Cube,
+    Globe,
 }
 
-/// Tek bir "özellik" maddesi: yeşil nokta + metin.
-fn about_bullet(ui: &mut egui::Ui, text: &str) {
-    ui.horizontal_wrapped(|ui| {
-        ui.add_sized([22.0, 16.0], Label::new(RichText::new("•").strong().size(12.0).color(theme::GREEN)));
-        ui.label(RichText::new(text).size(12.5).color(theme::TEXT_2));
+/// 20x20 koordinat uzayında karo simgesi çizer (draw_glyph ile aynı ölçek mantığı).
+fn draw_about_icon(p: &egui::Painter, g: AboutIcon, c: egui::Pos2, size: f32, col: Color32) {
+    let s = size / 20.0;
+    let x0 = c.x - size / 2.0;
+    let y0 = c.y - size / 2.0;
+    let pt = |px: f32, py: f32| egui::Pos2::new(x0 + px * s, y0 + py * s);
+    let stroke = Stroke::new(1.7 * s, col);
+    match g {
+        // parça karıştırma: çapraz iki ok
+        AboutIcon::Shuffle => {
+            p.line_segment([pt(3.0, 6.0), pt(15.5, 6.0)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(13.0, 3.0), pt(17.5, 6.0), pt(13.0, 9.0)],
+                col,
+                Stroke::NONE,
+            ));
+            p.line_segment([pt(17.0, 14.0), pt(4.5, 14.0)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(7.0, 11.0), pt(2.5, 14.0), pt(7.0, 17.0)],
+                col,
+                Stroke::NONE,
+            ));
+        }
+        // kesim ayarları: kaydırıcılar
+        AboutIcon::Sliders => {
+            p.line_segment([pt(3.0, 5.0), pt(17.0, 5.0)], stroke);
+            p.line_segment([pt(3.0, 10.0), pt(17.0, 10.0)], stroke);
+            p.line_segment([pt(3.0, 15.0), pt(17.0, 15.0)], stroke);
+            p.circle_filled(pt(12.5, 5.0), 2.6 * s, col);
+            p.circle_filled(pt(6.5, 10.0), 2.6 * s, col);
+            p.circle_filled(pt(13.5, 15.0), 2.6 * s, col);
+        }
+        // rapor / PDF sayfası
+        AboutIcon::Doc => {
+            p.line_segment([pt(5.0, 2.5), pt(11.5, 2.5)], stroke);
+            p.line_segment([pt(11.5, 2.5), pt(11.5, 6.0)], stroke);
+            p.line_segment([pt(11.5, 6.0), pt(15.0, 6.0)], stroke);
+            p.line_segment([pt(15.0, 6.0), pt(15.0, 17.5)], stroke);
+            p.line_segment([pt(15.0, 17.5), pt(5.0, 17.5)], stroke);
+            p.line_segment([pt(5.0, 17.5), pt(5.0, 2.5)], stroke);
+            p.line_segment([pt(11.5, 2.5), pt(15.0, 6.0)], stroke);
+            p.line_segment([pt(7.5, 10.5), pt(12.5, 10.5)], stroke);
+            p.line_segment([pt(7.5, 13.5), pt(12.5, 13.5)], stroke);
+        }
+        // içe aktarma: tepsiye düşen ok
+        AboutIcon::Tray => {
+            p.line_segment([pt(10.0, 3.0), pt(10.0, 11.5)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(6.5, 8.5), pt(10.0, 12.5), pt(13.5, 8.5)],
+                col,
+                Stroke::NONE,
+            ));
+            p.line_segment([pt(3.0, 13.0), pt(3.0, 17.0)], stroke);
+            p.line_segment([pt(3.0, 17.0), pt(17.0, 17.0)], stroke);
+            p.line_segment([pt(17.0, 17.0), pt(17.0, 13.0)], stroke);
+        }
+        // .pnest proje kutusu
+        AboutIcon::Cube => {
+            p.line_segment([pt(4.0, 7.0), pt(4.0, 15.5)], stroke);
+            p.line_segment([pt(4.0, 15.5), pt(12.0, 15.5)], stroke);
+            p.line_segment([pt(12.0, 15.5), pt(12.0, 7.0)], stroke);
+            p.line_segment([pt(12.0, 7.0), pt(4.0, 7.0)], stroke);
+            p.line_segment([pt(4.0, 7.0), pt(8.0, 3.5)], stroke);
+            p.line_segment([pt(8.0, 3.5), pt(16.0, 3.5)], stroke);
+            p.line_segment([pt(16.0, 3.5), pt(16.0, 12.0)], stroke);
+            p.line_segment([pt(16.0, 12.0), pt(12.0, 15.5)], stroke);
+            p.line_segment([pt(12.0, 7.0), pt(16.0, 3.5)], stroke);
+        }
+        // çift dil: küre
+        AboutIcon::Globe => {
+            p.circle_stroke(pt(10.0, 10.0), 7.5 * s, stroke);
+            p.line_segment([pt(2.5, 10.0), pt(17.5, 10.0)], stroke);
+            p.line_segment([pt(10.0, 2.5), pt(10.0, 17.5)], stroke);
+            p.line_segment([pt(4.9, 6.4), pt(15.1, 6.4)], stroke);
+            p.line_segment([pt(4.9, 13.6), pt(15.1, 13.6)], stroke);
+        }
+    }
+}
+
+/// Hakkında sayfası karosu: yumuşak zeminli, ince çerçeveli küçük kutu.
+/// `min_h` sıfırdan büyükse satırdaki karoların alt kenarları hizalanır.
+fn about_tile<R>(ui: &mut egui::Ui, min_h: f32, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    Frame::new()
+        .fill(theme::ROW_ALT)
+        .stroke(Stroke::new(1.0, theme::BORDER))
+        .corner_radius(CornerRadius::same(8))
+        .inner_margin(Margin::same(12))
+        .show(ui, |ui| {
+            if min_h > 0.0 {
+                ui.set_min_height(min_h);
+            }
+            add(ui)
+        })
+        .inner
+}
+
+/// Metnin sarıldıktan sonraki yüksekliğini ölçer (eşit yükseklikli karolar için).
+fn about_text_height(ui: &egui::Ui, text: &str, font_size: f32, wrap_w: f32) -> f32 {
+    ui.painter()
+        .layout(
+            text.to_string(),
+            FontId::proportional(font_size),
+            Color32::WHITE,
+            wrap_w,
+        )
+        .rect
+        .height()
+}
+
+/// Bir ızgara satırındaki iki karo için eşit minimum yükseklik hesaplar.
+/// 64 = karo iç kenar boşluğu (24) + simge/rozet alanı (30+10).
+fn about_tile_row_h(ui: &egui::Ui, descs: [&str; 2]) -> f32 {
+    let text_w = (ui.available_width() - 8.0) / 2.0 - 64.0;
+    let mut h = 0.0_f32;
+    for d in descs {
+        h = h.max(about_text_height(ui, d, 12.0, text_w));
+    }
+    h + 49.0 // başlık satırı (17) + aralık (8) + karo iç kenar boşlukları (24)
+}
+
+/// Yumuşak mavi simge karesi + çizilen simge.
+fn about_icon_square(ui: &mut egui::Ui, g: AboutIcon) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::splat(30.0), Sense::hover());
+    let p = ui.painter_at(rect);
+    p.rect_filled(rect, CornerRadius::same(7), theme::ACCENT_SOFT);
+    draw_about_icon(&p, g, rect.center(), 18.0, theme::ACCENT_DARK);
+}
+
+/// Adım numarası: mavi daire içinde beyaz sayı.
+fn about_num_badge(ui: &mut egui::Ui, n: &str) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::splat(24.0), Sense::hover());
+    let p = ui.painter_at(rect);
+    p.circle_filled(rect.center(), 12.0, theme::ACCENT);
+    p.text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        n,
+        FontId::proportional(12.0),
+        Color32::WHITE,
+    );
+}
+
+/// Ayar satırı: sabit genişlikte etiket sütunu + sağdaki içerik.
+fn about_setting_row<R>(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        ui.add_sized(
+            [104.0, 22.0],
+            Label::new(RichText::new(label).strong().size(13.0).color(theme::TEXT_2)),
+        );
+        add(ui)
+    })
+    .inner
+}
+
+/// Adım karosu: numara rozeti + başlık + açıklama.
+fn about_step_tile(ui: &mut egui::Ui, n: &str, title: &str, desc: &str, min_h: f32) {
+    about_tile(ui, min_h, |ui| {
+        ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+            about_num_badge(ui, n);
+            ui.add_space(10.0);
+            ui.vertical(|ui| {
+                ui.label(RichText::new(title).strong().size(13.5).color(theme::TEXT));
+                ui.label(RichText::new(desc).size(12.0).color(theme::TEXT_2));
+            });
+        });
     });
-    ui.add_space(3.0);
+}
+
+/// Özellik karosu: simge karesi + başlık + açıklama.
+fn about_feature_tile(ui: &mut egui::Ui, icon: AboutIcon, title: &str, desc: &str, min_h: f32) {
+    about_tile(ui, min_h, |ui| {
+        ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+            about_icon_square(ui, icon);
+            ui.add_space(10.0);
+            ui.vertical(|ui| {
+                ui.label(RichText::new(title).strong().size(13.5).color(theme::TEXT));
+                ui.label(RichText::new(desc).size(12.0).color(theme::TEXT_2));
+            });
+        });
+    });
 }
 
 /// Hakkında sayfası: programın ne yaptığı, nasıl kullanıldığı, dil ve güncelleme.
@@ -3225,10 +3397,12 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
         .show(ui, |ui| {
             ui.set_max_width(860.0);
 
-            // ---- başlık kartı: simge + ad + sürüm + kısa tanıtım
+            // ---- üst kart: simge + ad + sürüm rozeti + yetenek çipleri + tanıtım
             card(ui, |ui| {
-                ui.horizontal(|ui| {
-                    let (w, h, rgba) = crate::render::app_icon_rgba(28);
+                // NOT: Align::Min kullanılıyor — Align::Center, ScrollArea içinde
+                // tüm kullanılabilir yüksekliğe göre ortalar (egui 0.38 davranışı).
+                ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+                    let (w, h, rgba) = crate::render::app_icon_rgba(52);
                     if let Some(tex) = ui
                         .ctx()
                         .data_mut(|d| d.get_temp::<egui::TextureHandle>(Id::new("about_icon")))
@@ -3242,26 +3416,40 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                             Some(tex)
                         })
                     {
-                        ui.add(egui::Image::new(egui::load::SizedTexture::new(&tex, Vec2::splat(44.0))));
+                        ui.add(egui::Image::new(egui::load::SizedTexture::new(&tex, Vec2::splat(52.0))));
                     }
-                    ui.add_space(6.0);
+                    ui.add_space(14.0);
                     ui.vertical(|ui| {
                         ui.horizontal(|ui| {
-                            ui.label(RichText::new("Profil Nesting").strong().size(20.0).color(theme::TEXT));
-                            ui.label(
-                                RichText::new(crate::tfmt!("Sürüm {}", "Version {}", crate::update::CURRENT_VERSION))
-                                    .size(13.0)
-                                    .color(theme::ACCENT_DARK),
+                            ui.label(RichText::new("Profil Nesting").strong().size(21.0).color(theme::TEXT));
+                            ui.add_space(8.0);
+                            chip(
+                                ui,
+                                format!("v{}", crate::update::CURRENT_VERSION),
+                                theme::ACCENT,
+                                Color32::WHITE,
+                                true,
                             );
                         });
                         ui.label(
-                            RichText::new(crate::i18n::t(
-                                "C# ProfilNesting-CL'nin Rust (egui) portası — bir boy profil kesim planlama ve teklif",
-                            ))
-                            .size(12.5)
-                            .color(theme::MUTED),
+                            RichText::new(crate::i18n::t("Bir boy profil kesim planlama ve teklif"))
+                                .size(13.0)
+                                .color(theme::MUTED),
                         );
                     });
+                });
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    chip(ui, "Rust · egui", theme::NEUTRAL, theme::TEXT_2, false);
+                    chip(
+                        ui,
+                        crate::i18n::t("C# ProfilNesting-CL portu"),
+                        theme::ACCENT_SOFT,
+                        theme::ACCENT_DARK,
+                        false,
+                    );
+                    chip(ui, crate::i18n::t(".pnest uyumlu"), theme::AMBER_SOFT, theme::AMBER, false);
+                    chip(ui, crate::i18n::t("MIT Lisansı"), theme::GREEN_SOFT, theme::GREEN, false);
                 });
                 ui.add_space(8.0);
                 hairline(ui);
@@ -3277,129 +3465,196 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                     .color(theme::TEXT_2),
                 );
             });
-            ui.add_space(10.0);
+            ui.add_space(12.0);
 
-            // ---- nasıl kullanılır
+            // ---- nasıl kullanılır: dört adım, iki sütunlu ızgara
             card(ui, |ui| {
-                ui.label(
-                    RichText::new(crate::i18n::t("Nasıl kullanılır?"))
-                        .strong()
-                        .size(14.5)
-                        .color(theme::TEXT),
-                );
-                ui.add_space(6.0);
-                about_row(
+                card_head(
                     ui,
-                    "1",
-                    &crate::i18n::t(
-                        "Parçalar sayfasına kesilecek parçaları girin. Tek satırda \"Ad Boy Adet\" (ör. Kapak 850 6) \
-                         ya da \"Boy x Adet\" (ör. 1200x4) yazıp Enter'a basabilirsiniz; Toplu giriş ile çok satırı \
-                         tek seferde yapıştırabilirsiniz.",
+                    crate::i18n::t("Nasıl kullanılır?"),
+                    crate::i18n::t("Parça girişinden teklif PDF'ine dört adım"),
+                    |_ui| {},
+                );
+                let steps: [(String, String, String); 4] = [
+                    (
+                        "1".into(),
+                        crate::i18n::t("Parçaları girin"),
+                        crate::i18n::t(
+                            "Parçalar sayfasına kesilecek parçaları girin. Tek satırda \"Ad Boy Adet\" (ör. Kapak 850 6) \
+                             ya da \"Boy x Adet\" (ör. 1200x4) yazıp Enter'a basabilirsiniz; Toplu giriş ile çok satırı \
+                             tek seferde yapıştırabilirsiniz.",
+                        ),
                     ),
-                );
-                about_row(
-                    ui,
-                    "2",
-                    &crate::i18n::t(
-                        "Sağdaki Kesim ayarları bölmesinden kerf (testere payı), baş/son kırpma, stok boyu ve üretim \
-                         adedini (set) belirleyin. Bu değerler tüm hesaplamayı etkiler.",
+                    (
+                        "2".into(),
+                        crate::i18n::t("Kesim ayarlarını yapın"),
+                        crate::i18n::t(
+                            "Sağdaki Kesim ayarları bölmesinden kerf (testere payı), baş/son kırpma, stok boyu ve üretim \
+                             adedini (set) belirleyin. Bu değerler tüm hesaplamayı etkiler.",
+                        ),
                     ),
-                );
-                about_row(
-                    ui,
-                    "3",
-                    &crate::i18n::t(
-                        "HESAPLA düğmesiyle (F5) yerleşimi hesaplayın. Yerleşim Planı sayfasında çubuk çubuk kesim \
-                         planını (renkli parçalar, kırmızı kerf payları, kalan parçalar), Özet sayfasında grup bazında \
-                         adet / fire / ağırlık tablolarını görürsünüz.",
+                    (
+                        "3".into(),
+                        crate::i18n::t("Hesaplamayı çalıştırın"),
+                        crate::i18n::t(
+                            "HESAPLA düğmesiyle (F5) yerleşimi hesaplayın. Yerleşim Planı sayfasında çubuk çubuk kesim \
+                             planını (renkli parçalar, kırmızı kerf payları, kalan parçalar), Özet sayfasında grup bazında \
+                             adet / fire / ağırlık tablolarını görürsünüz.",
+                        ),
                     ),
-                );
-                about_row(
-                    ui,
-                    "4",
-                    &crate::i18n::t(
-                        "Teklif sayfasında malzeme fiyatlarını (fiyat/m) ve kesim birim fiyatını girin; iskonto, KDV, \
-                         tevkifat ve yuvarlamayla teklifi tamamlayıp PDF olarak kaydedin. Toplam ücreti elle yazarsanız \
-                         birim fiyatlar yazdığınız tutara göre otomatik ayarlanır.",
+                    (
+                        "4".into(),
+                        crate::i18n::t("Teklifi tamamlayın"),
+                        crate::i18n::t(
+                            "Teklif sayfasında malzeme fiyatlarını (fiyat/m) ve kesim birim fiyatını girin; iskonto, KDV, \
+                             tevkifat ve yuvarlamayla teklifi tamamlayıp PDF olarak kaydedin. Toplam ücreti elle yazarsanız \
+                             birim fiyatlar yazdığınız tutara göre otomatik ayarlanır.",
+                        ),
                     ),
-                );
-            });
-            ui.add_space(10.0);
-
-            // ---- öne çıkanlar
-            card(ui, |ui| {
-                ui.label(
-                    RichText::new(crate::i18n::t("Öne çıkanlar"))
-                        .strong()
-                        .size(14.5)
-                        .color(theme::TEXT),
-                );
-                ui.add_space(6.0);
-                for s in [
-                    crate::i18n::t("Gelişmiş optimizasyon: parçaları çubuklar arasında karıştırarak fireyi azaltır; aynı kesim planları tek satırda birleştirilir."),
-                    crate::i18n::t("Kerf payı, baş/son kırpma, üretim adedi (set) ve parça bazlı kontroller; yerleşemeyen parçalar ayrıca bildirilir."),
-                    crate::i18n::t("Teklif PDF'i, kesim föyü, parça etiketleri, Excel raporu ve CSV listesi; yerleşim planı PNG olarak kaydedilir ya da panoya kopyalanır."),
-                    crate::i18n::t("CSV ve Excel (.xlsx) içe aktarma; geri al / yinele (Ctrl+Z / Ctrl+Y); çalışma sırasında otomatik kayıt ve çökme kurtarma."),
-                    crate::i18n::t(".pnest proje dosyaları — C# ProfilNesting-CL ile kaydedilen eski dosyalar aynen açılır."),
-                    crate::i18n::t("Türkçe / İngilizce arayüz; GitHub üzerinden güncelleme kontrolü (yeni sürüm otomatik bildirilir)."),
-                ] {
-                    about_bullet(ui, &s);
+                ];
+                for pair in steps.chunks(2) {
+                    let min_h = about_tile_row_h(
+                        ui,
+                        [&pair[0].2, &pair[1].2],
+                    );
+                    ui.columns(2, |cols| {
+                        for (i, (n, title, desc)) in pair.iter().enumerate() {
+                            about_step_tile(&mut cols[i], n, title, desc, min_h);
+                        }
+                    });
+                    ui.add_space(2.0);
                 }
             });
-            ui.add_space(10.0);
+            ui.add_space(12.0);
 
-            // ---- ayarlar: dil + güncelleme + GitHub
+            // ---- öne çıkanlar: altı özellik karosu, iki sütunlu ızgara
             card(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new(crate::i18n::t("Dil")).size(13.0).color(theme::TEXT));
-                    if ui.selectable_label(!crate::i18n::is_en(), "Türkçe").clicked() {
+                card_head(
+                    ui,
+                    crate::i18n::t("Öne çıkanlar"),
+                    crate::i18n::t("Programın öne çıkan yetenekleri"),
+                    |_ui| {},
+                );
+                let feats: [(AboutIcon, String, String); 6] = [
+                    (
+                        AboutIcon::Shuffle,
+                        crate::i18n::t("Gelişmiş optimizasyon"),
+                        crate::i18n::t("Parçaları çubuklar arasında karıştırarak fireyi azaltır; aynı kesim planları tek satırda birleştirilir."),
+                    ),
+                    (
+                        AboutIcon::Sliders,
+                        crate::i18n::t("Hassas kesim ayarları"),
+                        crate::i18n::t(
+                            "Kerf payı, baş/son kırpma, üretim adedi (set) ve parça bazlı kontroller; yerleşemeyen parçalar ayrıca bildirilir.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Doc,
+                        crate::i18n::t("Kapsamlı çıktılar"),
+                        crate::i18n::t(
+                            "Teklif PDF'i, kesim föyü, parça etiketleri, Excel raporu ve CSV listesi; yerleşim planı PNG olarak kaydedilir ya da panoya kopyalanır.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Tray,
+                        crate::i18n::t("İçe aktarma ve güvenlik"),
+                        crate::i18n::t(
+                            "CSV ve Excel (.xlsx) içe aktarma; geri al / yinele (Ctrl+Z / Ctrl+Y); çalışma sırasında otomatik kayıt ve çökme kurtarma.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Cube,
+                        crate::i18n::t(".pnest uyumluluğu"),
+                        crate::i18n::t(
+                            ".pnest proje dosyaları — C# ProfilNesting-CL ile kaydedilen eski dosyalar aynen açılır.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Globe,
+                        crate::i18n::t("Çift dil ve güncelleme"),
+                        crate::i18n::t(
+                            "Türkçe / İngilizce arayüz; GitHub üzerinden güncelleme kontrolü (yeni sürüm otomatik bildirilir).",
+                        ),
+                    ),
+                ];
+                for pair in feats.chunks(2) {
+                    let min_h = about_tile_row_h(ui, [&pair[0].2, &pair[1].2]);
+                    ui.columns(2, |cols| {
+                        for (i, (icon, title, desc)) in pair.iter().enumerate() {
+                            about_feature_tile(&mut cols[i], *icon, title, desc, min_h);
+                        }
+                    });
+                    ui.add_space(2.0);
+                }
+            });
+            ui.add_space(12.0);
+
+            // ---- ayarlar ve bağlantılar: form düzeni (etiket + içerik)
+            card(ui, |ui| {
+                card_head(
+                    ui,
+                    crate::i18n::t("Ayarlar ve bağlantılar"),
+                    crate::i18n::t("Dil, güncelleme ve lisans"),
+                    |_ui| {},
+                );
+                about_setting_row(ui, &crate::i18n::t("Dil"), |ui| {
+                    if btn_toggle(ui, "Türkçe", !crate::i18n::is_en()).clicked() {
                         crate::i18n::set_lang(crate::i18n::Lang::Tr);
                     }
-                    if ui.selectable_label(crate::i18n::is_en(), "English").clicked() {
+                    if btn_toggle(ui, "English", crate::i18n::is_en()).clicked() {
                         crate::i18n::set_lang(crate::i18n::Lang::En);
                     }
                 });
-                ui.add_space(4.0);
+                ui.add_space(6.0);
                 hairline(ui);
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new(crate::i18n::t("Güncelleme")).size(13.0).color(theme::TEXT));
-                    if btn(ui, &crate::i18n::t("Kontrol et")).clicked() && !app.update_checking {
-                        app.update_rx = Some(crate::update::spawn_check());
-                        app.update_checking = true;
-                    }
-                    if app.update_checking {
-                        ui.spinner();
-                    }
-                    match &app.update_result {
-                        None => {
-                            ui.label(RichText::new(crate::i18n::t("Henüz kontrol edilmedi")).size(12.0).color(theme::MUTED));
+                about_setting_row(ui, &crate::i18n::t("Güncelleme"), |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        if btn(ui, &crate::i18n::t("Kontrol et")).clicked() && !app.update_checking {
+                            app.update_rx = Some(crate::update::spawn_check());
+                            app.update_checking = true;
                         }
-                        Some(Err(e)) => {
-                            ui.label(
-                                RichText::new(crate::tfmt!("Kontrol edilemedi: {}", "Check failed: {}", e))
-                                    .size(12.0)
-                                    .color(theme::MUTED),
-                            );
+                        if app.update_checking {
+                            ui.spinner();
                         }
-                        Some(Ok(info)) => {
-                            if crate::update::is_newer(&info.tag, crate::update::CURRENT_VERSION) {
+                        match &app.update_result {
+                            None => {
                                 ui.label(
-                                    RichText::new(crate::tfmt!(
-                                        "Yeni sürüm var: {} (kurulu: {})",
-                                        "New version available: {} (installed: {})",
-                                        info.tag,
-                                        crate::update::CURRENT_VERSION
-                                    ))
-                                    .size(12.5)
-                                    .strong()
-                                    .color(theme::ACCENT),
+                                    RichText::new(crate::i18n::t("Henüz kontrol edilmedi"))
+                                        .size(12.0)
+                                        .color(theme::MUTED),
                                 );
-                            } else {
-                                ui.label(RichText::new(crate::i18n::t("Uygulama güncel")).size(12.0).color(theme::MUTED));
+                            }
+                            Some(Err(e)) => {
+                                ui.label(
+                                    RichText::new(crate::tfmt!("Kontrol edilemedi: {}", "Check failed: {}", e))
+                                        .size(12.0)
+                                        .color(theme::MUTED),
+                                );
+                            }
+                            Some(Ok(info)) => {
+                                if crate::update::is_newer(&info.tag, crate::update::CURRENT_VERSION) {
+                                    ui.label(
+                                        RichText::new(crate::tfmt!(
+                                            "Yeni sürüm var: {} (kurulu: {})",
+                                            "New version available: {} (installed: {})",
+                                            info.tag,
+                                            crate::update::CURRENT_VERSION
+                                        ))
+                                        .size(12.5)
+                                        .strong()
+                                        .color(theme::ACCENT),
+                                    );
+                                } else {
+                                    ui.label(
+                                        RichText::new(crate::i18n::t("Uygulama güncel"))
+                                            .size(12.0)
+                                            .color(theme::MUTED),
+                                    );
+                                }
                             }
                         }
-                    }
+                    });
                 });
                 ui.add_space(4.0);
                 ui.label(
@@ -3413,7 +3668,7 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(6.0);
                 hairline(ui);
                 ui.add_space(6.0);
-                ui.horizontal(|ui| {
+                about_setting_row(ui, &crate::i18n::t("Bağlantılar"), |ui| {
                     if btn(ui, &crate::i18n::t("GitHub deposunu aç")).clicked() {
                         crate::update::open_url(crate::i18n::REPO_URL);
                     }
@@ -3421,7 +3676,6 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                         crate::update::open_url(crate::i18n::RELEASES_URL);
                     }
                 });
-                ui.label(RichText::new(crate::i18n::REPO_URL).size(11.5).color(theme::MUTED));
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(crate::tfmt!(
@@ -3431,6 +3685,21 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                          %APPDATA%\\ProfilNesting (the same folder as the C# version)."
                     ))
                     .size(11.5)
+                    .color(theme::FAINT),
+                );
+            });
+
+            // ---- alt bilgi
+            ui.add_space(16.0);
+            ui.vertical_centered(|ui| {
+                ui.label(
+                    RichText::new(crate::tfmt!(
+                        "Profil Nesting v{} · {}",
+                        "Profil Nesting v{} · {}",
+                        crate::update::CURRENT_VERSION,
+                        crate::i18n::REPO_URL
+                    ))
+                    .size(11.0)
                     .color(theme::FAINT),
                 );
             });
