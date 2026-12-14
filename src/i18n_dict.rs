@@ -11,11 +11,33 @@ pub static DICT: &[(&str, &str)] = &[
     ("   —  profil cinsi boş!", "   —  empty profile type!"),
     (" (net parça boyu)", "   (net part length)"),
     (" ({} Boy Profil, {} mm)", " ({} stock bars, {} mm)"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("(yok)", "(none)"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("+ Ekle", "+ Add"),
     ("+ Kalem ekle", "+ Add item"),
     ("+ Satır ekle", "+ Add row"),
     (", {skipped} satır anlaşılamadı/atlandı.", ", {skipped} rows skipped/unparsed."),
     (", {skipped} satır dolu olduğu için atlandı", ", {skipped} rows skipped because kg/m was already filled"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    (".pnest proje dosyaları — C# ProfilNesting-CL ile kaydedilen eski dosyalar aynen açılır.", ".pnest project files — old files saved with the C# ProfilNesting-CL open unchanged."),
+    (".pnest uyumlu", ".pnest compatible"),
+    (".pnest uyumluluğu", ".pnest compatibility"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("ADET", "QTY"),
     ("Adet", "Qty"),
     ("Adetleri çarp", "Multiply quantities"),
@@ -26,6 +48,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Araçlar", "Tools"),
     ("Asgari kesim ücreti", "Minimum cutting charge"),
     ("Asgari kesim ücreti farkı", "Minimum cutting charge difference"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Ayarlar ve bağlantılar", "Settings and links"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Aynı parça", "Duplicate part"),
     ("Aynı plan adedi", "Bars with same plan"),
     ("AÇIKLAMA", "DESCRIPTION"),
@@ -36,8 +68,26 @@ pub static DICT: &[(&str, &str)] = &[
     ("BAŞ KIRPMA (mm)", "HEAD TRIM (mm)"),
     ("BOY (mm)", "LENGTH (mm)"),
     ("BOY PROFİL", "STOCK BAR"),
+<<<<<<< HEAD
     ("Baş kırpma: {} mm", "Head trim: {} mm"),
     ("Baş/son kırpma", "Head/tail trim"),
+=======
+<<<<<<< HEAD
+    ("Baş kırpma: {} mm", "Head trim: {} mm"),
+    ("Baş/son kırpma", "Head/tail trim"),
+=======
+<<<<<<< HEAD
+    ("Baş kırpma: {} mm", "Head trim: {} mm"),
+    ("Baş/son kırpma", "Head/tail trim"),
+=======
+    ("Bağlantılar", "Links"),
+    ("Baş kırpma: {} mm", "Head trim: {} mm"),
+    ("Baş/son kırpma", "Head/tail trim"),
+    ("Bir boy profil kesim planlama ve teklif", "1D profile cutting plans and quoting"),
+    ("Birim", "Unit"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Birim Fiyat", "Unit Price"),
     ("Birim fiyatlarla otomatik hesaplanır", "Calculated automatically from unit prices"),
     ("Birleştir", "Merge"),
@@ -58,13 +108,44 @@ pub static DICT: &[(&str, &str)] = &[
     ("BÖLÜM", "SECTION"),
     ("BİRİM", "UNIT"),
     ("BİRİM FİYAT", "UNIT PRICE"),
+<<<<<<< HEAD
     ("C# ProfilNesting-CL'nin Rust (egui) portası — bir boy profil kesim planlama ve teklif", "Rust (egui) port of the C# ProfilNesting-CL — 1D profile cutting optimization and quoting"),
     ("CSV içe aktar", "Import CSV"),
     ("CSV içe aktar...", "Import CSV..."),
+=======
+<<<<<<< HEAD
+    ("C# ProfilNesting-CL'nin Rust (egui) portası — bir boy profil kesim planlama ve teklif", "Rust (egui) port of the C# ProfilNesting-CL — 1D profile cutting optimization and quoting"),
+    ("CSV içe aktar", "Import CSV"),
+    ("CSV içe aktar...", "Import CSV..."),
+=======
+<<<<<<< HEAD
+    ("C# ProfilNesting-CL'nin Rust (egui) portası — bir boy profil kesim planlama ve teklif", "Rust (egui) port of the C# ProfilNesting-CL — 1D profile cutting optimization and quoting"),
+    ("CSV içe aktar", "Import CSV"),
+    ("CSV içe aktar...", "Import CSV..."),
+=======
+    ("C# ProfilNesting-CL portu", "C# ProfilNesting-CL port"),
+    ("C# ProfilNesting-CL'nin Rust (egui) portası — bir boy profil kesim planlama ve teklif", "Rust (egui) port of the C# ProfilNesting-CL — 1D profile cutting optimization and quoting"),
+    ("CSV içe aktar", "Import CSV"),
+    ("CSV içe aktar...", "Import CSV..."),
+    ("CSV ve Excel (.xlsx) içe aktarma; geri al / yinele (Ctrl+Z / Ctrl+Y); çalışma sırasında otomatik kayıt ve çökme kurtarma.", "CSV and Excel (.xlsx) import; undo / redo (Ctrl+Z / Ctrl+Y); autosave while working and crash recovery."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("CSV yazıldı.", "CSV written."),
     ("CİNS", "TYPE"),
     ("Değiştirilecek bir alan işaretlenmedi.", "No field was checked for the bulk edit."),
     ("Dil", "Language"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Dil, güncelleme ve lisans", "Language, updates and license"),
+    ("Dosya", "File"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Dosya açılamadı: {e}", "Could not open the file: {e}"),
     ("Dışa Aktar", "Export"),
     ("E-posta: {}", "E-mail: {}"),
@@ -101,12 +182,40 @@ pub static DICT: &[(&str, &str)] = &[
     ("Firma adı", "Company name"),
     ("Firma ve müşteri bilgileri", "Company and customer info"),
     ("Fiyat (TL/m)", "Price (/m)"),
+<<<<<<< HEAD
     ("FİRMA VE MÜŞTERİ", "COMPANY & CUSTOMER"),
     ("FİRMAM", "COMPANY"),
+=======
+<<<<<<< HEAD
+    ("FİRMA VE MÜŞTERİ", "COMPANY & CUSTOMER"),
+    ("FİRMAM", "COMPANY"),
+=======
+<<<<<<< HEAD
+    ("FİRMA VE MÜŞTERİ", "COMPANY & CUSTOMER"),
+    ("FİRMAM", "COMPANY"),
+=======
+    ("Fiyat/m teklifin para birimindedir; girilmezse eski proje dosyasındaki stok fiyatı kullanılır.", "Price/m is in the quote currency; if left empty, the stock price from an older project file is used."),
+    ("Fiyatlara KDV dahil değildir. Kesim ölçüleri müşteri tarafından verilen liste / çizime göre yapılır. Teslim süresi sipariş onayından itibaren başlar.", "Prices exclude VAT. Cutting dimensions follow the list / drawing provided by the customer. Delivery time starts from order confirmation."),
+    ("FİRMA VE MÜŞTERİ", "COMPANY & CUSTOMER"),
+    ("FİRMAM", "COMPANY"),
+    ("FİYAT/M", "PRICE/M"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("FİYAT/M (TL)", "PRICE/M"),
     ("GENEL TOPLAM", "GRAND TOTAL"),
     ("GENEL ÖZET", "GENERAL SUMMARY"),
     ("Gelişmiş optimizasyon", "Advanced optimization"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Gelişmiş optimizasyon: parçaları çubuklar arasında karıştırarak fireyi azaltır; aynı kesim planları tek satırda birleştirilir.", "Advanced optimization: shuffles parts across bars to reduce waste; identical cutting plans are merged into a single row."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Genel toplamı yuvarla (adım, 0 = kapalı)", "Round grand total (step, 0 = off)"),
     ("Geri al", "Undo"),
     ("Geri alınacak işlem yok.", "Nothing to undo."),
@@ -127,7 +236,24 @@ pub static DICT: &[(&str, &str)] = &[
     ("Görsel kaydedilemedi: {e}", "Could not save the image: {e}"),
     ("Görsel oluşturulamadı.", "Could not generate the image."),
     ("Güncelleme", "Update"),
+<<<<<<< HEAD
     ("Hakkında", "About"),
+=======
+<<<<<<< HEAD
+    ("Hakkında", "About"),
+=======
+<<<<<<< HEAD
+    ("Hakkında", "About"),
+=======
+    ("Güncelleme kontrolü GitHub Releases üzerinden yapılır; program sizin adınıza hiçbir şey yüklemez, yalnızca yeni sürümü bildirir.", "Update checks use GitHub Releases; the program installs nothing on your behalf, it only announces new versions."),
+    ("HESAPLA", "CALCULATE"),
+    ("HESAPLA düğmesiyle (F5) yerleşimi hesaplayın. Yerleşim Planı sayfasında çubuk çubuk kesim planını (renkli parçalar, kırmızı kerf payları, kalan parçalar), Özet sayfasında grup bazında adet / fire / ağırlık tablolarını görürsünüz.", "Press HESAPLA (F5) to nest. The Nesting Plan page shows the bar-by-bar cutting plan (colored parts, red kerf gaps, remainders); the Summary page shows per-group quantity / waste / weight tables."),
+    ("Hakkında", "About"),
+    ("Hassas kesim ayarları", "Fine-grained cutting controls"),
+    ("Hata", "Error"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Hayır", "No"),
     ("Hayır: ayrı satır", "No: separate row"),
     ("Hazır", "Ready"),
@@ -146,6 +272,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Henüz parça eklenmedi", "No parts yet"),
     ("Her satır bir profil cinsi + kalınlık grubudur.", "Each row is a profile type + thickness group."),
     ("Her çubuk bir stok boyudur; renkli dikdörtgenler parçaları, kırmızı aralık kerf payını gösterir.", "Each bar is one stock length; colored rectangles are parts, red gaps show kerf allowance."),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Hesaplamayı çalıştırın", "Run the calculation"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Hesaplanacak parça yok. Profil cinsi, kalınlık, boy ve adet değerlerini kontrol edin.", "No parts to calculate. Check profile type, thickness, length and quantity."),
     ("Hesaplananı kullan", "Use calculated"),
     ("KALINLIK", "THICKNESS"),
@@ -168,11 +304,35 @@ pub static DICT: &[(&str, &str)] = &[
     ("Kalınlık (mm)", "Thickness (mm)"),
     ("Kalınlığı değiştir (mm)", "Change thickness (mm)"),
     ("Kapat", "Close"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Kapsamlı çıktılar", "Comprehensive outputs"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Kaydedildi: {}", "Saved: {}"),
     ("Kaydedilemedi: {e}", "Could not save: {e}"),
     ("Kaydedilmemiş değişiklik", "Unsaved changes"),
     ("Kaydedilmemiş değişiklikler var. Kaydedilsin mi?", "There are unsaved changes. Save them?"),
+<<<<<<< HEAD
     ("Kerf payı", "Kerf allowance"),
+=======
+<<<<<<< HEAD
+    ("Kerf payı", "Kerf allowance"),
+=======
+<<<<<<< HEAD
+    ("Kerf payı", "Kerf allowance"),
+=======
+    ("Kaydet", "Save"),
+    ("Kerf payı", "Kerf allowance"),
+    ("Kerf payı, baş/son kırpma, üretim adedi (set) ve parça bazlı kontroller; yerleşemeyen parçalar ayrıca bildirilir.", "Kerf allowance, start/end trim, production quantity (set) and per-part checks; parts that do not fit are reported separately."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Kerf: {} mm      Baş kırpma: {} mm      Son kırpma: {} mm", "Kerf: {} mm      Head trim: {} mm      Tail trim: {} mm"),
     ("Kerf: {} mm    Baş kırpma: {} mm    Son kırpma: {} mm{}", "Kerf: {} mm    Head trim: {} mm    Tail trim: {} mm{}"),
     ("Kesilen parça sayısı", "Cut part count"),
@@ -180,6 +340,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Kesim Föyü", "Cutting Sheet"),
     ("Kesim Planı", "Cutting Plan"),
     ("Kesim ayarları", "Cutting settings"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Kesim ayarlarını yapın", "Set cutting options"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Kesim föyü (PDF)", "Cutting sheet (PDF)"),
     ("Kesim föyü kaydet", "Save cutting sheet"),
     ("Kesim föyü oluşturulamadı: {e}", "Could not create the cutting sheet: {e}"),
@@ -202,10 +372,30 @@ pub static DICT: &[(&str, &str)] = &[
     ("Listeye ekle", "Add to list"),
     ("Logo dosyası (PNG / JPG)", "Logo file (PNG / JPG)"),
     ("Logo seç", "Choose logo"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("MALZEME FİYATLARI", "MATERIAL PRICES"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("MALZEME MALİYETİ", "MATERIAL COST"),
     ("MALZEME TEDARİKİ", "MATERIAL SUPPLY"),
     ("MALZEME ÜCRETİ", "MATERIAL CHARGE"),
     ("MALİYET VE AĞIRLIK ÖZETİ", "COST & WEIGHT SUMMARY"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("MIT Lisansı", "MIT License"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Malzeme (TL)", "Material"),
     ("Malzeme firmamız tarafından temin edilecektir.", "Material will be supplied by our company."),
     ("Malzeme maliyeti (TL)", "Material cost"),
@@ -221,14 +411,41 @@ pub static DICT: &[(&str, &str)] = &[
     ("Malzemeyi müşteri temin eder (yalnızca kesim)", "Material supplied by the customer (cutting only)"),
     ("Metre başına (parça boyu)", "Per meter (part length)"),
     ("Mevcut liste silinip yerine yazılsın mı?\n(Evet = sil, Hayır = listenin sonuna ekle)", "Replace the current list?\n(Yes = replace, No = append to the end)"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Miktar", "Qty"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("MÜŞTERİ VE İŞ", "CUSTOMER & JOB"),
     ("Müşteri Onayı (Kaşe / İmza)", "Customer Approval (Stamp / Signature)"),
     ("Müşteri adı", "Customer name"),
     ("Müşteri: {}", "Customer: {}"),
     ("MİKTAR", "QTY"),
     ("Nakliye, kaynak, boya, montaj gibi kalemler teklife eklenir ve ara toplama dahil edilir.", "Items like shipping, welding, painting and assembly are added to the quote and included in the subtotal."),
+<<<<<<< HEAD
     ("Nesting projesi (*.pnest)", "Nesting project (*.pnest)"),
     ("Not (raporlarda görünür)", "Note (shown on reports)"),
+=======
+<<<<<<< HEAD
+    ("Nesting projesi (*.pnest)", "Nesting project (*.pnest)"),
+    ("Not (raporlarda görünür)", "Note (shown on reports)"),
+=======
+<<<<<<< HEAD
+    ("Nesting projesi (*.pnest)", "Nesting project (*.pnest)"),
+    ("Not (raporlarda görünür)", "Note (shown on reports)"),
+=======
+    ("Nasıl kullanılır?", "How does it work?"),
+    ("Nesting projesi (*.pnest)", "Nesting project (*.pnest)"),
+    ("Not (raporlarda görünür)", "Note (shown on reports)"),
+    ("Notlar", "Notes"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("ORTALAMA FIRE", "AVG WASTE"),
     ("PARÇA", "PART"),
     ("PARÇA ADI", "PART NAME"),
@@ -238,12 +455,32 @@ pub static DICT: &[(&str, &str)] = &[
     ("PDF oluşturulamadı: {e}", "Could not create PDF: {e}"),
     ("PDF oluşturuldu: {}", "PDF created: {}"),
     ("PNG olarak kaydet", "Save as PNG"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("PROFİL", "PROFILE"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("PROFİL CİNSİ", "PROFILE TYPE"),
     ("Panoda metin yok.", "No text in the clipboard."),
     ("Panoya erişilemedi.", "Could not access the clipboard."),
     ("Panoya kopyala", "Copy to clipboard"),
     ("Panoya kopyalanamadı.", "Could not copy to the clipboard."),
     ("Para birimi", "Currency"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Parça", "Part"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Parça Etiketleri", "Part Labels"),
     ("Parça Listesi", "Part List"),
     ("Parça adedi", "Parts"),
@@ -252,15 +489,51 @@ pub static DICT: &[(&str, &str)] = &[
     ("Parça dökümü:", "Part breakdown:"),
     ("Parça etiketleri (PDF)", "Part labels (PDF)"),
     ("Parça etiketleri kaydet", "Save part labels"),
+<<<<<<< HEAD
     ("Parça girişi", "Part entry"),
+=======
+<<<<<<< HEAD
+    ("Parça girişi", "Part entry"),
+=======
+<<<<<<< HEAD
+    ("Parça girişi", "Part entry"),
+=======
+    ("Parça girince profil grupları burada listelenir.", "Profile groups are listed here once parts are entered."),
+    ("Parça girişi", "Part entry"),
+    ("Parça girişinden teklif PDF'ine dört adım", "Four steps from part entry to quote PDF"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Parça listesi", "Part list"),
     ("Parça listesi (CSV)", "Part list (CSV)"),
     ("Parça listesini kaydet", "Save part list"),
     ("Parça toplamı (mm)", "Parts total (mm)"),
     ("Parçalar", "Parts"),
+<<<<<<< HEAD
     ("Parçaları girin, kerf ve stok boylarını ayarlayın", "Enter parts, set kerf and stock lengths"),
     ("Parçaları girip HESAPLA'ya basın (F5)", "Enter parts and press CALCULATE (F5)"),
     ("Parçaları girip üstteki HESAPLA düğmesine basın (F5)", "Enter parts and press the CALCULATE button above (F5)"),
+=======
+<<<<<<< HEAD
+    ("Parçaları girin, kerf ve stok boylarını ayarlayın", "Enter parts, set kerf and stock lengths"),
+    ("Parçaları girip HESAPLA'ya basın (F5)", "Enter parts and press CALCULATE (F5)"),
+    ("Parçaları girip üstteki HESAPLA düğmesine basın (F5)", "Enter parts and press the CALCULATE button above (F5)"),
+=======
+<<<<<<< HEAD
+    ("Parçaları girin, kerf ve stok boylarını ayarlayın", "Enter parts, set kerf and stock lengths"),
+    ("Parçaları girip HESAPLA'ya basın (F5)", "Enter parts and press CALCULATE (F5)"),
+    ("Parçaları girip üstteki HESAPLA düğmesine basın (F5)", "Enter parts and press the CALCULATE button above (F5)"),
+=======
+    ("Parçalar sayfasına kesilecek parçaları girin. Tek satırda \"Ad Boy Adet\" (ör. Kapak 850 6) ya da \"Boy x Adet\" (ör. 1200x4) yazıp Enter'a basabilirsiniz; Toplu giriş ile çok satırı tek seferde yapıştırabilirsiniz.", "Enter the parts on the Parts page. In a single row type \"Name Length Qty\" (e.g. Cover 850 6) or \"Length x Qty\" (e.g. 1200x4) and press Enter; use Bulk entry to paste many rows at once."),
+    ("Parçaları girin", "Enter your parts"),
+    ("Parçaları girin, kerf ve kesim ayarlarını yapın", "Enter parts and set kerf and cutting options"),
+    ("Parçaları girin, kerf ve stok boylarını ayarlayın", "Enter parts, set kerf and stock lengths"),
+    ("Parçaları girip HESAPLA'ya basın (F5)", "Enter parts and press CALCULATE (F5)"),
+    ("Parçaları girip üstteki HESAPLA düğmesine basın (F5)", "Enter parts and press the CALCULATE button above (F5)"),
+    ("Parçaları çubuklar arasında karıştırarak fireyi azaltır; aynı kesim planları tek satırda birleştirilir.", "Shuffles parts across bars to reduce waste; identical cutting plans are merged into a single row."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Paslanmaz çelik (7,93 g/cm³)", "Stainless steel (7.93 g/cm³)"),
     ("Plan görseli (PNG)", "Plan image (PNG)"),
     ("Plan görseli kaydedildi: {}", "Plan image saved: {}"),
@@ -268,12 +541,34 @@ pub static DICT: &[(&str, &str)] = &[
     ("Plan görseli panoya kopyalandı.", "Plan image copied to the clipboard."),
     ("Plan görselini panoya kopyala", "Copy plan image to clipboard"),
     ("Profil Kesim Planı", "Profile Cutting Plan"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Profil Nesting – Kesim Planı", "Profil Nesting – Cutting Plan"),
+    ("Profil Nesting; bir boy kutu / tablalı profillerin kesim planını hazırlayan, fireyi en aza indiren ve müşteriye sunulacak teklifi oluşturan bir masaüstü programıdır. Parçalarınızı girmeniz yeterlidir; program parçaları stok boylarına en verimli biçimde yerleştirir, çubuk çubuk kesim planını çizer ve malzeme + kesim ücretinden oluşan teklifi hesaplar.", "Profil Nesting is a desktop program that prepares cutting plans for 1D box/rectangular profiles, minimizes waste and builds the quote for your customer. Just enter your parts; the program nests them into stock bars as efficiently as possible, draws the bar-by-bar cutting plan and calculates the quote made of material + cutting charges."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Profil cinsi", "Profile type"),
     ("Profil cinsi + kalınlık başına tanımlanır.", "Defined per profile type + thickness."),
     ("Profil cinsi ve kalınlık başına stok boyları, kerf, kg/m ve fiyat", "Stock lengths, kerf, kg/m and price per profile type and thickness"),
     ("Profil cinsi ve kalınlığa göre ayrı ayrı kesim planı", "Cutting plan per profile type and thickness"),
     ("Profil cinsini değiştir", "Change profile type"),
     ("Profil cinsini yazın (ör. 20x10). Boş bırakırsanız en son kullanılan cins kullanılır.", "Type the profile type (e.g. 20x10). Leave empty to reuse the last one."),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Program hakkında detaylı bilgi, dil ve güncelleme", "Detailed program information, language and updates"),
+    ("Programın öne çıkan yetenekleri", "The program's standout capabilities"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Proje aç", "Open project"),
     ("Projeyi kaydet", "Save project"),
     ("Rapor bilgileri (firma, iş no, logo)...", "Report info (company, job no, logo)..."),
@@ -289,9 +584,29 @@ pub static DICT: &[(&str, &str)] = &[
     ("STOK KG", "STOCK KG"),
     ("Satırları doğrudan düzenleyin; çift tıklayınca hızlı giriş formuna yüklenir.", "Edit rows in place; double-click loads them into the quick entry form."),
     ("Sayfa {}", "Page {}"),
+<<<<<<< HEAD
     ("Seçilenleri toplu düzenle", "Bulk edit selected"),
     ("Seç…", "Browse…"),
     ("Sil", "Delete"),
+=======
+<<<<<<< HEAD
+    ("Seçilenleri toplu düzenle", "Bulk edit selected"),
+    ("Seç…", "Browse…"),
+    ("Sil", "Delete"),
+=======
+<<<<<<< HEAD
+    ("Seçilenleri toplu düzenle", "Bulk edit selected"),
+    ("Seç…", "Browse…"),
+    ("Sil", "Delete"),
+=======
+    ("Sağdaki Kesim ayarları bölmesinden kerf (testere payı), baş/son kırpma, stok boyu ve üretim adedini (set) belirleyin. Bu değerler tüm hesaplamayı etkiler.", "Set kerf (saw blade width), start/end trim, stock length and production quantity (set) in the Cutting settings panel on the right. These values affect the whole calculation."),
+    ("Seçilenleri toplu düzenle", "Bulk edit selected"),
+    ("Seç…", "Browse…"),
+    ("Sil", "Delete"),
+    ("Siparişte %50 peşin, kalan tutar teslimatta ödenir.", "50% down payment on order; the balance is paid on delivery."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Soldaki ayarlarla anında hesaplanır.", "Calculated instantly from the settings on the left."),
     ("Son eklenen satır   •   Satıra çift tık: hızlı giriş formuna yükler   •   Enter: ekler", "Last added row   •   Double-click a row: loads it into quick entry   •   Enter: adds"),
     ("Son projeler", "Recent projects"),
@@ -322,6 +637,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Teklif No: {}", "Quote No: {}"),
     ("Teklif PDF kaydet", "Save quote PDF"),
     ("Teklif PDF oluştur", "Create quote PDF"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Teklif PDF'i, kesim föyü, parça etiketleri, Excel raporu ve CSV listesi; yerleşim planı PNG olarak kaydedilir ya da panoya kopyalanır.", "Quote PDF, cutting sheet, part labels, Excel report and CSV list; the nesting plan is saved as PNG or copied to the clipboard."),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Teklif Tutarı (KDV dahil)", "Quote Total (incl. VAT)"),
     ("Teklif Tutarı (KDV hariç)", "Quote Total (excl. VAT)"),
     ("Teklif ayarları (ödeme şartları, notlar, fiyatlar, KDV ve diğerleri) kalıcı olarak kaydedildi.\nYeni projelerde ve program açılışında hazır gelecek.", "Quote settings (payment terms, notes, prices, VAT and others) were saved permanently.\nThey will be ready in new projects and on startup."),
@@ -329,8 +654,25 @@ pub static DICT: &[(&str, &str)] = &[
     ("Teklif no", "Quote no"),
     ("Teklif oluşturulamadı: {e}", "Could not create the quote: {e}"),
     ("Teklif oluşturuldu: {}", "Quote created: {}"),
+<<<<<<< HEAD
     ("Teklif önizleme", "Quote preview"),
     ("Teklifi Hazırlayan", "Prepared by"),
+=======
+<<<<<<< HEAD
+    ("Teklif önizleme", "Quote preview"),
+    ("Teklifi Hazırlayan", "Prepared by"),
+=======
+<<<<<<< HEAD
+    ("Teklif önizleme", "Quote preview"),
+    ("Teklifi Hazırlayan", "Prepared by"),
+=======
+    ("Teklif sayfasında malzeme fiyatlarını (fiyat/m) ve kesim birim fiyatını girin; iskonto, KDV, tevkifat ve yuvarlamayla teklifi tamamlayıp PDF olarak kaydedin. Toplam ücreti elle yazarsanız birim fiyatlar yazdığınız tutara göre otomatik ayarlanır.", "On the Quote page enter material prices (price/m) and the cutting unit price; complete the quote with discount, VAT, withholding and rounding and save it as a PDF. If you type the total yourself, unit prices are adjusted automatically to match your amount."),
+    ("Teklif önizleme", "Quote preview"),
+    ("Teklifi Hazırlayan", "Prepared by"),
+    ("Teklifi tamamlayın", "Complete the quote"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Teklifte eksikler var:\n\n• {}\n\nYine de PDF oluşturulsun mu?", "The quote has missing items:\n\n• {}\n\nCreate the PDF anyway?"),
     ("Tel: {}", "Phone: {}"),
     ("Telefon: {}", "Phone: {}"),
@@ -359,8 +701,25 @@ pub static DICT: &[(&str, &str)] = &[
     ("Tüm parçalar silindi.", "All parts deleted."),
     ("Tüm parçalar silinsin mi?", "Delete all parts?"),
     ("Tümünü seç", "Select all"),
+<<<<<<< HEAD
     ("UYARI: {rej} parça stok boyuna sığmadı!", "WARNING: {rej} parts do not fit any stock length!"),
     ("Uyarı", "Warning"),
+=======
+<<<<<<< HEAD
+    ("UYARI: {rej} parça stok boyuna sığmadı!", "WARNING: {rej} parts do not fit any stock length!"),
+    ("Uyarı", "Warning"),
+=======
+<<<<<<< HEAD
+    ("UYARI: {rej} parça stok boyuna sığmadı!", "WARNING: {rej} parts do not fit any stock length!"),
+    ("Uyarı", "Warning"),
+=======
+    ("Türkçe / İngilizce arayüz; GitHub üzerinden güncelleme kontrolü (yeni sürüm otomatik bildirilir).", "Turkish / English interface; update checks via GitHub (new versions are announced automatically)."),
+    ("UYARI: {rej} parça stok boyuna sığmadı!", "WARNING: {rej} parts do not fit any stock length!"),
+    ("Uyarı", "Warning"),
+    ("Uygula", "Apply"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Uygulama güncel", "Up to date"),
     ("Uzunluk (mm)", "Length (mm)"),
     ("VERİ GİRİŞİ", "DATA ENTRY"),
@@ -369,6 +728,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Varsayılan olarak kaydet", "Save as default"),
     ("Varsayılan teklif ayarları yüklendi.", "Default quote settings loaded."),
     ("Varsayılanları yükle", "Load defaults"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("YARDIM", "HELP"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Yalnızca parça boyu (fire hariç)", "Part length only (excl. waste)"),
     ("Yapıldı", "Done"),
     ("Yapıştır", "Paste"),
@@ -432,6 +801,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("{} – Profil Kesim Planı", "{} – Profile Cutting Plan"),
     ("Çalışmayı kurtar", "Recover work"),
     ("Çelik (7,85 g/cm³)", "Steel (7.85 g/cm³)"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Çift dil ve güncelleme", "Bilingual interface and updates"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Çift tık: satırı hızlı giriş formuna yükler", "Double-click: loads the row into the quick entry form"),
     ("Çoğalt", "Duplicate"),
     ("ÖDENECEK TOPLAM", "AMOUNT PAYABLE"),
@@ -440,6 +819,16 @@ pub static DICT: &[(&str, &str)] = &[
     ("Önce tablodan düzenlenecek satırları seçin.", "First select the rows to edit in the table."),
     ("Önceki oturumdan kaydedilmemiş bir çalışma bulundu. Kurtarılsın mı?", "Unsaved work from the previous session was found. Recover it?"),
     ("Önceki oturumdan kurtarıldı.", "Recovered from the previous session."),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("Öne çıkanlar", "Highlights"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Örnek veri yükle", "Load sample data"),
     ("Örnek veri yüklendi.", "Sample data loaded."),
     ("Özet", "Summary"),
@@ -452,12 +841,29 @@ pub static DICT: &[(&str, &str)] = &[
     ("İptal", "Cancel"),
     ("İskonto (%)", "Discount (%)"),
     ("İskonto (%{})", "Discount (%{})"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    ("İçe aktarma ve güvenlik", "Import and safety nets"),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("İçe aktarılamadı: {e}", "Could not import: {e}"),
     ("İçindeki KDV Matrahı", "VAT Base Included"),
     ("İş / Sipariş No: {}", "Job / Order No: {}"),
     ("İş No: {}", "Job No: {}"),
     ("İş No: {}    Müşteri: {}    Hazırlayan: {}    Tarih: {}", "Job No: {}    Customer: {}    Prepared by: {}    Date: {}"),
     ("İş emri / sipariş no", "Work order / job no"),
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     // ---- Hakkında sayfası + malzeme fiyat tablosu (Stok Boyları sayfası kaldırıldı)
     ("YARDIM", "HELP"),
     ("Program hakkında detaylı bilgi, dil ve güncelleme", "Detailed program information, language and updates"),
@@ -491,7 +897,11 @@ pub static DICT: &[(&str, &str)] = &[
     ("Bıçak/disk kalınlığı payı: her kesimde malzemeden bu kadar kayıp olur; stok boyu hesaplanırken düşülür.", "Blade/disc thickness allowance: this much material is lost at every cut; it is subtracted when stock length is calculated."),
     ("Stok çubuğun başından kullanılamayan pay (ör. ağızlık/temizleme).", "Allowance at the start of the stock bar that cannot be used (e.g. mouth/clean-up cut)."),
     ("Stok çubuğun sonundan kullanılamayan pay.", "Allowance at the end of the stock bar that cannot be used."),
+<<<<<<< HEAD
     ("Profil tedarikçisinden gelen standart çubuk boyu. Tüm gruplar bu boyu kullanır; gruba özel farklı boylar yalnızca eski .pnest proje dosyalarından gelebilir.", "Standard bar length from the profile supplier. All groups use this length; per-group custom lengths can only come from older .pnest project files."),
+=======
+    ("Profil tedarikçisinden gelen standart çubuk boyu. Belirli bir profil için farklı bir boy gerekiyorsa gruptaki Ek Boylar alanını kullanın.", "Standard bar length from the profile supplier. If a specific profile needs a different length, use that group's Extra Lengths field."),
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     ("Tüm parça adetlerini bu sayıyla çarpar (ör. aynı işi 5 kez üretecekseniz 5 girin).", "Multiplies every part quantity by this number (e.g. enter 5 if you're producing the same job 5 times)."),
     ("KDV'nin bir kısmının alıcı tarafından doğrudan vergi dairesine ödenmesi (ör. 5/10 = hesaplanan KDV'nin 5/10'u alıcıda kalır). Uygulanmıyorsa boş bırakın.", "Part of the VAT is paid directly to the tax office by the buyer (e.g. 5/10 = 5/10 of the calculated VAT is withheld by the buyer). Leave blank if not applicable."),
     ("Geliştirici", "Developer"),
@@ -517,6 +927,14 @@ pub static DICT: &[(&str, &str)] = &[
     ("Profil Nesting – Kesim Planı", "Profil Nesting – Cutting Plan"),
     ("Siparişte %50 peşin, kalan tutar teslimatta ödenir.", "50% down payment on order; the balance is paid on delivery."),
     ("Fiyatlara KDV dahil değildir. Kesim ölçüleri müşteri tarafından verilen liste / çizime göre yapılır. Teslim süresi sipariş onayından itibaren başlar.", "Prices exclude VAT. Cutting dimensions follow the list / drawing provided by the customer. Delivery time starts from order confirmation."),
+<<<<<<< HEAD
     // v1.12.1: H3 donma koruması uyarısı (calculate içindeki tfmt anahtarı)
     ("Toplam parça adedi çok yüksek: {toplam} (üretim adedi çarpanı dahil). Hesaplama en fazla {sinir} adede kadar yapılabilir; bu sınırı aşan hesaplama arayüzü uzun süre kilitlenir. Adetleri veya üretim adedini düşürün.", "Total part quantity is too high: {toplam} (including the production multiplier). Calculation supports at most {sinir} pieces; beyond that the UI would freeze for a long time. Reduce the quantities or the production multiplier."),
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
 ];

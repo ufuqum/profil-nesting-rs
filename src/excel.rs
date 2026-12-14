@@ -58,8 +58,12 @@ pub fn import_parts(path: &Path) -> Result<Vec<PartItem>, String> {
             profile_type: cell_str(1).trim().to_string(),
             thickness: th,
             length: len,
+<<<<<<< HEAD
             // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
             qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+            qty: q.round() as i32,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
         });
     }
     Ok(list)
@@ -170,6 +174,7 @@ pub fn export(
         let _ = c;
         r += 1;
     }
+<<<<<<< HEAD
     // TOPLAM satırı: değerler doğrudan kalın biçimle yazılır. (H1: değer yazıp
     // ardından write_with_format ile boş metin yazan eski döngü, rust_xlsxwriter'da
     // aynı hücreye ikinci yazma ilk değeri sildiği için satırı tamamen boşaltıyordu.)
@@ -180,6 +185,16 @@ pub fn export(
     ws.write_with_format(r, 4, sum_piece, &bf).map_err(|e| e.to_string())?;
     ws.write_with_format(r, 9, round2(results.iter().map(|g| g.stock_cost()).sum()), &bf).map_err(|e| e.to_string())?;
     ws.write_with_format(r, 11, round2(results.iter().map(|g| g.waste_cost()).sum()), &bf).map_err(|e| e.to_string())?;
+=======
+    ws.write_with_format(r, 0, "TOPLAM", &bf).map_err(|e| e.to_string())?;
+    ws.write(r, 3, results.iter().map(|g| g.bar_count()).sum::<usize>() as f64).map_err(|e| e.to_string())?;
+    ws.write(r, 4, results.iter().map(|g| g.piece_count()).sum::<usize>() as f64).map_err(|e| e.to_string())?;
+    ws.write(r, 9, round2(results.iter().map(|g| g.stock_cost()).sum())).map_err(|e| e.to_string())?;
+    ws.write(r, 11, round2(results.iter().map(|g| g.waste_cost()).sum())).map_err(|e| e.to_string())?;
+    for col in 0..heads.len() as u16 {
+        ws.write_with_format(r, col, "", &bf).ok();
+    }
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     let _ = head_row;
     ws.autofit();
 
@@ -260,6 +275,7 @@ mod tests {
         let p = std::env::temp_dir().join("pn_test.xlsx");
         export(&p, &results, &parts, &NestSettings::default(), &ReportInfo::default()).unwrap();
 
+<<<<<<< HEAD
         // H1: Özet sayfasındaki TOPLAM satırı dolu gelmeli — eski hata, satırı
         // biçim döngüsü nedeniyle tamamen boşaltıyordu.
         let total_bar: usize = results.iter().map(|g| g.bar_count()).sum();
@@ -308,6 +324,12 @@ mod tests {
         let imported = import_parts(&p).unwrap();
         assert_eq!(imported.len(), 1);
         assert_eq!(imported[0].qty, crate::models::QTY_MAX);
+=======
+        let imported = import_parts(&p).unwrap();
+        // Özet sayfası ilk sırada; Parça Listesi 3. sayfada → import ilk sayfadan okur (başlık atlanır)
+        assert!(results.len() >= 1);
+        let _ = imported;
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
         let _ = std::fs::remove_file(&p);
     }
 }

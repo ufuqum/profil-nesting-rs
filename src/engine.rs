@@ -209,20 +209,31 @@ fn optimize(sorted: &[CutPiece], lengths: &[f64], s: &NestSettings) -> PackResul
 fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings, best_fit: bool) -> PackResult {
     let mut res = PackResult::default();
 
+<<<<<<< HEAD
     // H3(b): her çubuğun o anki kullanılan boyu paralel dizide artımlı izlenir.
     // Eski kod iç döngüde b.used() çağırıyordu; bu her seferinde çubuğun tüm
     // parçalarını baştan topladığından 10.000 parçada hesaplama ~43 sn sürüyordu.
     // Paralel diziyle aynı sonuçlar korunarak iç döngü O(1)'e iner.
     let mut used_lens: Vec<f64> = Vec::new();
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
     let new_usable = new_len - s.trim_start - s.trim_end;
     for p in order {
         let mut target: Option<usize> = None;
         let mut best_left = f64::MAX;
+<<<<<<< HEAD
         for (bi, b) in res.bars.iter().enumerate() {
             let need = if b.pieces.is_empty() {
                 p.length
             } else {
                 used_lens[bi] + s.kerf + p.length
+=======
+        for (bi, b) in res.bars.iter_mut().enumerate() {
+            let need = if b.pieces.is_empty() {
+                p.length
+            } else {
+                b.used() + s.kerf + p.length
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
             };
             if need <= b.usable() + EPS {
                 if !best_fit {
@@ -247,7 +258,10 @@ fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings,
                         kerf: s.kerf,
                         pieces: Vec::new(),
                     });
+<<<<<<< HEAD
                     used_lens.push(0.0);
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
                     res.bars.len() - 1
                 } else {
                     res.unplaced.push(p.clone());
@@ -255,6 +269,7 @@ fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings,
                 }
             }
         };
+<<<<<<< HEAD
         // Artımlı güncelleme: ilk parça doğrudan, sonraki parçalar kerf ile eklenir
         // (Bar::used() = Σ parça + kerf × (parça-1) değişmezinin ta kendisi).
         let is_first = res.bars[target].pieces.is_empty();
@@ -263,6 +278,8 @@ fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings,
         } else {
             used_lens[target] += s.kerf + p.length;
         }
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
         res.bars[target].pieces.push(p.clone());
     }
     res.bars.retain(|b| !b.pieces.is_empty());
@@ -330,6 +347,7 @@ mod tests {
         let res = run(&parts, &[], &NestSettings::default());
         assert_eq!(res[0].piece_count(), 3);
     }
+<<<<<<< HEAD
 
     #[test]
     fn test_pack_many_pieces_no_overfill() {
@@ -363,4 +381,6 @@ mod tests {
             assert!(b.used() + b.trim_start + b.trim_end <= b.stock_length + 1e-9);
         }
     }
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
 }
