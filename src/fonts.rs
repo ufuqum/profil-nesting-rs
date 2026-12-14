@@ -14,6 +14,7 @@ static EMBED_REG: &[u8] = include_bytes!(env!("PN_REG_TTF"));
 #[cfg(has_embedded_fonts)]
 static EMBED_BOLD: &[u8] = include_bytes!(env!("PN_BOLD_TTF"));
 
+<<<<<<< HEAD
 static FONTS: OnceLock<Result<(&'static [u8], &'static [u8]), String>> = OnceLock::new();
 
 /// (regular, bold) font ikilileri; ilk çağrıda yüklenip ömür boyu saklanır.
@@ -30,6 +31,17 @@ pub fn pair() -> Result<(&'static [u8], &'static [u8]), String> {
             Ok((leak(reg), leak(bold)))
         })
         .clone()
+=======
+static FONTS: OnceLock<(&'static [u8], &'static [u8])> = OnceLock::new();
+
+/// (regular, bold) font ikilileri; ilk çağrıda yüklenip ömür boyu saklanır.
+pub fn pair() -> (&'static [u8], &'static [u8]) {
+    *FONTS.get_or_init(|| {
+        let reg = load(false);
+        let bold = load(true);
+        (leak(reg), leak(bold))
+    })
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
 
 fn leak(v: Vec<u8>) -> &'static [u8] {
@@ -37,6 +49,7 @@ fn leak(v: Vec<u8>) -> &'static [u8] {
 }
 
 #[cfg(has_embedded_fonts)]
+<<<<<<< HEAD
 fn load(bold: bool) -> Result<Vec<u8>, String> {
     let e: &[u8] = if bold { EMBED_BOLD } else { EMBED_REG };
     if !e.is_empty() {
@@ -48,6 +61,19 @@ fn load(bold: bool) -> Result<Vec<u8>, String> {
 #[cfg(not(has_embedded_fonts))]
 fn load(bold: bool) -> Result<Vec<u8>, String> {
     system_bytes(bold)
+=======
+fn load(bold: bool) -> Vec<u8> {
+    let e: &[u8] = if bold { EMBED_BOLD } else { EMBED_REG };
+    if !e.is_empty() {
+        return e.to_vec();
+    }
+    system_bytes(bold).unwrap_or_else(|e| panic!("Font yüklenemedi: {e}"))
+}
+
+#[cfg(not(has_embedded_fonts))]
+fn load(bold: bool) -> Vec<u8> {
+    system_bytes(bold).unwrap_or_else(|e| panic!("Font yüklenemedi: {e}"))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
 
 /// Sistem fontu yolları (sırayla denenir).
@@ -96,7 +122,11 @@ mod tests {
 
     #[test]
     fn test_fonts_loadable() {
+<<<<<<< HEAD
         let (reg, bold) = pair().expect("test ortamında font bulunmalı");
+=======
+        let (reg, bold) = pair();
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         assert!(reg.len() > 10000, "regular font yüklendi ({})", reg.len());
         assert!(bold.len() > 10000, "bold font yüklendi ({})", bold.len());
         // Türkçe glifleri var mı? (ı İ ğ ş ç ö ü) — 0. indeks .notdef'tir

@@ -30,7 +30,11 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
     app.tick(&ctx);
 
     // ---- kısayollar
+<<<<<<< HEAD
     let (f5, ctrl_s, ctrl_o, ctrl_n, ctrl_z, ctrl_y, ctrl_d, del_key, close_req) = ctx.input(|i| {
+=======
+    let (f5, ctrl_s, ctrl_o, ctrl_n, ctrl_z, ctrl_y, ctrl_d, close_req) = ctx.input(|i| {
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         (
             i.key_pressed(Key::F5),
             i.modifiers.ctrl && i.key_pressed(Key::S),
@@ -39,12 +43,19 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
             i.modifiers.ctrl && i.key_pressed(Key::Z),
             i.modifiers.ctrl && i.key_pressed(Key::Y),
             i.modifiers.ctrl && i.key_pressed(Key::D),
+<<<<<<< HEAD
             i.key_pressed(Key::Delete),
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             i.viewport().close_requested(),
         )
     });
     if f5 {
+<<<<<<< HEAD
         app.calc_pending = true;
+=======
+        app.calculate(true, false);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     }
     if ctrl_s {
         app.save_project();
@@ -64,6 +75,7 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
     if ctrl_d && app.page == Page::Parts {
         app.duplicate_selected();
     }
+<<<<<<< HEAD
     // Delete tuşu: Parçalar sayfasında, bir metin kutusu odakta değilken ve
     // en az bir satır seçiliyken seçili satırları siler. Odaktaki bir
     // TextEdit/DragValue varken tuşu yutmuyoruz ki kullanıcı hücre içinde
@@ -71,6 +83,8 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
     if del_key && app.page == Page::Parts && !app.selected.is_empty() && ctx.memory(|m| m.focused().is_none()) {
         app.delete_selected();
     }
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 
     // ---- çıkış / kapatma
     if app.exit_requested {
@@ -86,40 +100,64 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
     // ---- kenar çubuğu
     Panel::left("sidebar")
         .exact_size(SIDE_W)
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::SIDEBAR()))
+=======
+        .frame(Frame::new().fill(theme::SIDEBAR))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| sidebar(ui, app));
 
     // ---- üst çubuk
     Panel::top("topbar")
         .exact_size(TOP_H)
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::CARD()))
+=======
+        .frame(Frame::new().fill(theme::CARD))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| {
             top_bar(ui, app);
             let r = ui.available_rect_before_wrap();
             ui.painter().rect_filled(
                 Rect::from_min_max(r.left_top(), r.right_top() + Vec2::new(0.0, 1.0)),
                 0.0,
+<<<<<<< HEAD
                 theme::BORDER(),
+=======
+                theme::BORDER,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
         });
 
     // ---- durum çubuğu
     Panel::bottom("statusbar")
         .exact_size(STATUS_H)
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::CARD()))
+=======
+        .frame(Frame::new().fill(theme::CARD))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| {
             let r = ui.available_rect_before_wrap();
             ui.painter().rect_filled(
                 Rect::from_min_max(r.left_top(), r.right_top() + Vec2::new(0.0, 1.0)),
                 0.0,
+<<<<<<< HEAD
                 theme::BORDER(),
+=======
+                theme::BORDER,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
             status_bar(ui, app);
         });
 
     // ---- sayfa içeriği
     CentralPanel::default()
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::PAGE()).inner_margin(Margin::same(18)))
+=======
+        .frame(Frame::new().fill(theme::PAGE).inner_margin(Margin::same(18)))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| match app.page {
             Page::Parts => parts_page(ui, app),
             Page::Plan => plan_page(ui, app),
@@ -137,6 +175,7 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
 // ============================================================================
 
 fn apply_style(ctx: &Context) {
+<<<<<<< HEAD
     if crate::i18n::dark_mode() {
         ctx.set_visuals(egui::Visuals::dark());
     } else {
@@ -163,6 +202,26 @@ fn apply_style(ctx: &Context) {
         v.extreme_bg_color = theme::INPUT_BG();
         v.window_fill = theme::CARD();
         v.panel_fill = theme::PAGE();
+=======
+    ctx.set_visuals(egui::Visuals::light());
+    ctx.all_styles_mut(|style| {
+        let v = &mut style.visuals;
+        // girdi alanları (DragValue / TextEdit / CheckBox) field görünümü
+        v.widgets.inactive.bg_fill = theme::INPUT_BG;
+        v.widgets.inactive.bg_stroke = Stroke::new(1.0, theme::BORDER_STRONG);
+        v.widgets.inactive.fg_stroke = Stroke::new(1.0, theme::TEXT_2);
+        v.widgets.hovered.bg_fill = Color32::WHITE;
+        v.widgets.hovered.bg_stroke = Stroke::new(1.0, theme::ACCENT);
+        v.widgets.active.bg_fill = theme::ACCENT_SOFT;
+        v.widgets.active.bg_stroke = Stroke::new(1.5, theme::ACCENT);
+        v.selection.bg_fill = theme::ROW_SEL;
+        v.widgets.noninteractive.bg_fill = theme::CARD;
+        v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, theme::BORDER);
+        v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, theme::TEXT);
+        v.extreme_bg_color = theme::INPUT_BG;
+        v.window_fill = theme::CARD;
+        v.panel_fill = theme::PAGE;
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         style.spacing.item_spacing = Vec2::new(8.0, 6.0);
         style.spacing.button_padding = Vec2::new(11.0, 5.0);
         style.spacing.menu_spacing = 2.0;
@@ -176,8 +235,13 @@ fn apply_style(ctx: &Context) {
 /// Gölge kenarlıklı beyaz kart.
 fn card<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     Frame::new()
+<<<<<<< HEAD
         .fill(theme::CARD())
         .stroke(Stroke::new(1.0, theme::BORDER()))
+=======
+        .fill(theme::CARD)
+        .stroke(Stroke::new(1.0, theme::BORDER))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .corner_radius(RAD)
         .shadow(egui::Shadow {
             offset: [0, 1],
@@ -201,9 +265,15 @@ fn card_head<R>(
     let r = ui
         .horizontal(|ui| {
             ui.vertical(|ui| {
+<<<<<<< HEAD
                 ui.label(RichText::new(title).strong().size(14.5).color(theme::TEXT()));
                 if !hint.is_empty() {
                     ui.label(RichText::new(hint).size(11.5).color(theme::MUTED()));
+=======
+                ui.label(RichText::new(title).strong().size(14.5).color(theme::TEXT));
+                if !hint.is_empty() {
+                    ui.label(RichText::new(hint).size(11.5).color(theme::MUTED));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 }
             });
             ui.with_layout(Layout::right_to_left(Align::Center), right).inner
@@ -219,7 +289,11 @@ fn card_head<R>(
 fn hairline(ui: &mut egui::Ui) {
     let w = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, 1.0), Sense::hover());
+<<<<<<< HEAD
     ui.painter().rect_filled(rect, 0.0, theme::BORDER());
+=======
+    ui.painter().rect_filled(rect, 0.0, theme::BORDER);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
 
 /// Yuvarlak rozet / etiket.
@@ -246,11 +320,19 @@ fn stat_card(ui: &mut egui::Ui, caption: impl Into<String>, value: impl Into<Str
     card(ui, |ui| {
         ui.set_min_width(190.0);
         ui.set_min_height(64.0);
+<<<<<<< HEAD
         ui.label(RichText::new(caption).size(11.0).color(theme::MUTED()).strong());
         ui.add_space(2.0);
         ui.label(RichText::new(value).strong().size(21.0).color(col));
         if !sub.is_empty() {
             ui.label(RichText::new(sub).size(10.5).color(theme::FAINT()));
+=======
+        ui.label(RichText::new(caption).size(11.0).color(theme::MUTED).strong());
+        ui.add_space(2.0);
+        ui.label(RichText::new(value).strong().size(21.0).color(col));
+        if !sub.is_empty() {
+            ui.label(RichText::new(sub).size(10.5).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         }
     });
 }
@@ -282,6 +364,7 @@ fn mk_btn(
 
 /// Düz (ghost) düğme.
 fn btn(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
+<<<<<<< HEAD
     mk_btn(ui, text, theme::CARD(), theme::BORDER_STRONG(), theme::TEXT_2(), false, false)
 }
 fn btn_sm(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
@@ -298,11 +381,33 @@ fn btn_success(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
 /// Kırmızı çerçeveli (tehlike) düğme.
 fn btn_danger(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
     mk_btn(ui, text, theme::CARD(), theme::RED(), theme::RED(), false, false)
+=======
+    mk_btn(ui, text, theme::CARD, theme::BORDER_STRONG, theme::TEXT_2, false, false)
+}
+fn btn_sm(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
+    mk_btn(ui, text, theme::CARD, theme::BORDER_STRONG, theme::TEXT_2, false, true)
+}
+/// Mavi (birincil) düğme.
+fn btn_primary(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
+    mk_btn(ui, text, theme::ACCENT, theme::ACCENT_DARK, Color32::WHITE, true, false)
+}
+/// Yeşil (hesapla) düğme.
+fn btn_success(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
+    mk_btn(ui, text, theme::GREEN, theme::GREEN, Color32::WHITE, true, false)
+}
+/// Kırmızı çerçeveli (tehlike) düğme.
+fn btn_danger(ui: &mut egui::Ui, text: impl Into<String>) -> egui::Response {
+    mk_btn(ui, text, theme::CARD, theme::RED, theme::RED, false, false)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
 /// Açık mavi dolgulu (açık/kapalı durumu) düğme.
 fn btn_toggle(ui: &mut egui::Ui, text: impl Into<String>, active: bool) -> egui::Response {
     if active {
+<<<<<<< HEAD
         mk_btn(ui, text, theme::ACCENT_SOFT(), theme::ACCENT(), theme::ACCENT_DARK(), true, false)
+=======
+        mk_btn(ui, text, theme::ACCENT_SOFT, theme::ACCENT, theme::ACCENT_DARK, true, false)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     } else {
         btn(ui, text)
     }
@@ -349,6 +454,7 @@ fn text_field_ml(ui: &mut egui::Ui, val: &mut String, w: f32, h: f32) -> egui::R
 /// Etiketli alan: üstte küçük kalın başlık, altta alan.
 fn labeled<R>(ui: &mut egui::Ui, cap: impl Into<String>, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     ui.vertical(|ui| {
+<<<<<<< HEAD
         ui.label(RichText::new(cap).strong().size(11.0).color(theme::TEXT_2()));
         add(ui)
     })
@@ -359,6 +465,9 @@ fn labeled<R>(ui: &mut egui::Ui, cap: impl Into<String>, add: impl FnOnce(&mut e
 fn labeled_tip<R>(ui: &mut egui::Ui, cap: impl Into<String>, tip: impl Into<String>, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     ui.vertical(|ui| {
         ui.label(RichText::new(cap).strong().size(11.0).color(theme::TEXT_2())).on_hover_text(tip.into());
+=======
+        ui.label(RichText::new(cap).strong().size(11.0).color(theme::TEXT_2));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         add(ui)
     })
     .inner
@@ -386,7 +495,11 @@ fn empty_state(ui: &mut egui::Ui, title: impl Into<String>, sub: impl Into<Strin
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
     let p = ui.painter_at(rect);
     let inner = rect.shrink(1.0);
+<<<<<<< HEAD
     let st = Stroke::new(1.2, theme::BORDER_STRONG());
+=======
+    let st = Stroke::new(1.2, theme::BORDER_STRONG);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     let (dash, gap) = (6.0, 5.0);
     let seg = |a: egui::Pos2, b: egui::Pos2| {
         let v = b - a;
@@ -408,14 +521,22 @@ fn empty_state(ui: &mut egui::Ui, title: impl Into<String>, sub: impl Into<Strin
         Align2::CENTER_CENTER,
         title,
         FontId::proportional(14.0),
+<<<<<<< HEAD
         theme::MUTED(),
+=======
+        theme::MUTED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     p.text(
         egui::Pos2::new(rect.center().x, rect.center().y + 12.0),
         Align2::CENTER_CENTER,
         sub,
         FontId::proportional(12.0),
+<<<<<<< HEAD
         theme::FAINT(),
+=======
+        theme::FAINT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
 }
 
@@ -425,15 +546,24 @@ fn warn_banner(ui: &mut egui::Ui, lines: &[String]) {
         return;
     }
     Frame::new()
+<<<<<<< HEAD
         .fill(theme::RED_SOFT())
+=======
+        .fill(theme::RED_SOFT)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .stroke(Stroke::new(1.0, Color32::from_rgb(252, 165, 165)))
         .corner_radius(8.0)
         .inner_margin(Margin::symmetric(12, 8))
         .show(ui, |ui| {
             for (i, ln) in lines.iter().enumerate() {
                 ui.horizontal(|ui| {
+<<<<<<< HEAD
                     ui.label(RichText::new("!").strong().size(12.0).color(theme::RED()));
                     ui.label(RichText::new(ln).size(12.0).color(theme::FIREBRICK()));
+=======
+                    ui.label(RichText::new("!").strong().size(12.0).color(theme::RED));
+                    ui.label(RichText::new(ln).size(12.0).color(theme::FIREBRICK));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
                 if i < lines.len() - 1 {
                     ui.add_space(2.0);
@@ -495,6 +625,7 @@ fn col_widths(cols: &[Col], avail: f32) -> Vec<f32> {
     }
 }
 
+<<<<<<< HEAD
 /// Tablo başlığı: koyu bant + beyaz etiketler + sütun ayırıcılarını
 /// sürükleyerek yeniden boyutlandırma. Genişlikleri döndürür.
 ///
@@ -522,16 +653,26 @@ fn table_header(ui: &mut egui::Ui, id: &str, cols: &[Col], avail: f32) -> Vec<f3
         _ => base_widths,
     };
 
+=======
+/// Tablo başlığı: koyu bant + beyaz etiketler. Genişlikleri döndürür.
+fn table_header(ui: &mut egui::Ui, cols: &[Col], avail: f32) -> Vec<f32> {
+    let widths = col_widths(cols, avail);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     let w: f32 = widths.iter().sum();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, HEAD_H), Sense::hover());
     let p = ui.painter_at(rect);
     p.rect_filled(
         rect,
         CornerRadius { nw: 8, ne: 8, sw: 0, se: 0 },
+<<<<<<< HEAD
         theme::TABLE_HEAD(),
     );
     const MIN_COL_W: f32 = 28.0;
     const HANDLE_W: f32 = 6.0;
+=======
+        theme::TABLE_HEAD,
+    );
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     let mut x = rect.left();
     for (i, c) in cols.iter().enumerate() {
         let cr = Rect::from_min_max(
@@ -545,6 +686,7 @@ fn table_header(ui: &mut egui::Ui, id: &str, cols: &[Col], avail: f32) -> Vec<f3
         };
         p.text(pos, c.align, &c.name, FontId::proportional(11.0), Color32::WHITE);
         x += widths[i];
+<<<<<<< HEAD
         // sütun sınırı: sürüklenebilir genişletme tutamacı (son sütundan sonra yok)
         if i + 1 < cols.len() {
             let handle_rect = Rect::from_center_size(egui::Pos2::new(x, rect.center().y), Vec2::new(HANDLE_W, HEAD_H));
@@ -563,6 +705,9 @@ fn table_header(ui: &mut egui::Ui, id: &str, cols: &[Col], avail: f32) -> Vec<f3
         }
     }
     ui.memory_mut(|m| m.data.insert_temp(mem_id, (avail, widths.clone())));
+=======
+    }
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     widths
 }
 
@@ -582,11 +727,19 @@ fn table_row<R>(
     let w: f32 = widths.iter().sum();
     let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, ROW_H), Sense::click());
     let hovered = resp.hovered();
+<<<<<<< HEAD
     let base = if bad { theme::ROW_BAD() } else if idx % 2 == 1 { theme::ROW_ALT() } else { theme::CARD() };
     let fill = bg.unwrap_or(if selected {
         theme::ROW_SEL()
     } else if hovered {
         theme::ROW_HOVER()
+=======
+    let base = if bad { theme::ROW_BAD } else if idx % 2 == 1 { theme::ROW_ALT } else { theme::CARD };
+    let fill = bg.unwrap_or(if selected {
+        theme::ROW_SEL
+    } else if hovered {
+        theme::ROW_HOVER
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     } else {
         base
     });
@@ -604,7 +757,11 @@ fn table_row<R>(
     p.rect_filled(rect, 0.0, fill);
     p.line_segment(
         [rect.left_bottom(), rect.right_bottom()],
+<<<<<<< HEAD
         Stroke::new(1.0, theme::BORDER()),
+=======
+        Stroke::new(1.0, theme::BORDER),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     // sütun ayırıcıları (üstte/altta hafif iç pay bırakarak)
     for i in 1..cells.len() {
@@ -614,14 +771,22 @@ fn table_row<R>(
                 egui::Pos2::new(gx, rect.top() + 6.0),
                 egui::Pos2::new(gx, rect.bottom() - 5.0),
             ],
+<<<<<<< HEAD
             Stroke::new(1.0, theme::TABLE_GRID()),
+=======
+            Stroke::new(1.0, theme::TABLE_GRID),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     }
     if selected {
         p.rect_filled(
             Rect::from_min_size(rect.left_top(), Vec2::new(3.0, rect.height())),
             0.0,
+<<<<<<< HEAD
             theme::ACCENT(),
+=======
+            theme::ACCENT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     }
     let mut row_ui = ui.new_child(
@@ -769,7 +934,11 @@ fn preset_handle<S: AsRef<str>>(
         let before = val.clone();
         let menu_resp = Popup::menu(&resp).show(|ui| {
             ui.set_min_width(160.0);
+<<<<<<< HEAD
             ui.label(RichText::new(crate::i18n::t("Hazır seçenekler")).size(10.5).color(theme::MUTED()));
+=======
+            ui.label(RichText::new(crate::i18n::t("Hazır seçenekler")).size(10.5).color(theme::MUTED));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             ui.separator();
             for o in opts {
                 let label = o.as_ref();
@@ -810,7 +979,11 @@ fn cell_delete(ui: &mut egui::Ui, r: Rect, _id_salt: &str) -> bool {
     cell(ui, r, |ui| {
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_space(6.0);
+<<<<<<< HEAD
             let b = Button::new(RichText::new("×").strong().size(14.0).color(theme::MUTED()))
+=======
+            let b = Button::new(RichText::new("×").strong().size(14.0).color(theme::MUTED))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 .fill(Color32::TRANSPARENT)
                 .stroke(Stroke::NONE)
                 .corner_radius(6.0)
@@ -818,7 +991,11 @@ fn cell_delete(ui: &mut egui::Ui, r: Rect, _id_salt: &str) -> bool {
             let resp = ui.add(b);
             if resp.hovered() {
                 ui.painter()
+<<<<<<< HEAD
                     .rect_filled(resp.rect, CornerRadius::same(6), theme::RED_SOFT());
+=======
+                    .rect_filled(resp.rect, CornerRadius::same(6), theme::RED_SOFT);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             }
             resp.on_hover_text(crate::i18n::t("Bu satırı sil"))
         })
@@ -892,7 +1069,11 @@ fn logo_block(ui: &mut egui::Ui) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(SIDE_W, 72.0), Sense::hover());
     let p = ui.painter_at(rect);
     let irect = Rect::from_min_size(rect.left_top() + Vec2::new(20.0, 14.0), Vec2::splat(44.0));
+<<<<<<< HEAD
     p.rect_filled(irect, CornerRadius::same(10), theme::ACCENT());
+=======
+    p.rect_filled(irect, CornerRadius::same(10), theme::ACCENT);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     let bars: [(f32, f32, f32, Color32); 6] = [
         (0.30, 0.16, 0.50, Color32::from_rgb(253, 230, 138)),
         (0.30, 0.53, 0.84, Color32::WHITE),
@@ -921,7 +1102,11 @@ fn logo_block(ui: &mut egui::Ui) {
         Align2::LEFT_TOP,
         crate::i18n::t("Kesim planı"),
         FontId::proportional(11.0),
+<<<<<<< HEAD
         theme::SIDEBAR_TEXT(),
+=======
+        theme::SIDEBAR_TEXT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
 }
 
@@ -948,7 +1133,11 @@ fn nav_button(ui: &mut egui::Ui, app: &mut App, label: impl Into<String>, glyph:
         p.rect_filled(
             inner,
             CornerRadius::same(8),
+<<<<<<< HEAD
             if active { theme::SIDEBAR_HOVER() } else { theme::SIDEBAR_ITEM() },
+=======
+            if active { theme::SIDEBAR_HOVER } else { theme::SIDEBAR_ITEM },
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     }
     if active {
@@ -958,7 +1147,11 @@ fn nav_button(ui: &mut egui::Ui, app: &mut App, label: impl Into<String>, glyph:
                 Vec2::new(4.0, 22.0),
             ),
             CornerRadius::same(2),
+<<<<<<< HEAD
             theme::ACCENT(),
+=======
+            theme::ACCENT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     }
     let fg = if active {
@@ -966,7 +1159,11 @@ fn nav_button(ui: &mut egui::Ui, app: &mut App, label: impl Into<String>, glyph:
     } else if hovered {
         Color32::from_rgb(226, 232, 240)
     } else {
+<<<<<<< HEAD
         theme::SIDEBAR_TEXT()
+=======
+        theme::SIDEBAR_TEXT
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     };
     let icol = if active { Color32::from_rgb(147, 197, 253) } else { fg };
     draw_glyph(&p, glyph, egui::Pos2::new(rect.left() + 35.0, rect.center().y), 18.0, icol);
@@ -980,9 +1177,15 @@ fn nav_button(ui: &mut egui::Ui, app: &mut App, label: impl Into<String>, glyph:
     if let Some(b) = badge {
         let font = FontId::proportional(10.5);
         let (bg, fg2) = if active {
+<<<<<<< HEAD
             (theme::ACCENT(), Color32::WHITE)
         } else {
             (Color32::from_rgb(38, 50, 70), theme::SIDEBAR_TEXT())
+=======
+            (theme::ACCENT, Color32::WHITE)
+        } else {
+            (Color32::from_rgb(38, 50, 70), theme::SIDEBAR_TEXT)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         };
         let tw = p.layout_no_wrap(b.clone(), font.clone(), fg2).rect.width();
         let bw = (tw + 16.0).max(24.0);
@@ -1068,17 +1271,26 @@ fn top_bar(ui: &mut egui::Ui, app: &mut App) {
             let maxw = (ui.available_width() - reserve).max(280.0).min(ui.available_width());
             ui.set_max_width(maxw);
             ui.add_space(6.0);
+<<<<<<< HEAD
             ui.label(RichText::new(title).strong().size(18.0).color(theme::TEXT()));
             ui.label(RichText::new(sub).size(11.5).color(theme::MUTED()));
+=======
+            ui.label(RichText::new(title).strong().size(18.0).color(theme::TEXT));
+            ui.label(RichText::new(sub).size(11.5).color(theme::MUTED));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         });
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_space(16.0);
             if btn_success(ui, crate::i18n::t("HESAPLA")).clicked() {
+<<<<<<< HEAD
                 app.calc_pending = true;
             }
             if app.calc_pending {
                 ui.add_space(4.0);
                 ui.add(egui::Spinner::new().color(theme::ACCENT()).size(16.0));
+=======
+                app.calculate(true, false);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             }
             if !narrow && btn_primary(ui, crate::i18n::t("PDF Kaydet")).clicked() {
                 app.export_pdf_dialog();
@@ -1183,12 +1395,17 @@ fn top_bar(ui: &mut egui::Ui, app: &mut App) {
                 }
             });
             if app.dirty {
+<<<<<<< HEAD
                 chip(ui, crate::i18n::t("Kaydedilmemiş değişiklik"), theme::AMBER_SOFT(), theme::AMBER(), false);
+=======
+                chip(ui, crate::i18n::t("Kaydedilmemiş değişiklik"), theme::AMBER_SOFT, theme::AMBER, false);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             }
         });
     });
 }
 
+<<<<<<< HEAD
 /// `a`'dan `b`'ye `t` (0..=1) oranında doğrusal geçiş yapan bayt değeri.
 fn lerp_u8(a: u8, b: u8, t: f32) -> u8 {
     (a as f32 + (b as f32 - a as f32) * t.clamp(0.0, 1.0)).round() as u8
@@ -1212,6 +1429,12 @@ fn status_bar(ui: &mut egui::Ui, app: &mut App) {
     ui.horizontal_centered(|ui| {
         ui.add_space(18.0);
         ui.label(RichText::new(&app.status).color(status_col).size(11.5));
+=======
+fn status_bar(ui: &mut egui::Ui, app: &mut App) {
+    ui.horizontal_centered(|ui| {
+        ui.add_space(18.0);
+        ui.label(RichText::new(&app.status).color(theme::MUTED).size(11.5));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_space(14.0);
             let file = app
@@ -1219,10 +1442,17 @@ fn status_bar(ui: &mut egui::Ui, app: &mut App) {
                 .as_ref()
                 .map(|f| f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
                 .unwrap_or_else(|| crate::i18n::t("Adsız proje").into());
+<<<<<<< HEAD
             let dot_col = if app.dirty { theme::AMBER() } else { theme::GREEN() };
             let (rect, _) = ui.allocate_exact_size(Vec2::new(8.0, 8.0), Sense::hover());
             ui.painter().circle_filled(rect.center(), 3.5, dot_col);
             ui.label(RichText::new(file).size(11.0).color(theme::TEXT_2()).strong());
+=======
+            let dot_col = if app.dirty { theme::AMBER } else { theme::GREEN };
+            let (rect, _) = ui.allocate_exact_size(Vec2::new(8.0, 8.0), Sense::hover());
+            ui.painter().circle_filled(rect.center(), 3.5, dot_col);
+            ui.label(RichText::new(file).size(11.0).color(theme::TEXT_2).strong());
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         });
     });
 }
@@ -1332,6 +1562,7 @@ fn side_panel(ui: &mut egui::Ui, app: &mut App) {
 /// Sekme düğmesi: aktifken mavi dolgulu, pasifken düz.
 fn side_tab(ui: &mut egui::Ui, text: impl Into<String>, active: bool, id_salt: &str) -> egui::Response {
     let rt = if active {
+<<<<<<< HEAD
         RichText::new(text).strong().size(12.5).color(theme::ACCENT_DARK())
     } else {
         RichText::new(text).size(12.5).color(theme::TEXT_2())
@@ -1339,6 +1570,15 @@ fn side_tab(ui: &mut egui::Ui, text: impl Into<String>, active: bool, id_salt: &
     let b = Button::new(rt)
         .fill(if active { theme::ACCENT_SOFT() } else { theme::CARD() })
         .stroke(Stroke::new(if active { 1.5 } else { 1.0 }, if active { theme::ACCENT() } else { theme::BORDER_STRONG() }))
+=======
+        RichText::new(text).strong().size(12.5).color(theme::ACCENT_DARK)
+    } else {
+        RichText::new(text).size(12.5).color(theme::TEXT_2)
+    };
+    let b = Button::new(rt)
+        .fill(if active { theme::ACCENT_SOFT } else { theme::CARD })
+        .stroke(Stroke::new(if active { 1.5 } else { 1.0 }, if active { theme::ACCENT } else { theme::BORDER_STRONG }))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .corner_radius(8.0)
         .min_size(Vec2::new(0.0, 28.0));
     ui.push_id(id_salt, |ui| ui.add(b)).inner
@@ -1349,7 +1589,11 @@ fn settings_fields(ui: &mut egui::Ui, app: &mut App) {
     ui.label(
         RichText::new(crate::i18n::t("Bu değerler tüm hesaplamayı etkiler."))
             .size(11.0)
+<<<<<<< HEAD
             .color(theme::MUTED()),
+=======
+            .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     ui.add_space(6.0);
     let mut opt = app.settings.optimize;
@@ -1370,6 +1614,7 @@ fn settings_fields(ui: &mut egui::Ui, app: &mut App) {
         ui.horizontal(|ui| {
             for &(key, ref cap, val, min, max, speed) in pair {
                 ui.vertical(|ui| {
+<<<<<<< HEAD
                     let tip = match key {
                         0 => crate::i18n::t("Bıçak/disk kalınlığı payı: her kesimde malzemeden bu kadar kayıp olur; stok boyu hesaplanırken düşülür."),
                         1 => crate::i18n::t("Stok çubuğun başından kullanılamayan pay (ör. ağızlık/temizleme)."),
@@ -1378,6 +1623,9 @@ fn settings_fields(ui: &mut egui::Ui, app: &mut App) {
                         _ => crate::i18n::t("Tüm parça adetlerini bu sayıyla çarpar (ör. aynı işi 5 kez üretecekseniz 5 girin)."),
                     };
                     ui.label(RichText::new(cap).strong().size(10.0).color(theme::FAINT())).on_hover_text(tip);
+=======
+                    ui.label(RichText::new(cap).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let mut v = val;
                     let r = if key == 4 {
                         let mut iv = val.round() as i32;
@@ -1433,7 +1681,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                      Bitirince Ctrl+Enter'a basın.",
                 )
                 .size(11.5)
+<<<<<<< HEAD
                 .color(theme::MUTED()),
+=======
+                .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
             ui.horizontal(|ui| {
                 let r = text_field_ml(ui, &mut app.bulk_text, ui.available_width() - 140.0, 84.0);
@@ -1471,7 +1723,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.spacing_mut().item_spacing.x = 0.0;
                 ui.vertical(|ui| {
                     ui.set_max_width(w_name);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("PARÇA ADI")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("PARÇA ADI")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = ui.add_sized(
                         [w_name, 26.0],
                         TextEdit::singleline(&mut app.entry_name)
@@ -1485,7 +1741,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(w_boy);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("BOY (mm)")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("BOY (mm)")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = ui.add_sized(
                         [w_boy, 26.0],
                         TextEdit::singleline(&mut app.entry_len_text)
@@ -1500,7 +1760,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(w_qty);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("ADET")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("ADET")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = drag_int(ui, &mut app.entry_qty, 1, 100000, w_qty);
                     field_ids.push(r.id);
                     field_resps.push(r);
@@ -1508,7 +1772,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(w_type + 32.0);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("PROFİL CİNSİ")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("PROFİL CİNSİ")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         let r = ui.add_sized(
@@ -1532,17 +1800,28 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(w_thk);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("KALINLIK (mm)")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("KALINLIK (mm)")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = drag(ui, &mut app.entry_thick, 0.1, 100.0, 0.5, w_thk);
                     field_ids.push(r.id);
                     field_resps.push(r);
                 });
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
+<<<<<<< HEAD
                     ui.label(RichText::new(" ").strong().size(10.0).color(theme::FAINT()));
                     let b = Button::new(RichText::new(crate::i18n::t("+ Ekle")).strong().size(13.0).color(Color32::WHITE))
                         .fill(theme::GREEN())
                         .stroke(Stroke::new(1.0, theme::GREEN()))
+=======
+                    ui.label(RichText::new(" ").strong().size(10.0).color(theme::FAINT));
+                    let b = Button::new(RichText::new(crate::i18n::t("+ Ekle")).strong().size(13.0).color(Color32::WHITE))
+                        .fill(theme::GREEN)
+                        .stroke(Stroke::new(1.0, theme::GREEN))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         .corner_radius(8.0)
                         .min_size(Vec2::new(entry_btn_w, 28.0));
                     if ui.add(b).clicked() {
@@ -1560,7 +1839,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 let name_w = (ui.available_width() - 188.0).max(90.0);
                 ui.vertical(|ui| {
                     ui.set_max_width(name_w);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("PARÇA ADI")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("PARÇA ADI")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = ui.add_sized(
                         [name_w, 26.0],
                         TextEdit::singleline(&mut app.entry_name)
@@ -1574,7 +1857,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(120.0);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("BOY (mm)")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("BOY (mm)")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = ui.add_sized(
                         [112.0, 26.0],
                         TextEdit::singleline(&mut app.entry_len_text)
@@ -1589,7 +1876,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(56.0);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("ADET")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("ADET")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = drag_int(ui, &mut app.entry_qty, 1, 100000, 52.0);
                     field_ids.push(r.id);
                     field_resps.push(r);
@@ -1600,7 +1891,11 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.spacing_mut().item_spacing.x = 0.0;
                 ui.vertical(|ui| {
                     ui.set_max_width(146.0);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("PROFİL CİNSİ")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("PROFİL CİNSİ")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         let r = ui.add_sized(
@@ -1624,17 +1919,28 @@ fn entry_card(ui: &mut egui::Ui, app: &mut App) {
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
                     ui.set_max_width(120.0);
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("KALINLIK (mm)")).strong().size(10.0).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("KALINLIK (mm)")).strong().size(10.0).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let r = drag(ui, &mut app.entry_thick, 0.1, 100.0, 0.5, 106.0);
                     field_ids.push(r.id);
                     field_resps.push(r);
                 });
                 ui.add_space(entry_gap);
                 ui.vertical(|ui| {
+<<<<<<< HEAD
                     ui.label(RichText::new(" ").strong().size(10.0).color(theme::FAINT()));
                     let b = Button::new(RichText::new(crate::i18n::t("+ Ekle")).strong().size(13.0).color(Color32::WHITE))
                         .fill(theme::GREEN())
                         .stroke(Stroke::new(1.0, theme::GREEN()))
+=======
+                    ui.label(RichText::new(" ").strong().size(10.0).color(theme::FAINT));
+                    let b = Button::new(RichText::new(crate::i18n::t("+ Ekle")).strong().size(13.0).color(Color32::WHITE))
+                        .fill(theme::GREEN)
+                        .stroke(Stroke::new(1.0, theme::GREEN))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         .corner_radius(8.0)
                         .min_size(Vec2::new(entry_btn_w, 28.0));
                     if ui.add(b).clicked() {
@@ -1738,7 +2044,11 @@ fn entry_preview(ui: &mut egui::Ui, app: &App) {
         (
             crate::i18n::t("Boy girip Enter'a basın; ad vermezseniz otomatik verilir (P1, P2, …). Profil cinsi ve kalınlık satırdaki alanlardan alınır.")
                 .to_string(),
+<<<<<<< HEAD
             theme::FAINT(),
+=======
+            theme::FAINT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         )
     } else if let Some((len, name_ovr, qty_ovr)) = App::parse_len_text(raw) {
         let qty = qty_ovr.unwrap_or(app.entry_qty);
@@ -1758,16 +2068,27 @@ fn entry_preview(ui: &mut egui::Ui, app: &App) {
             fmt_n(len),
             qty
         );
+<<<<<<< HEAD
         let mut c = theme::MUTED();
         if t.is_empty() {
             s.push_str(&crate::i18n::t("   —  profil cinsi boş!"));
             c = theme::RED();
+=======
+        let mut c = theme::MUTED;
+        if t.is_empty() {
+            s.push_str(&crate::i18n::t("   —  profil cinsi boş!"));
+            c = theme::RED;
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         }
         (s, c)
     } else {
         (
             crate::i18n::t("Boy anlaşılamadı — geçerli yazımlar:  1200  •  1.200  •  1200x4  •  A1 1200 4").to_string(),
+<<<<<<< HEAD
             theme::RED(),
+=======
+            theme::RED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         )
     };
     ui.label(RichText::new(text).size(11.0).color(col));
@@ -1796,11 +2117,19 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
         }
         card_head(ui, crate::i18n::t("Parça listesi"), crate::i18n::t("Satırları doğrudan düzenleyin; çift tıklayınca hızlı giriş formuna yüklenir."), |ui| {
             if bad > 0 {
+<<<<<<< HEAD
                 chip(ui, &crate::tfmt!("{bad} hatalı satır", "{bad} invalid rows"), theme::RED_SOFT(), theme::RED(), true);
             }
             chip(ui, &crate::tfmt!("{} grup", "{} groups", group_keys.len()), theme::ACCENT_SOFT(), theme::ACCENT_DARK(), false);
             chip(ui, &crate::tfmt!("{} parça", "{} parts", pieces), theme::ACCENT_SOFT(), theme::ACCENT_DARK(), false);
             chip(ui, &crate::tfmt!("{} satır", "{} rows", app.parts.len()), theme::ACCENT_SOFT(), theme::ACCENT_DARK(), false);
+=======
+                chip(ui, &crate::tfmt!("{bad} hatalı satır", "{bad} invalid rows"), theme::RED_SOFT, theme::RED, true);
+            }
+            chip(ui, &crate::tfmt!("{} grup", "{} groups", group_keys.len()), theme::ACCENT_SOFT, theme::ACCENT_DARK, false);
+            chip(ui, &crate::tfmt!("{} parça", "{} parts", pieces), theme::ACCENT_SOFT, theme::ACCENT_DARK, false);
+            chip(ui, &crate::tfmt!("{} satır", "{} rows", app.parts.len()), theme::ACCENT_SOFT, theme::ACCENT_DARK, false);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         });
 
         if app.parts.is_empty() {
@@ -1813,6 +2142,7 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
             return;
         }
 
+<<<<<<< HEAD
         // ---- arama/süzme: yalnız görünümü etkiler, app.parts'ı değiştirmez
         ui.add_space(6.0);
         ui.horizontal(|ui| {
@@ -1828,6 +2158,8 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
         });
         ui.add_space(2.0);
 
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         ScrollArea::vertical()
             .auto_shrink([false, false])
             .max_height(560.0)
@@ -1848,6 +2180,7 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                     Col::new(crate::i18n::t("TOPLAM BOY"), 96.0, Align2::RIGHT_CENTER),
                     Col::new("", 36.0, Align2::CENTER_CENTER),
                 ];
+<<<<<<< HEAD
                 let widths = table_header(ui, "parts", &cols, avail);
                 let known = app.known_types();
                 // son eklenen satır (sınırda ise yok say)
@@ -1855,10 +2188,17 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                 let filter_active = !app.parts_filter.trim().is_empty();
                 let filter_norm = crate::fmt::norm(&app.parts_filter);
                 let mut shown: usize = 0;
+=======
+                let widths = table_header(ui, &cols, avail);
+                let known = app.known_types();
+                // son eklenen satır (sınırda ise yok say)
+                let last_added = app.last_added.filter(|i| *i < app.parts.len());
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 for i in 0..app.parts.len() {
                     if i >= app.parts.len() {
                         break; // döngü sırasında satır silindi
                     }
+<<<<<<< HEAD
                     if filter_active {
                         let hay = crate::fmt::norm(&format!("{} {}", app.parts[i].name, app.parts[i].profile_type));
                         if !hay.contains(filter_norm.as_str()) {
@@ -1870,6 +2210,12 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                     let mut p = orig.clone();
                     let valid_row = p.is_valid();
                     let txt_col = if valid_row { theme::TEXT() } else { theme::RED() };
+=======
+                    let orig = app.parts[i].clone();
+                    let mut p = orig.clone();
+                    let valid_row = p.is_valid();
+                    let txt_col = if valid_row { theme::TEXT } else { theme::RED };
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let mut sel = app.selected.contains(&i);
                     let mut del = false;
                     let is_last = last_added == Some(i);
@@ -1880,9 +2226,15 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                         i,
                         sel,
                         !valid_row,
+<<<<<<< HEAD
                         if is_last { Some(theme::GREEN_SOFT()) } else { None },
                         |ui, cells| {
                             cell_text(ui, cells[0], &format!("{}", i + 1), Align2::RIGHT_CENTER, if is_last { theme::GREEN() } else { theme::FAINT() }, 12.0, is_last);
+=======
+                        if is_last { Some(theme::GREEN_SOFT) } else { None },
+                        |ui, cells| {
+                            cell_text(ui, cells[0], &format!("{}", i + 1), Align2::RIGHT_CENTER, if is_last { theme::GREEN } else { theme::FAINT }, 12.0, is_last);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             cell_check(ui, cells[1], &mut sel);
                             cell_edit(ui, cells[2], &format!("pn{i}"), &mut p.name, txt_col);
                             cell_type(ui, cells[3], &format!("pt{i}"), &mut p.profile_type, &known, txt_col);
@@ -1894,7 +2246,11 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                                 cells[7],
                                 &fmt_n(p.total_length()),
                                 Align2::RIGHT_CENTER,
+<<<<<<< HEAD
                                 theme::TEXT_2(),
+=======
+                                theme::TEXT_2,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                                 12.5,
                                 true,
                             );
@@ -1912,7 +2268,11 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                         p2.rect_filled(
                             Rect::from_min_size(row_resp.rect.left_top(), Vec2::new(3.0, row_resp.rect.height())),
                             0.0,
+<<<<<<< HEAD
                             theme::GREEN(),
+=======
+                            theme::GREEN,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                     }
                     if is_last && app.scroll_to_last {
@@ -1938,6 +2298,7 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                     }
                 }
 
+<<<<<<< HEAD
                 if filter_active && shown == 0 {
                     ui.add_space(10.0);
                     ui.label(
@@ -1952,12 +2313,23 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
                     table_row(ui, &widths, 0, false, false, Some(theme::ACCENT_SOFT()), |ui, cells| {
                         let label = Rect::from_min_max(cells[0].left_top(), cells[6].right_bottom());
                         cell_text(ui, label, "TOPLAM", Align2::LEFT_CENTER, theme::ACCENT_DARK(), 12.0, true);
+=======
+                // toplam satırı
+                if valid_parts > 0 {
+                    table_row(ui, &widths, 0, false, false, Some(theme::ACCENT_SOFT), |ui, cells| {
+                        let label = Rect::from_min_max(cells[0].left_top(), cells[6].right_bottom());
+                        cell_text(ui, label, "TOPLAM", Align2::LEFT_CENTER, theme::ACCENT_DARK, 12.0, true);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         cell_text(
                             ui,
                             cells[7],
                             &fmt_n(total),
                             Align2::RIGHT_CENTER,
+<<<<<<< HEAD
                             theme::ACCENT_DARK(),
+=======
+                            theme::ACCENT_DARK,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             13.0,
                             true,
                         );
@@ -1971,16 +2343,28 @@ fn parts_table_card(ui: &mut egui::Ui, app: &mut App) {
             let (r, _) = ui.allocate_exact_size(Vec2::new(16.0, 14.0), Sense::hover());
             let dot = Rect::from_min_size(r.left_top() + Vec2::new(2.0, 3.0), Vec2::splat(8.0));
             let p2 = ui.painter_at(dot);
+<<<<<<< HEAD
             p2.rect_filled(dot, CornerRadius::same(2), theme::GREEN_SOFT());
             p2.rect_filled(
                 Rect::from_min_size(dot.left_top(), Vec2::new(3.0, dot.height())),
                 0.0,
                 theme::GREEN(),
+=======
+            p2.rect_filled(dot, CornerRadius::same(2), theme::GREEN_SOFT);
+            p2.rect_filled(
+                Rect::from_min_size(dot.left_top(), Vec2::new(3.0, dot.height())),
+                0.0,
+                theme::GREEN,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
             ui.label(
                 RichText::new(crate::i18n::t("Son eklenen satır   •   Satıra çift tık: hızlı giriş formuna yükler   •   Enter: ekler"))
                     .size(10.5)
+<<<<<<< HEAD
                     .color(theme::FAINT()),
+=======
+                    .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
         });
     });
@@ -2009,7 +2393,11 @@ fn groups_panel(ui: &mut egui::Ui, app: &mut App) {
         ui.label(
             RichText::new(crate::i18n::t("Henüz geçerli parça yok. Parça ekledikçe profil cinsi + kalınlık grupları burada listelenir."))
                 .size(11.5)
+<<<<<<< HEAD
                 .color(theme::MUTED()),
+=======
+                .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         return;
     }
@@ -2017,7 +2405,11 @@ fn groups_panel(ui: &mut egui::Ui, app: &mut App) {
         RichText::new(crate::tfmt!("Grup dağılımı ({} grup)", "Group distribution ({} groups)", groups.len()))
             .strong()
             .size(13.0)
+<<<<<<< HEAD
             .color(theme::TEXT()),
+=======
+            .color(theme::TEXT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     ui.add_space(6.0);
     let cols = [
@@ -2026,6 +2418,7 @@ fn groups_panel(ui: &mut egui::Ui, app: &mut App) {
         Col::new(crate::i18n::t("PARÇA"), 48.0, Align2::RIGHT_CENTER),
         Col::new(crate::i18n::t("TOPLAM (m)"), 66.0, Align2::RIGHT_CENTER),
     ];
+<<<<<<< HEAD
     let widths = table_header(ui, "groups", &cols, ui.available_width());
     for (i, (t, th, q, total)) in groups.iter().enumerate() {
         table_row(ui, &widths, i, false, false, None, |ui, cells| {
@@ -2033,6 +2426,15 @@ fn groups_panel(ui: &mut egui::Ui, app: &mut App) {
             cell_text(ui, cells[1], &fmt_n(*th), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
             cell_text(ui, cells[2], &q.to_string(), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
             cell_text(ui, cells[3], &fmt_n2(*total / 1000.0), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, true);
+=======
+    let widths = table_header(ui, &cols, ui.available_width());
+    for (i, (t, th, q, total)) in groups.iter().enumerate() {
+        table_row(ui, &widths, i, false, false, None, |ui, cells| {
+            cell_text(ui, cells[0], t, Align2::LEFT_CENTER, theme::TEXT, 12.0, false);
+            cell_text(ui, cells[1], &fmt_n(*th), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+            cell_text(ui, cells[2], &q.to_string(), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+            cell_text(ui, cells[3], &fmt_n2(*total / 1000.0), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, true);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         });
     }
 }
@@ -2056,28 +2458,44 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
             crate::i18n::t("BOY PROFİL"),
             &if empty { "–".into() } else { bars.to_string() },
             &if empty { String::new() } else { crate::tfmt!("{} grup", "{} groups", app.results.len()) },
+<<<<<<< HEAD
             theme::ACCENT(),
+=======
+            theme::ACCENT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         stat_card(
             ui,
             crate::i18n::t("PARÇA"),
             &if empty { "–".into() } else { pieces.to_string() },
             crate::i18n::t("Kesilen parça sayısı"),
+<<<<<<< HEAD
             theme::TEXT(),
+=======
+            theme::TEXT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         stat_card(
             ui,
             crate::i18n::t("ORTALAMA FIRE"),
             &if total_stock > 0.0 { format!("%{}", fmt_n1(waste_pct)) } else { "–".into() },
             &if total_stock > 0.0 { crate::tfmt!("{} mm fire", "{} mm waste", fmt_n(waste)) } else { String::new() },
+<<<<<<< HEAD
             theme::AMBER(),
+=======
+            theme::AMBER,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         stat_card(
             ui,
             crate::i18n::t("TOPLAM STOK"),
             &if total_stock > 0.0 { format!("{} mm", fmt_n(total_stock)) } else { "–".into() },
             "",
+<<<<<<< HEAD
             theme::GREEN(),
+=======
+            theme::GREEN,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     });
     ui.add_space(10.0);
@@ -2095,7 +2513,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                     app.export_plan_clipboard();
                 }
                 ui.vertical(|ui| {
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("Grup filtresi")).size(10.5).color(theme::FAINT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("Grup filtresi")).size(10.5).color(theme::FAINT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     let mut sel = app.plan_filter;
                     let opts: Vec<String> = std::iter::once(crate::i18n::t("Tüm gruplar").to_string())
                         .chain(
@@ -2153,7 +2575,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
         }
         ui.add_space(2.0);
         ui.horizontal_wrapped(|ui| {
+<<<<<<< HEAD
             ui.label(RichText::new(crate::i18n::t("Renk açıklaması:")).strong().size(11.0).color(theme::MUTED()));
+=======
+            ui.label(RichText::new(crate::i18n::t("Renk açıklaması:")).strong().size(11.0).color(theme::MUTED));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             for name in &names {
                 let c = colors.get(name);
                 legend_swatch(ui, name, Color32::from_rgb(c.0, c.1, c.2));
@@ -2161,7 +2587,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
             if !names.is_empty() {
                 ui.separator();
             }
+<<<<<<< HEAD
             legend_swatch(ui, crate::i18n::t("Kerf payı"), theme::KERF_RED());
+=======
+            legend_swatch(ui, crate::i18n::t("Kerf payı"), theme::KERF_RED);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             legend_swatch(ui, crate::i18n::t("Baş/son kırpma"), Color32::from_rgb(203, 213, 225));
         });
         ui.add_space(6.0);
@@ -2181,7 +2611,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                 for grp in &groups {
                     // grup başlığı
                     let hr = Rect::from_min_size(egui::Pos2::new(x, y), Vec2::new(w, 28.0));
+<<<<<<< HEAD
                     painter.rect_filled(hr, CornerRadius::same(6), theme::TABLE_HEAD());
+=======
+                    painter.rect_filled(hr, CornerRadius::same(6), theme::TABLE_HEAD);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     painter.text(
                         egui::Pos2::new(x + 10.0, y + 14.0),
                         Align2::LEFT_CENTER,
@@ -2200,20 +2634,32 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                             let tx = x + (m as f32 * sc);
                             painter.line_segment(
                                 [egui::Pos2::new(tx, y + 6.0), egui::Pos2::new(tx, y + 12.0)],
+<<<<<<< HEAD
                                 Stroke::new(1.0, theme::BORDER_STRONG()),
+=======
+                                Stroke::new(1.0, theme::BORDER_STRONG),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             );
                             painter.text(
                                 egui::Pos2::new(tx, y + 4.0),
                                 Align2::CENTER_BOTTOM,
                                 format!("{} m", m / 1000.0),
                                 FontId::proportional(9.0),
+<<<<<<< HEAD
                                 theme::FAINT(),
+=======
+                                theme::FAINT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             );
                             m += 1000.0;
                         }
                         painter.line_segment(
                             [egui::Pos2::new(x, y + 12.0), egui::Pos2::new(x + w, y + 12.0)],
+<<<<<<< HEAD
                             Stroke::new(1.0, theme::BORDER()),
+=======
+                            Stroke::new(1.0, theme::BORDER),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                         y += 16.0;
                     }
@@ -2224,7 +2670,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                             Align2::LEFT_CENTER,
                             &row.label(),
                             FontId::proportional(12.5),
+<<<<<<< HEAD
                             theme::TEXT_2(),
+=======
+                            theme::TEXT_2,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                         y += 20.0;
                         draw_plan_bar(&painter, &row.bar, x, y, w, 42.0, max_len, &mut colors, ui);
@@ -2237,7 +2687,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                                 Align2::LEFT_CENTER,
                                 &ln,
                                 FontId::proportional(11.5),
+<<<<<<< HEAD
                                 theme::MUTED(),
+=======
+                                theme::MUTED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             );
                             y += 16.0;
                         }
@@ -2254,7 +2708,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                         Align2::LEFT_CENTER,
                         crate::i18n::t("Parça dökümü:"),
                         FontId::proportional(12.0),
+<<<<<<< HEAD
                         theme::FAINT(),
+=======
+                        theme::FAINT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     );
                     y += 17.0;
                     for ln in wrap_items_ui(ui, &parts, "   •   ", 12.5, w) {
@@ -2263,7 +2721,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                             Align2::LEFT_CENTER,
                             &ln,
                             FontId::proportional(12.5),
+<<<<<<< HEAD
                             theme::TEXT(),
+=======
+                            theme::TEXT,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                         y += 17.0;
                     }
@@ -2279,7 +2741,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                             Align2::LEFT_CENTER,
                             crate::i18n::t("SIĞMAYAN:"),
                             FontId::proportional(11.5),
+<<<<<<< HEAD
                             theme::RED(),
+=======
+                            theme::RED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                         y += 17.0;
                         for ln in wrap_items_ui(ui, &rej, ", ", 12.5, w) {
@@ -2288,7 +2754,11 @@ fn plan_page(ui: &mut egui::Ui, app: &mut App) {
                                 Align2::LEFT_CENTER,
                                 &ln,
                                 FontId::proportional(12.5),
+<<<<<<< HEAD
                                 theme::FIREBRICK(),
+=======
+                                theme::FIREBRICK,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             );
                             y += 17.0;
                         }
@@ -2314,7 +2784,11 @@ fn legend_swatch(ui: &mut egui::Ui, label: impl Into<String>, c: Color32) {
     let font = FontId::proportional(11.5);
     let tw = ui
         .painter()
+<<<<<<< HEAD
         .layout_no_wrap(label.to_string(), font.clone(), theme::TEXT_2())
+=======
+        .layout_no_wrap(label.to_string(), font.clone(), theme::TEXT_2)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .rect
         .width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(tw + 28.0, 20.0), Sense::hover());
@@ -2335,7 +2809,11 @@ fn legend_swatch(ui: &mut egui::Ui, label: impl Into<String>, c: Color32) {
         Align2::LEFT_CENTER,
         label,
         font,
+<<<<<<< HEAD
         theme::TEXT_2(),
+=======
+        theme::TEXT_2,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
 }
 
@@ -2471,7 +2949,11 @@ fn draw_plan_bar(
             p.rect_filled(
                 Rect::from_min_size(egui::Pos2::new(x + pos as f32 * sc, y), Vec2::new(kw, h)),
                 0.0,
+<<<<<<< HEAD
                 theme::KERF_RED(),
+=======
+                theme::KERF_RED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
             pos += bar.kerf;
         }
@@ -2481,7 +2963,11 @@ fn draw_plan_bar(
     if fw > 1.0 {
         let fr = Rect::from_min_size(egui::Pos2::new(fx, y), Vec2::new(fw, h));
         p.rect_filled(fr, 0.0, Color32::from_rgb(226, 232, 240));
+<<<<<<< HEAD
         p.rect_stroke(fr, 0.0, Stroke::new(1.0, theme::FAINT()), egui::StrokeKind::Inside);
+=======
+        p.rect_stroke(fr, 0.0, Stroke::new(1.0, theme::FAINT), egui::StrokeKind::Inside);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         let t = crate::tfmt!("Kalan {}", "Remaining {}", fmt_n(bar.free()));
         if tw(ui, &t, 9.5) <= fw - 4.0 {
             p.text(
@@ -2489,7 +2975,11 @@ fn draw_plan_bar(
                 Align2::CENTER_CENTER,
                 &t,
                 FontId::proportional(9.5),
+<<<<<<< HEAD
                 theme::MUTED(),
+=======
+                theme::MUTED,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
         }
     }
@@ -2535,21 +3025,34 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
     let waste_cost: f64 = app.results.iter().map(|r| r.waste_cost()).sum();
 
     ui.horizontal(|ui| {
+<<<<<<< HEAD
         stat_card(ui, crate::i18n::t("BOY PROFİL"), &if empty { "–".into() } else { bars.to_string() }, "", theme::ACCENT());
         stat_card(ui, crate::i18n::t("PARÇA"), &if empty { "–".into() } else { pieces.to_string() }, "", theme::TEXT());
+=======
+        stat_card(ui, crate::i18n::t("BOY PROFİL"), &if empty { "–".into() } else { bars.to_string() }, "", theme::ACCENT);
+        stat_card(ui, crate::i18n::t("PARÇA"), &if empty { "–".into() } else { pieces.to_string() }, "", theme::TEXT);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         stat_card(
             ui,
             crate::i18n::t("ORTALAMA FIRE"),
             &if total_stock > 0.0 { format!("%{}", fmt_n1(waste_pct)) } else { "–".into() },
             "",
+<<<<<<< HEAD
             theme::AMBER(),
+=======
+            theme::AMBER,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         stat_card(
             ui,
             crate::i18n::t("MALZEME MALİYETİ"),
             &if mat_cost > 0.0 { fmt_n2(mat_cost) } else { "–".into() },
             &if waste_cost > 0.0 { crate::tfmt!("fire: {}", "waste: {}", fmt_n2(waste_cost)) } else { String::new() },
+<<<<<<< HEAD
             theme::GREEN(),
+=======
+            theme::GREEN,
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     });
     ui.add_space(10.0);
@@ -2579,6 +3082,7 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
                     Col::new(crate::i18n::t("FIRE MALİYETİ"), 96.0, Align2::RIGHT_CENTER),
                     Col::new(crate::i18n::t("SIĞMAYAN"), 68.0, Align2::RIGHT_CENTER),
                 ];
+<<<<<<< HEAD
                 let widths = table_header(ui, "summary", &cols, avail);
                 for (i, r) in app.results.iter().enumerate() {
                     let pct = r.waste_percent();
@@ -2602,6 +3106,31 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
                         cell_text(ui, cells[8], &fmt_n2(r.stock_kg()), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
                         cell_text(ui, cells[9], &fmt_n2(r.stock_cost()), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
                         cell_text(ui, cells[10], &fmt_n2(r.waste_cost()), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
+=======
+                let widths = table_header(ui, &cols, avail);
+                for (i, r) in app.results.iter().enumerate() {
+                    let pct = r.waste_percent();
+                    let pct_col = if pct < 5.0 {
+                        theme::GREEN
+                    } else if pct < 15.0 {
+                        theme::AMBER
+                    } else {
+                        theme::RED
+                    };
+                    let rej_col = if r.rejected.is_empty() { theme::TEXT_2 } else { theme::RED };
+                    table_row(ui, &widths, i, false, false, None, |ui, cells| {
+                        cell_text(ui, cells[0], &r.profile_type, Align2::LEFT_CENTER, theme::TEXT, 12.5, true);
+                        cell_text(ui, cells[1], &fmt_n(r.thickness), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[2], &r.stock_length_text(), Align2::LEFT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[3], &r.bar_count().to_string(), Align2::RIGHT_CENTER, theme::TEXT, 12.0, true);
+                        cell_text(ui, cells[4], &r.piece_count().to_string(), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[5], &fmt_n1(r.parts_length()), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[6], &fmt_n1(r.waste_length()), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[7], &format!("%{}", fmt_n2(pct)), Align2::RIGHT_CENTER, pct_col, 12.0, true);
+                        cell_text(ui, cells[8], &fmt_n2(r.stock_kg()), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[9], &fmt_n2(r.stock_cost()), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                        cell_text(ui, cells[10], &fmt_n2(r.waste_cost()), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         cell_text(ui, cells[11], &r.rejected.len().to_string(), Align2::RIGHT_CENTER, rej_col, 12.0, true);
                     });
                 }
@@ -2610,6 +3139,7 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
                 let tot_parts_len: f64 = app.results.iter().map(|r| r.parts_length()).sum();
                 let tot_kg: f64 = app.results.iter().map(|r| r.stock_kg()).sum();
                 let tot_rej: usize = app.results.iter().map(|r| r.rejected.len()).sum();
+<<<<<<< HEAD
                 table_row(ui, &widths, 0, false, false, Some(theme::ACCENT_SOFT()), |ui, cells| {
                     cell_text(ui, cells[0], "TOPLAM", Align2::LEFT_CENTER, theme::ACCENT_DARK(), 12.0, true);
                     cell_text(ui, cells[4], &tot_parts.to_string(), Align2::RIGHT_CENTER, theme::ACCENT_DARK(), 12.0, true);
@@ -2619,6 +3149,17 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
                     cell_text(ui, cells[9], &fmt_n2(mat_cost), Align2::RIGHT_CENTER, theme::ACCENT_DARK(), 12.0, true);
                     cell_text(ui, cells[10], &fmt_n2(waste_cost), Align2::RIGHT_CENTER, theme::ACCENT_DARK(), 12.0, true);
                     cell_text(ui, cells[11], &tot_rej.to_string(), Align2::RIGHT_CENTER, theme::ACCENT_DARK(), 12.0, true);
+=======
+                table_row(ui, &widths, 0, false, false, Some(theme::ACCENT_SOFT), |ui, cells| {
+                    cell_text(ui, cells[0], "TOPLAM", Align2::LEFT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[4], &tot_parts.to_string(), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[5], &fmt_n1(tot_parts_len), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[6], &fmt_n1(waste), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[8], &fmt_n2(tot_kg), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[9], &fmt_n2(mat_cost), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[10], &fmt_n2(waste_cost), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+                    cell_text(ui, cells[11], &tot_rej.to_string(), Align2::RIGHT_CENTER, theme::ACCENT_DARK, 12.0, true);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
             });
         ui.add_space(8.0);
@@ -2628,7 +3169,11 @@ fn summary_page(ui: &mut egui::Ui, app: &mut App) {
                  dosyasındaki kg/m ve Fiyat/m değerleri doluysa hesaplanır.",
             )
             .size(11.0)
+<<<<<<< HEAD
             .color(theme::FAINT()),
+=======
+            .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
     });
 }
@@ -2737,14 +3282,22 @@ fn material_price_editor(ui: &mut egui::Ui, app: &mut App) {
         RichText::new(crate::i18n::t("MALZEME FİYATLARI"))
             .strong()
             .size(12.5)
+<<<<<<< HEAD
             .color(theme::ACCENT_DARK()),
+=======
+            .color(theme::ACCENT_DARK),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     ui.label(
         RichText::new(crate::i18n::t(
             "Fiyat/m teklifin para birimindedir; girilmezse eski proje dosyasındaki stok fiyatı kullanılır.",
         ))
         .size(10.5)
+<<<<<<< HEAD
         .color(theme::FAINT()),
+=======
+        .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     );
     ui.add_space(2.0);
     let groups = part_groups(app);
@@ -2752,7 +3305,11 @@ fn material_price_editor(ui: &mut egui::Ui, app: &mut App) {
         ui.label(
             RichText::new(crate::i18n::t("Parça girince profil grupları burada listelenir."))
                 .size(11.0)
+<<<<<<< HEAD
                 .color(theme::MUTED()),
+=======
+                .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         );
         return;
     }
@@ -2764,7 +3321,11 @@ fn material_price_editor(ui: &mut egui::Ui, app: &mut App) {
         ] {
             ui.add_sized(
                 [w, 12.0],
+<<<<<<< HEAD
                 Label::new(RichText::new(cap).strong().size(9.5).color(theme::FAINT())),
+=======
+                Label::new(RichText::new(cap).strong().size(9.5).color(theme::FAINT)),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
         }
     });
@@ -2772,11 +3333,19 @@ fn material_price_editor(ui: &mut egui::Ui, app: &mut App) {
         ui.horizontal(|ui| {
             ui.add_sized(
                 [150.0, 24.0],
+<<<<<<< HEAD
                 Label::new(RichText::new(ptype.clone()).size(12.5).color(theme::TEXT())),
             );
             ui.add_sized(
                 [74.0, 24.0],
                 Label::new(RichText::new(fmt_n(*th)).size(12.0).color(theme::TEXT_2())),
+=======
+                Label::new(RichText::new(ptype.clone()).size(12.5).color(theme::TEXT)),
+            );
+            ui.add_sized(
+                [74.0, 24.0],
+                Label::new(RichText::new(fmt_n(*th)).size(12.0).color(theme::TEXT_2)),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             );
             let mut v = shown_material_price(app, ptype, *th);
             let r = drag(ui, &mut v, 0.0, 1.0e9, 1.0, 104.0);
@@ -2792,11 +3361,19 @@ fn material_price_editor(ui: &mut egui::Ui, app: &mut App) {
 /// Ayar bölümü: açık gri kutu + mavi başlık.
 fn q_section<R>(ui: &mut egui::Ui, title: impl Into<String>, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     Frame::new()
+<<<<<<< HEAD
         .fill(theme::PAGE())
         .corner_radius(8.0)
         .inner_margin(Margin::same(12))
         .show(ui, |ui| {
             ui.label(RichText::new(title).strong().size(12.5).color(theme::ACCENT_DARK()));
+=======
+        .fill(theme::PAGE)
+        .corner_radius(8.0)
+        .inner_margin(Margin::same(12))
+        .show(ui, |ui| {
+            ui.label(RichText::new(title).strong().size(12.5).color(theme::ACCENT_DARK));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             ui.add_space(4.0);
             add(ui)
         })
@@ -2806,7 +3383,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
     Panel::left("quote_left")
         .min_size(470.0)
         .max_size(480.0)
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::CARD()))
+=======
+        .frame(Frame::new().fill(theme::CARD))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| {
             ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 q_section(ui, crate::i18n::t("FİRMA VE MÜŞTERİ"), |ui| {
@@ -2902,7 +3483,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                             crate::i18n::t("Nakliye, kaynak, boya, montaj gibi kalemler teklife eklenir ve ara toplama dahil edilir."),
                         )
                         .size(11.0)
+<<<<<<< HEAD
                         .color(theme::FAINT()),
+=======
+                        .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     );
                     ui.add_space(4.0);
                     if !app.quote.extra_items.is_empty() {
@@ -2910,7 +3495,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                             for (cap, w) in [(crate::i18n::t("AÇIKLAMA"), 108.0), (crate::i18n::t("ADET"), 50.0), (crate::i18n::t("BİRİM"), 44.0), (crate::i18n::t("BİRİM FİYAT"), 82.0)] {
                                 ui.add_sized(
                                     [w, 12.0],
+<<<<<<< HEAD
                                     Label::new(RichText::new(cap).strong().size(9.5).color(theme::FAINT())),
+=======
+                                    Label::new(RichText::new(cap).strong().size(9.5).color(theme::FAINT)),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                                 );
                             }
                         });
@@ -2967,6 +3556,7 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                             preset_handle(ui, "q_vat_handle", &mut app.vat_text, &vat_presets(), crate::i18n::t("Hazır KDV oranları"));
                         });
                     });
+<<<<<<< HEAD
                     labeled_tip(
                         ui,
                         crate::i18n::t("KDV tevkifatı (ör. 5/10)"),
@@ -2981,6 +3571,17 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                             });
                         },
                     );
+=======
+                    labeled(ui, crate::i18n::t("KDV tevkifatı (ör. 5/10)"), |ui| {
+                        ui.horizontal(|ui| {
+                            let r = text_field(ui, &mut app.withholding_text, 90.0);
+                            if r.changed() {
+                                app.mark_dirty();
+                            }
+                            preset_handle(ui, "q_wh_handle", &mut app.withholding_text, &wh_presets(), crate::i18n::t("Hazır tevkifat seçenekleri"));
+                        });
+                    });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
                 ui.add_space(8.0);
 
@@ -3026,7 +3627,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                                 crate::i18n::t("Yazdığınız tutar teklifin toplamı olur; KDV bu tutarın üzerine eklenir. Malzeme ve kesim birim fiyatları, yazdığınız tutara (yuvarlama dahil) göre otomatik ayarlanır; ek kalemler sabit kalır.")
                             })
                             .size(11.0)
+<<<<<<< HEAD
                             .color(theme::FAINT()),
+=======
+                            .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                         if auto_total > 0.0 {
                             ui.label(
@@ -3037,7 +3642,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                                     app.quote.currency
                                 ))
                                 .size(11.0)
+<<<<<<< HEAD
                                 .color(theme::MUTED()),
+=======
+                                .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                             );
                         }
                     }
@@ -3073,7 +3682,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                                 dir = dir
                             ))
                             .size(11.0)
+<<<<<<< HEAD
                             .color(theme::FAINT()),
+=======
+                            .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                     }
                 });
@@ -3128,13 +3741,21 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                          ayarlarını (teklif no hariç) kalıcı kaydeder; yeni projelerde ve program açılışında hazır gelir.",
                     )
                     .size(11.0)
+<<<<<<< HEAD
                     .color(theme::FAINT()),
+=======
+                    .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
             });
         });
 
     CentralPanel::default()
+<<<<<<< HEAD
         .frame(Frame::new().fill(theme::PAGE()))
+=======
+        .frame(Frame::new().fill(theme::PAGE))
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         .show(ui, |ui| {
             app.refresh_quote();
             let q = app.read_quote();
@@ -3167,6 +3788,7 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                         Col::new(crate::i18n::t("BİRİM FİYAT"), 100.0, Align2::RIGHT_CENTER),
                         Col::new(crate::i18n::t("TUTAR"), 110.0, Align2::RIGHT_CENTER),
                     ];
+<<<<<<< HEAD
                     let widths = table_header(ui, "quote", &cols, avail);
                     for (i, l) in r.lines.iter().enumerate() {
                         table_row(ui, &widths, i, false, false, None, |ui, cells| {
@@ -3176,6 +3798,17 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                             cell_text(ui, cells[3], &l.unit, Align2::LEFT_CENTER, theme::MUTED(), 12.0, false);
                             cell_text(ui, cells[4], &fmt_n2(l.unit_price), Align2::RIGHT_CENTER, theme::TEXT_2(), 12.0, false);
                             cell_text(ui, cells[5], &fmt_n2(l.amount), Align2::RIGHT_CENTER, theme::TEXT(), 12.0, true);
+=======
+                    let widths = table_header(ui, &cols, avail);
+                    for (i, l) in r.lines.iter().enumerate() {
+                        table_row(ui, &widths, i, false, false, None, |ui, cells| {
+                            cell_text(ui, cells[0], &crate::i18n::t_section(&l.section), Align2::LEFT_CENTER, theme::MUTED, 12.0, false);
+                            cell_text(ui, cells[1], &l.description, Align2::LEFT_CENTER, theme::TEXT, 12.5, false);
+                            cell_text(ui, cells[2], &fmt_n2(l.qty), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                            cell_text(ui, cells[3], &l.unit, Align2::LEFT_CENTER, theme::MUTED, 12.0, false);
+                            cell_text(ui, cells[4], &fmt_n2(l.unit_price), Align2::RIGHT_CENTER, theme::TEXT_2, 12.0, false);
+                            cell_text(ui, cells[5], &fmt_n2(l.amount), Align2::RIGHT_CENTER, theme::TEXT, 12.0, true);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         });
                     }
 
@@ -3194,7 +3827,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                                 crate::i18n::t("Toplam ücret elle girildi; birim fiyatlar bu tutara (yuvarlama dahil) göre otomatik ayarlandı."),
                             )
                             .size(11.5)
+<<<<<<< HEAD
                             .color(theme::FAINT()),
+=======
+                            .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                         );
                     }
 
@@ -3242,7 +3879,11 @@ fn quote_page(ui: &mut egui::Ui, app: &mut App) {
                     let total_label = if wo { crate::i18n::t("ÖDENECEK TOPLAM") } else { crate::i18n::t("GENEL TOPLAM") };
                     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, 48.0), Sense::hover());
                     let p = ui.painter_at(rect);
+<<<<<<< HEAD
                     p.rect_filled(rect, CornerRadius::same(8), theme::ACCENT());
+=======
+                    p.rect_filled(rect, CornerRadius::same(8), theme::ACCENT);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     p.text(
                         egui::Pos2::new(rect.left() + 14.0, rect.center().y),
                         Align2::LEFT_CENTER,
@@ -3307,17 +3948,29 @@ fn total_row(ui: &mut egui::Ui, cap: &str, val: &str, strong: bool, w: f32) {
     ui.allocate_ui_with_layout(Vec2::new(w, 20.0), Layout::left_to_right(Align::Center), |ui| {
         ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
             let cap_text = if strong {
+<<<<<<< HEAD
                 RichText::new(cap).strong().size(12.5).color(theme::TEXT())
             } else {
                 RichText::new(cap).size(12.5).color(theme::MUTED())
+=======
+                RichText::new(cap).strong().size(12.5).color(theme::TEXT)
+            } else {
+                RichText::new(cap).size(12.5).color(theme::MUTED)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             };
             ui.label(cap_text);
         });
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             let vt = if strong {
+<<<<<<< HEAD
                 RichText::new(val).strong().size(13.0).color(theme::TEXT())
             } else {
                 RichText::new(val).size(12.5).color(theme::TEXT_2())
+=======
+                RichText::new(val).strong().size(13.0).color(theme::TEXT)
+            } else {
+                RichText::new(val).size(12.5).color(theme::TEXT_2)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
             };
             ui.label(vt);
         });
@@ -3332,6 +3985,7 @@ fn total_row(ui: &mut egui::Ui, cap: &str, val: &str, strong: bool, w: f32) {
 // sayfa: Hakkında
 // ============================================================================
 
+<<<<<<< HEAD
 /// Hakkında sayfasındaki numaralı/maddeli satır: küçük mavi numara/rota + metin.
 fn about_row(ui: &mut egui::Ui, badge: &str, text: &str) {
     ui.horizontal_wrapped(|ui| {
@@ -3351,6 +4005,199 @@ fn about_bullet(ui: &mut egui::Ui, text: &str) {
         ui.label(RichText::new(text).size(12.5).color(theme::TEXT_2()));
     });
     ui.add_space(3.0);
+=======
+/// Hakkında sayfası özellik karoları simgeleri.
+#[derive(Clone, Copy)]
+enum AboutIcon {
+    Shuffle,
+    Sliders,
+    Doc,
+    Tray,
+    Cube,
+    Globe,
+}
+
+/// 20x20 koordinat uzayında karo simgesi çizer (draw_glyph ile aynı ölçek mantığı).
+fn draw_about_icon(p: &egui::Painter, g: AboutIcon, c: egui::Pos2, size: f32, col: Color32) {
+    let s = size / 20.0;
+    let x0 = c.x - size / 2.0;
+    let y0 = c.y - size / 2.0;
+    let pt = |px: f32, py: f32| egui::Pos2::new(x0 + px * s, y0 + py * s);
+    let stroke = Stroke::new(1.7 * s, col);
+    match g {
+        // parça karıştırma: çapraz iki ok
+        AboutIcon::Shuffle => {
+            p.line_segment([pt(3.0, 6.0), pt(15.5, 6.0)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(13.0, 3.0), pt(17.5, 6.0), pt(13.0, 9.0)],
+                col,
+                Stroke::NONE,
+            ));
+            p.line_segment([pt(17.0, 14.0), pt(4.5, 14.0)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(7.0, 11.0), pt(2.5, 14.0), pt(7.0, 17.0)],
+                col,
+                Stroke::NONE,
+            ));
+        }
+        // kesim ayarları: kaydırıcılar
+        AboutIcon::Sliders => {
+            p.line_segment([pt(3.0, 5.0), pt(17.0, 5.0)], stroke);
+            p.line_segment([pt(3.0, 10.0), pt(17.0, 10.0)], stroke);
+            p.line_segment([pt(3.0, 15.0), pt(17.0, 15.0)], stroke);
+            p.circle_filled(pt(12.5, 5.0), 2.6 * s, col);
+            p.circle_filled(pt(6.5, 10.0), 2.6 * s, col);
+            p.circle_filled(pt(13.5, 15.0), 2.6 * s, col);
+        }
+        // rapor / PDF sayfası
+        AboutIcon::Doc => {
+            p.line_segment([pt(5.0, 2.5), pt(11.5, 2.5)], stroke);
+            p.line_segment([pt(11.5, 2.5), pt(11.5, 6.0)], stroke);
+            p.line_segment([pt(11.5, 6.0), pt(15.0, 6.0)], stroke);
+            p.line_segment([pt(15.0, 6.0), pt(15.0, 17.5)], stroke);
+            p.line_segment([pt(15.0, 17.5), pt(5.0, 17.5)], stroke);
+            p.line_segment([pt(5.0, 17.5), pt(5.0, 2.5)], stroke);
+            p.line_segment([pt(11.5, 2.5), pt(15.0, 6.0)], stroke);
+            p.line_segment([pt(7.5, 10.5), pt(12.5, 10.5)], stroke);
+            p.line_segment([pt(7.5, 13.5), pt(12.5, 13.5)], stroke);
+        }
+        // içe aktarma: tepsiye düşen ok
+        AboutIcon::Tray => {
+            p.line_segment([pt(10.0, 3.0), pt(10.0, 11.5)], stroke);
+            p.add(egui::Shape::convex_polygon(
+                vec![pt(6.5, 8.5), pt(10.0, 12.5), pt(13.5, 8.5)],
+                col,
+                Stroke::NONE,
+            ));
+            p.line_segment([pt(3.0, 13.0), pt(3.0, 17.0)], stroke);
+            p.line_segment([pt(3.0, 17.0), pt(17.0, 17.0)], stroke);
+            p.line_segment([pt(17.0, 17.0), pt(17.0, 13.0)], stroke);
+        }
+        // .pnest proje kutusu
+        AboutIcon::Cube => {
+            p.line_segment([pt(4.0, 7.0), pt(4.0, 15.5)], stroke);
+            p.line_segment([pt(4.0, 15.5), pt(12.0, 15.5)], stroke);
+            p.line_segment([pt(12.0, 15.5), pt(12.0, 7.0)], stroke);
+            p.line_segment([pt(12.0, 7.0), pt(4.0, 7.0)], stroke);
+            p.line_segment([pt(4.0, 7.0), pt(8.0, 3.5)], stroke);
+            p.line_segment([pt(8.0, 3.5), pt(16.0, 3.5)], stroke);
+            p.line_segment([pt(16.0, 3.5), pt(16.0, 12.0)], stroke);
+            p.line_segment([pt(16.0, 12.0), pt(12.0, 15.5)], stroke);
+            p.line_segment([pt(12.0, 7.0), pt(16.0, 3.5)], stroke);
+        }
+        // çift dil: küre
+        AboutIcon::Globe => {
+            p.circle_stroke(pt(10.0, 10.0), 7.5 * s, stroke);
+            p.line_segment([pt(2.5, 10.0), pt(17.5, 10.0)], stroke);
+            p.line_segment([pt(10.0, 2.5), pt(10.0, 17.5)], stroke);
+            p.line_segment([pt(4.9, 6.4), pt(15.1, 6.4)], stroke);
+            p.line_segment([pt(4.9, 13.6), pt(15.1, 13.6)], stroke);
+        }
+    }
+}
+
+/// Hakkında sayfası karosu: yumuşak zeminli, ince çerçeveli küçük kutu.
+/// `min_h` sıfırdan büyükse satırdaki karoların alt kenarları hizalanır.
+fn about_tile<R>(ui: &mut egui::Ui, min_h: f32, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    Frame::new()
+        .fill(theme::ROW_ALT)
+        .stroke(Stroke::new(1.0, theme::BORDER))
+        .corner_radius(CornerRadius::same(8))
+        .inner_margin(Margin::same(12))
+        .show(ui, |ui| {
+            if min_h > 0.0 {
+                ui.set_min_height(min_h);
+            }
+            add(ui)
+        })
+        .inner
+}
+
+/// Metnin sarıldıktan sonraki yüksekliğini ölçer (eşit yükseklikli karolar için).
+fn about_text_height(ui: &egui::Ui, text: &str, font_size: f32, wrap_w: f32) -> f32 {
+    ui.painter()
+        .layout(
+            text.to_string(),
+            FontId::proportional(font_size),
+            Color32::WHITE,
+            wrap_w,
+        )
+        .rect
+        .height()
+}
+
+/// Bir ızgara satırındaki iki karo için eşit minimum yükseklik hesaplar.
+/// 64 = karo iç kenar boşluğu (24) + simge/rozet alanı (30+10).
+fn about_tile_row_h(ui: &egui::Ui, descs: [&str; 2]) -> f32 {
+    let text_w = (ui.available_width() - 8.0) / 2.0 - 64.0;
+    let mut h = 0.0_f32;
+    for d in descs {
+        h = h.max(about_text_height(ui, d, 12.0, text_w));
+    }
+    h + 49.0 // başlık satırı (17) + aralık (8) + karo iç kenar boşlukları (24)
+}
+
+/// Yumuşak mavi simge karesi + çizilen simge.
+fn about_icon_square(ui: &mut egui::Ui, g: AboutIcon) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::splat(30.0), Sense::hover());
+    let p = ui.painter_at(rect);
+    p.rect_filled(rect, CornerRadius::same(7), theme::ACCENT_SOFT);
+    draw_about_icon(&p, g, rect.center(), 18.0, theme::ACCENT_DARK);
+}
+
+/// Adım numarası: mavi daire içinde beyaz sayı.
+fn about_num_badge(ui: &mut egui::Ui, n: &str) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::splat(24.0), Sense::hover());
+    let p = ui.painter_at(rect);
+    p.circle_filled(rect.center(), 12.0, theme::ACCENT);
+    p.text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        n,
+        FontId::proportional(12.0),
+        Color32::WHITE,
+    );
+}
+
+/// Ayar satırı: sabit genişlikte etiket sütunu + sağdaki içerik.
+fn about_setting_row<R>(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        ui.add_sized(
+            [104.0, 22.0],
+            Label::new(RichText::new(label).strong().size(13.0).color(theme::TEXT_2)),
+        );
+        add(ui)
+    })
+    .inner
+}
+
+/// Adım karosu: numara rozeti + başlık + açıklama.
+fn about_step_tile(ui: &mut egui::Ui, n: &str, title: &str, desc: &str, min_h: f32) {
+    about_tile(ui, min_h, |ui| {
+        ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+            about_num_badge(ui, n);
+            ui.add_space(10.0);
+            ui.vertical(|ui| {
+                ui.label(RichText::new(title).strong().size(13.5).color(theme::TEXT));
+                ui.label(RichText::new(desc).size(12.0).color(theme::TEXT_2));
+            });
+        });
+    });
+}
+
+/// Özellik karosu: simge karesi + başlık + açıklama.
+fn about_feature_tile(ui: &mut egui::Ui, icon: AboutIcon, title: &str, desc: &str, min_h: f32) {
+    about_tile(ui, min_h, |ui| {
+        ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+            about_icon_square(ui, icon);
+            ui.add_space(10.0);
+            ui.vertical(|ui| {
+                ui.label(RichText::new(title).strong().size(13.5).color(theme::TEXT));
+                ui.label(RichText::new(desc).size(12.0).color(theme::TEXT_2));
+            });
+        });
+    });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
 
 /// Hakkında sayfası: programın ne yaptığı, nasıl kullanıldığı, dil ve güncelleme.
@@ -3362,10 +4209,19 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
         .show(ui, |ui| {
             ui.set_max_width(860.0);
 
+<<<<<<< HEAD
             // ---- başlık kartı: simge + ad + sürüm + kısa tanıtım
             card(ui, |ui| {
                 ui.horizontal(|ui| {
                     let (w, h, rgba) = crate::render::app_icon_rgba(28);
+=======
+            // ---- üst kart: simge + ad + sürüm rozeti + yetenek çipleri + tanıtım
+            card(ui, |ui| {
+                // NOT: Align::Min kullanılıyor — Align::Center, ScrollArea içinde
+                // tüm kullanılabilir yüksekliğe göre ortalar (egui 0.38 davranışı).
+                ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
+                    let (w, h, rgba) = crate::render::app_icon_rgba(52);
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     if let Some(tex) = ui
                         .ctx()
                         .data_mut(|d| d.get_temp::<egui::TextureHandle>(Id::new("about_icon")))
@@ -3379,6 +4235,7 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                             Some(tex)
                         })
                     {
+<<<<<<< HEAD
                         ui.add(egui::Image::new(egui::load::SizedTexture::new(&tex, Vec2::splat(44.0))));
                     }
                     ui.add_space(6.0);
@@ -3400,6 +4257,43 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                         );
                     });
                 });
+=======
+                        ui.add(egui::Image::new(egui::load::SizedTexture::new(&tex, Vec2::splat(52.0))));
+                    }
+                    ui.add_space(14.0);
+                    ui.vertical(|ui| {
+                        ui.horizontal(|ui| {
+                            ui.label(RichText::new("Profil Nesting").strong().size(21.0).color(theme::TEXT));
+                            ui.add_space(8.0);
+                            chip(
+                                ui,
+                                format!("v{}", crate::update::CURRENT_VERSION),
+                                theme::ACCENT,
+                                Color32::WHITE,
+                                true,
+                            );
+                        });
+                        ui.label(
+                            RichText::new(crate::i18n::t("Bir boy profil kesim planlama ve teklif"))
+                                .size(13.0)
+                                .color(theme::MUTED),
+                        );
+                    });
+                });
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    chip(ui, "Rust · egui", theme::NEUTRAL, theme::TEXT_2, false);
+                    chip(
+                        ui,
+                        crate::i18n::t("C# ProfilNesting-CL portu"),
+                        theme::ACCENT_SOFT,
+                        theme::ACCENT_DARK,
+                        false,
+                    );
+                    chip(ui, crate::i18n::t(".pnest uyumlu"), theme::AMBER_SOFT, theme::AMBER, false);
+                    chip(ui, crate::i18n::t("MIT Lisansı"), theme::GREEN_SOFT, theme::GREEN, false);
+                });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 ui.add_space(8.0);
                 hairline(ui);
                 ui.add_space(6.0);
@@ -3411,6 +4305,7 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                          çubuk kesim planını çizer ve malzeme + kesim ücretinden oluşan teklifi hesaplar.",
                     ))
                     .size(13.0)
+<<<<<<< HEAD
                     .color(theme::TEXT_2()),
                 );
             });
@@ -3570,6 +4465,201 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                             }
                         }
                     }
+=======
+                    .color(theme::TEXT_2),
+                );
+            });
+            ui.add_space(12.0);
+
+            // ---- nasıl kullanılır: dört adım, iki sütunlu ızgara
+            card(ui, |ui| {
+                card_head(
+                    ui,
+                    crate::i18n::t("Nasıl kullanılır?"),
+                    crate::i18n::t("Parça girişinden teklif PDF'ine dört adım"),
+                    |_ui| {},
+                );
+                let steps: [(String, String, String); 4] = [
+                    (
+                        "1".into(),
+                        crate::i18n::t("Parçaları girin"),
+                        crate::i18n::t(
+                            "Parçalar sayfasına kesilecek parçaları girin. Tek satırda \"Ad Boy Adet\" (ör. Kapak 850 6) \
+                             ya da \"Boy x Adet\" (ör. 1200x4) yazıp Enter'a basabilirsiniz; Toplu giriş ile çok satırı \
+                             tek seferde yapıştırabilirsiniz.",
+                        ),
+                    ),
+                    (
+                        "2".into(),
+                        crate::i18n::t("Kesim ayarlarını yapın"),
+                        crate::i18n::t(
+                            "Sağdaki Kesim ayarları bölmesinden kerf (testere payı), baş/son kırpma, stok boyu ve üretim \
+                             adedini (set) belirleyin. Bu değerler tüm hesaplamayı etkiler.",
+                        ),
+                    ),
+                    (
+                        "3".into(),
+                        crate::i18n::t("Hesaplamayı çalıştırın"),
+                        crate::i18n::t(
+                            "HESAPLA düğmesiyle (F5) yerleşimi hesaplayın. Yerleşim Planı sayfasında çubuk çubuk kesim \
+                             planını (renkli parçalar, kırmızı kerf payları, kalan parçalar), Özet sayfasında grup bazında \
+                             adet / fire / ağırlık tablolarını görürsünüz.",
+                        ),
+                    ),
+                    (
+                        "4".into(),
+                        crate::i18n::t("Teklifi tamamlayın"),
+                        crate::i18n::t(
+                            "Teklif sayfasında malzeme fiyatlarını (fiyat/m) ve kesim birim fiyatını girin; iskonto, KDV, \
+                             tevkifat ve yuvarlamayla teklifi tamamlayıp PDF olarak kaydedin. Toplam ücreti elle yazarsanız \
+                             birim fiyatlar yazdığınız tutara göre otomatik ayarlanır.",
+                        ),
+                    ),
+                ];
+                for pair in steps.chunks(2) {
+                    let min_h = about_tile_row_h(
+                        ui,
+                        [&pair[0].2, &pair[1].2],
+                    );
+                    ui.columns(2, |cols| {
+                        for (i, (n, title, desc)) in pair.iter().enumerate() {
+                            about_step_tile(&mut cols[i], n, title, desc, min_h);
+                        }
+                    });
+                    ui.add_space(2.0);
+                }
+            });
+            ui.add_space(12.0);
+
+            // ---- öne çıkanlar: altı özellik karosu, iki sütunlu ızgara
+            card(ui, |ui| {
+                card_head(
+                    ui,
+                    crate::i18n::t("Öne çıkanlar"),
+                    crate::i18n::t("Programın öne çıkan yetenekleri"),
+                    |_ui| {},
+                );
+                let feats: [(AboutIcon, String, String); 6] = [
+                    (
+                        AboutIcon::Shuffle,
+                        crate::i18n::t("Gelişmiş optimizasyon"),
+                        crate::i18n::t("Parçaları çubuklar arasında karıştırarak fireyi azaltır; aynı kesim planları tek satırda birleştirilir."),
+                    ),
+                    (
+                        AboutIcon::Sliders,
+                        crate::i18n::t("Hassas kesim ayarları"),
+                        crate::i18n::t(
+                            "Kerf payı, baş/son kırpma, üretim adedi (set) ve parça bazlı kontroller; yerleşemeyen parçalar ayrıca bildirilir.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Doc,
+                        crate::i18n::t("Kapsamlı çıktılar"),
+                        crate::i18n::t(
+                            "Teklif PDF'i, kesim föyü, parça etiketleri, Excel raporu ve CSV listesi; yerleşim planı PNG olarak kaydedilir ya da panoya kopyalanır.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Tray,
+                        crate::i18n::t("İçe aktarma ve güvenlik"),
+                        crate::i18n::t(
+                            "CSV ve Excel (.xlsx) içe aktarma; geri al / yinele (Ctrl+Z / Ctrl+Y); çalışma sırasında otomatik kayıt ve çökme kurtarma.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Cube,
+                        crate::i18n::t(".pnest uyumluluğu"),
+                        crate::i18n::t(
+                            ".pnest proje dosyaları — C# ProfilNesting-CL ile kaydedilen eski dosyalar aynen açılır.",
+                        ),
+                    ),
+                    (
+                        AboutIcon::Globe,
+                        crate::i18n::t("Çift dil ve güncelleme"),
+                        crate::i18n::t(
+                            "Türkçe / İngilizce arayüz; GitHub üzerinden güncelleme kontrolü (yeni sürüm otomatik bildirilir).",
+                        ),
+                    ),
+                ];
+                for pair in feats.chunks(2) {
+                    let min_h = about_tile_row_h(ui, [&pair[0].2, &pair[1].2]);
+                    ui.columns(2, |cols| {
+                        for (i, (icon, title, desc)) in pair.iter().enumerate() {
+                            about_feature_tile(&mut cols[i], *icon, title, desc, min_h);
+                        }
+                    });
+                    ui.add_space(2.0);
+                }
+            });
+            ui.add_space(12.0);
+
+            // ---- ayarlar ve bağlantılar: form düzeni (etiket + içerik)
+            card(ui, |ui| {
+                card_head(
+                    ui,
+                    crate::i18n::t("Ayarlar ve bağlantılar"),
+                    crate::i18n::t("Dil, güncelleme ve lisans"),
+                    |_ui| {},
+                );
+                about_setting_row(ui, &crate::i18n::t("Dil"), |ui| {
+                    if btn_toggle(ui, "Türkçe", !crate::i18n::is_en()).clicked() {
+                        crate::i18n::set_lang(crate::i18n::Lang::Tr);
+                    }
+                    if btn_toggle(ui, "English", crate::i18n::is_en()).clicked() {
+                        crate::i18n::set_lang(crate::i18n::Lang::En);
+                    }
+                });
+                ui.add_space(6.0);
+                hairline(ui);
+                ui.add_space(6.0);
+                about_setting_row(ui, &crate::i18n::t("Güncelleme"), |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        if btn(ui, &crate::i18n::t("Kontrol et")).clicked() && !app.update_checking {
+                            app.update_rx = Some(crate::update::spawn_check());
+                            app.update_checking = true;
+                        }
+                        if app.update_checking {
+                            ui.spinner();
+                        }
+                        match &app.update_result {
+                            None => {
+                                ui.label(
+                                    RichText::new(crate::i18n::t("Henüz kontrol edilmedi"))
+                                        .size(12.0)
+                                        .color(theme::MUTED),
+                                );
+                            }
+                            Some(Err(e)) => {
+                                ui.label(
+                                    RichText::new(crate::tfmt!("Kontrol edilemedi: {}", "Check failed: {}", e))
+                                        .size(12.0)
+                                        .color(theme::MUTED),
+                                );
+                            }
+                            Some(Ok(info)) => {
+                                if crate::update::is_newer(&info.tag, crate::update::CURRENT_VERSION) {
+                                    ui.label(
+                                        RichText::new(crate::tfmt!(
+                                            "Yeni sürüm var: {} (kurulu: {})",
+                                            "New version available: {} (installed: {})",
+                                            info.tag,
+                                            crate::update::CURRENT_VERSION
+                                        ))
+                                        .size(12.5)
+                                        .strong()
+                                        .color(theme::ACCENT),
+                                    );
+                                } else {
+                                    ui.label(
+                                        RichText::new(crate::i18n::t("Uygulama güncel"))
+                                            .size(12.0)
+                                            .color(theme::MUTED),
+                                    );
+                                }
+                            }
+                        }
+                    });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
                 ui.add_space(4.0);
                 ui.label(
@@ -3578,23 +4668,35 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                          yüklemez, yalnızca yeni sürümü bildirir.",
                     ))
                     .size(11.5)
+<<<<<<< HEAD
                     .color(theme::FAINT()),
+=======
+                    .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
                 ui.add_space(6.0);
                 hairline(ui);
                 ui.add_space(6.0);
+<<<<<<< HEAD
                 ui.horizontal(|ui| {
+=======
+                about_setting_row(ui, &crate::i18n::t("Bağlantılar"), |ui| {
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     if btn(ui, &crate::i18n::t("GitHub deposunu aç")).clicked() {
                         crate::update::open_url(crate::i18n::REPO_URL);
                     }
                     if btn(ui, &crate::i18n::t("Sürümler sayfası")).clicked() {
                         crate::update::open_url(crate::i18n::RELEASES_URL);
                     }
+<<<<<<< HEAD
                     if btn(ui, &crate::i18n::t("Hata bildir")).clicked() {
                         crate::update::open_url(crate::i18n::ISSUES_URL);
                     }
                 });
                 ui.label(RichText::new(crate::i18n::REPO_URL).size(11.5).color(theme::MUTED()));
+=======
+                });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(crate::tfmt!(
@@ -3604,6 +4706,7 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                          %APPDATA%\\ProfilNesting (the same folder as the C# version)."
                     ))
                     .size(11.5)
+<<<<<<< HEAD
                     .color(theme::FAINT()),
                 );
             });
@@ -3638,6 +4741,24 @@ fn about_page(ui: &mut egui::Ui, app: &mut App) {
                     ))
                     .size(12.0)
                     .color(theme::FAINT()),
+=======
+                    .color(theme::FAINT),
+                );
+            });
+
+            // ---- alt bilgi
+            ui.add_space(16.0);
+            ui.vertical_centered(|ui| {
+                ui.label(
+                    RichText::new(crate::tfmt!(
+                        "Profil Nesting v{} · {}",
+                        "Profil Nesting v{} · {}",
+                        crate::update::CURRENT_VERSION,
+                        crate::i18n::REPO_URL
+                    ))
+                    .size(11.0)
+                    .color(theme::FAINT),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
             });
         });
@@ -3656,10 +4777,17 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let mut closed = false;
             let resp = egui::Modal::new(Id::new("modal_info")).show(ctx, |ui| {
                 ui.set_min_width(420.0);
+<<<<<<< HEAD
                 ui.label(RichText::new(&title).strong().size(16.0).color(theme::TEXT()));
                 ui.add_space(8.0);
                 ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                     ui.label(RichText::new(&msg).size(13.0).color(theme::TEXT_2()));
+=======
+                ui.label(RichText::new(&title).strong().size(16.0).color(theme::TEXT));
+                ui.add_space(8.0);
+                ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+                    ui.label(RichText::new(&msg).size(13.0).color(theme::TEXT_2));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
                 ui.add_space(10.0);
                 ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
@@ -3686,10 +4814,17 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let mut done: Option<Ch> = None;
             let resp = egui::Modal::new(Id::new("modal_confirm")).show(ctx, |ui| {
                 ui.set_min_width(440.0);
+<<<<<<< HEAD
                 ui.label(RichText::new(&title).strong().size(16.0).color(theme::TEXT()));
                 ui.add_space(8.0);
                 ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                     ui.label(RichText::new(&msg).size(13.0).color(theme::TEXT_2()));
+=======
+                ui.label(RichText::new(&title).strong().size(16.0).color(theme::TEXT));
+                ui.add_space(8.0);
+                ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+                    ui.label(RichText::new(&msg).size(13.0).color(theme::TEXT_2));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 });
                 ui.add_space(10.0);
                 ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
@@ -3729,12 +4864,20 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let mut choice: Option<bool> = None;
             let resp = egui::Modal::new(Id::new("modal_recover")).show(ctx, |ui| {
                 ui.set_min_width(440.0);
+<<<<<<< HEAD
                 ui.label(RichText::new(crate::i18n::t("Çalışmayı kurtar")).strong().size(16.0).color(theme::TEXT()));
+=======
+                ui.label(RichText::new(crate::i18n::t("Çalışmayı kurtar")).strong().size(16.0).color(theme::TEXT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 ui.add_space(8.0);
                 ui.label(
                     RichText::new(crate::i18n::t("Önceki oturumdan kaydedilmemiş bir çalışma bulundu. Kurtarılsın mı?"))
                         .size(13.0)
+<<<<<<< HEAD
                         .color(theme::TEXT_2()),
+=======
+                        .color(theme::TEXT_2),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
                 ui.add_space(10.0);
                 ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
@@ -3766,14 +4909,22 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let mut cancel = false;
             let resp = egui::Modal::new(Id::new("modal_bulk")).show(ctx, |ui| {
                 ui.set_min_width(440.0);
+<<<<<<< HEAD
                 ui.label(RichText::new(crate::i18n::t("Seçilenleri toplu düzenle")).strong().size(16.0).color(theme::TEXT()));
+=======
+                ui.label(RichText::new(crate::i18n::t("Seçilenleri toplu düzenle")).strong().size(16.0).color(theme::TEXT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(                        crate::tfmt!("{} satır seçili. İşaretlediğiniz alanlar bu satırlara uygulanır.", "{} rows selected. The checked fields will be applied to them.",
                         app.selected.len()
                     ))
                     .size(12.0)
+<<<<<<< HEAD
                     .color(theme::MUTED()),
+=======
+                    .color(theme::MUTED),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
                 ui.add_space(8.0);
                 egui::Grid::new("bulk_grid")
@@ -3818,7 +4969,11 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let resp = egui::Modal::new(Id::new("modal_reportinfo")).show(ctx, |ui| {
                 ui.set_width(560.0);
                 ScrollArea::vertical().max_height(520.0).show(ui, |ui| {
+<<<<<<< HEAD
                     ui.label(RichText::new(crate::i18n::t("Firma ve müşteri bilgileri")).strong().size(16.0).color(theme::TEXT()));
+=======
+                    ui.label(RichText::new(crate::i18n::t("Firma ve müşteri bilgileri")).strong().size(16.0).color(theme::TEXT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                     ui.add_space(6.0);
                     q_section(ui, crate::i18n::t("FİRMAM"), |ui| {
                         form_field(ui, crate::i18n::t("Firma adı"), &mut st.company, 490.0, 24.0);
@@ -3885,13 +5040,21 @@ fn render_modal(app: &mut App, ctx: &Context) {
             let mut cancel = false;
             let resp = egui::Modal::new(Id::new("modal_askdup")).show(ctx, |ui| {
                 ui.set_min_width(440.0);
+<<<<<<< HEAD
                 ui.label(RichText::new(crate::i18n::t("Aynı parça")).strong().size(16.0).color(theme::TEXT()));
+=======
+                ui.label(RichText::new(crate::i18n::t("Aynı parça")).strong().size(16.0).color(theme::TEXT));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 ui.add_space(8.0);
                 ui.label(
                     RichText::new(                        crate::tfmt!("\"{name}\" aynı ölçüyle listede zaten var ({existing_qty} adet).\n\nEvet: adedi {add_qty} artır\nHayır: ayrı satır olarak ekle\nİptal: vazgeç", "\"{name}\" is already in the list with the same size ({existing_qty} pcs).\n\nYes: increase quantity by {add_qty}\nNo: add as a separate row\nCancel: discard"
                     ))
                     .size(13.0)
+<<<<<<< HEAD
                     .color(theme::TEXT_2()),
+=======
+                    .color(theme::TEXT_2),
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
                 );
                 ui.add_space(10.0);
                 ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
@@ -3928,7 +5091,11 @@ fn render_modal(app: &mut App, ctx: &Context) {
 
 fn form_field(ui: &mut egui::Ui, cap: impl Into<String>, val: &mut String, w: f32, h: f32) {
     ui.vertical(|ui| {
+<<<<<<< HEAD
         ui.label(RichText::new(cap).size(11.5).color(theme::MUTED()));
+=======
+        ui.label(RichText::new(cap).size(11.5).color(theme::MUTED));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
         if h > 30.0 {
             text_field_ml(ui, val, w, h);
         } else {

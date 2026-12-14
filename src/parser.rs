@@ -73,6 +73,7 @@ mod tests {
         // "20x10" profil cinsi gibi yazımlar boy-adet olarak çözülmemeli
         // (burada ayrıştırıcı yalnız boy/adet görür; profil üstteki alanlardan alınır)
     }
+<<<<<<< HEAD
 
     #[test]
     fn test_gecersiz_degerler_reddedilir() {
@@ -113,4 +114,6 @@ mod tests {
         assert_eq!(try_parse_line("1200×4").unwrap(), ("".into(), 1200.0, 4));
         assert_eq!(try_parse_line("1200*4").unwrap(), ("".into(), 1200.0, 4));
     }
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }

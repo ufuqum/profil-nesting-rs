@@ -438,6 +438,7 @@ impl ColorMap {
 }
 
 /// Uygulamanın renk paleti (C# Theme karşılığı).
+<<<<<<< HEAD
 ///
 /// Her renk, açık/koyu temaya göre `pick(açık, koyu)` ile seçilir; tema
 /// tercihi [`crate::i18n::dark_mode`] üzerinden okunur (Hakkında sayfasındaki
@@ -497,6 +498,49 @@ pub mod theme {
     pub fn INPUT_BG() -> Color32 { pick((252, 253, 255), (23, 30, 45)) }
     pub fn KERF_RED() -> Color32 { pick((239, 68, 68), (248, 113, 113)) }
     // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı) — kasıtlı olarak sabit, bkz. yukarıdaki not
+=======
+#[allow(dead_code)]
+pub mod theme {
+    use egui::Color32;
+
+    // ---- kenar çubuğu
+    pub const SIDEBAR: Color32 = Color32::from_rgb(15, 23, 42); // slate-900
+    pub const SIDEBAR_ITEM: Color32 = Color32::from_rgb(24, 33, 51); // öğe dolgusu
+    pub const SIDEBAR_HOVER: Color32 = Color32::from_rgb(30, 41, 59); // slate-800
+    pub const SIDEBAR_TEXT: Color32 = Color32::from_rgb(148, 163, 184); // slate-400
+    // ---- sayfa ve kartlar
+    pub const PAGE: Color32 = Color32::from_rgb(242, 245, 249);
+    pub const CARD: Color32 = Color32::WHITE;
+    pub const BORDER: Color32 = Color32::from_rgb(228, 233, 241);
+    pub const BORDER_STRONG: Color32 = Color32::from_rgb(203, 213, 225); // slate-300
+    pub const TEXT: Color32 = Color32::from_rgb(15, 23, 42);
+    pub const TEXT_2: Color32 = Color32::from_rgb(51, 65, 85); // slate-700
+    pub const MUTED: Color32 = Color32::from_rgb(100, 116, 139); // slate-500
+    pub const FAINT: Color32 = Color32::from_rgb(148, 163, 184); // slate-400
+    // ---- vurgular
+    pub const ACCENT: Color32 = Color32::from_rgb(37, 99, 235); // blue-600
+    pub const ACCENT_DARK: Color32 = Color32::from_rgb(29, 78, 216); // blue-700
+    pub const ACCENT_SOFT: Color32 = Color32::from_rgb(239, 246, 255); // blue-50
+    pub const GREEN: Color32 = Color32::from_rgb(22, 163, 74); // green-600
+    pub const GREEN_SOFT: Color32 = Color32::from_rgb(240, 253, 244);
+    pub const AMBER: Color32 = Color32::from_rgb(217, 119, 6); // amber-600
+    pub const AMBER_SOFT: Color32 = Color32::from_rgb(255, 251, 235);
+    pub const RED: Color32 = Color32::from_rgb(220, 38, 38); // red-600
+    pub const RED_SOFT: Color32 = Color32::from_rgb(254, 242, 242);
+    pub const NEUTRAL: Color32 = Color32::from_rgb(226, 232, 240);
+    pub const LIGHT_RED: Color32 = Color32::from_rgb(254, 226, 226);
+    pub const FIREBRICK: Color32 = Color32::from_rgb(178, 34, 34);
+    // ---- tablo
+    pub const TABLE_HEAD: Color32 = Color32::from_rgb(51, 65, 85); // slate-700
+    pub const TABLE_GRID: Color32 = Color32::from_rgb(233, 238, 245); // sütun ayırıcı çizgisi
+    pub const ROW_ALT: Color32 = Color32::from_rgb(248, 250, 252); // slate-50
+    pub const ROW_HOVER: Color32 = Color32::from_rgb(239, 246, 255); // blue-50
+    pub const ROW_SEL: Color32 = Color32::from_rgb(219, 234, 254); // blue-100
+    pub const ROW_BAD: Color32 = Color32::from_rgb(255, 241, 242); // hatalı satır zebra
+    pub const INPUT_BG: Color32 = Color32::from_rgb(252, 253, 255);
+    pub const KERF_RED: Color32 = Color32::from_rgb(239, 68, 68);
+    // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     /// Parça dikdörtgenlerinin kenarlığı — koyu, pastel dolgular üzerinde net görünür.
     pub const PLAN_PIECE_EDGE: Color32 = Color32::from_rgb(30, 41, 59);
     /// Çubuk (stok boyu) dış çerçevesi.

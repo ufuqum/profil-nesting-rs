@@ -77,6 +77,7 @@ pub fn is_newer(latest: &str, current: &str) -> bool {
     false
 }
 
+<<<<<<< HEAD
 /// `url`'nin güvenle açılabilir olup olmadığını denetler: yalnızca
 /// `https://github.com/...` adresleri kabul edilir ve kabukça özel anlam
 /// taşıyabilecek karakterler (`&`, `|`, `^`, `"`, `%`, boşluk, vb.) reddedilir.
@@ -98,6 +99,10 @@ pub fn open_url(url: &str) {
     if !is_safe_url(url) {
         return;
     }
+=======
+/// Bağlantıyı varsayılan tarayıcıda açar.
+pub fn open_url(url: &str) {
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
     #[cfg(target_os = "windows")]
     {
         let _ = std::process::Command::new("cmd").args(["/C", "start", "", url]).spawn();
@@ -125,6 +130,7 @@ mod tests {
         assert!(!is_newer("1.9.0", "1.10.0"));
         assert!(!is_newer("1.10.0-beta", "1.10.0"));
     }
+<<<<<<< HEAD
 
     #[test]
     fn test_is_safe_url() {
@@ -142,4 +148,6 @@ mod tests {
         assert!(!is_safe_url("https://github.com/%PATH%"));
         assert!(!is_safe_url(""));
     }
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
 }
