@@ -5,6 +5,10 @@
 use crate::fmt::{fmt_n, fmt_n1, parse_num};
 use serde::{Deserialize, Serialize};
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// Tek bir satırdaki adet için üst sınır. Tüm giriş yolları (hızlı giriş,
 /// toplu metin, CSV/Excel içe aktarma, .pnest yükleme, çoğaltma/birleştirme)
 /// adedi bu sınıra kırpılır; hızlı giriş formu zaten 1–100.000 aralığına
@@ -16,6 +20,11 @@ pub const QTY_MAX: i32 = 100_000;
 /// `calculate` sınır aşılırsa hesaplamayı başlatmaz ve kullanıcıyı uyarır.
 pub const TOTAL_PIECES_MAX: i64 = 50_000;
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// Kullanıcının girdiği parça satırı (ör. A1, 20x10, 2 mm, 1200 mm, 4 adet).
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 #[serde(rename_all = "PascalCase", default)]
@@ -28,6 +37,10 @@ pub struct PartItem {
     pub thickness: f64,
     #[serde(default = "def_1000")]
     pub length: f64,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     #[serde(default = "def_1", deserialize_with = "deserialize_qty_clamped")]
     pub qty: i32,
 }
@@ -44,6 +57,15 @@ where
     Ok(v.min(QTY_MAX as i64) as i32)
 }
 
+<<<<<<< HEAD
+=======
+=======
+    #[serde(default = "def_1")]
+    pub qty: i32,
+}
+
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 fn def_parca() -> String {
     crate::i18n::t("Parça").into()
 }
@@ -461,6 +483,16 @@ impl ColorMap {
 }
 
 /// Uygulamanın renk paleti (C# Theme karşılığı).
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 ///
 /// Her renk, açık/koyu temaya göre `pick(açık, koyu)` ile seçilir; tema
 /// tercihi [`crate::i18n::dark_mode`] üzerinden okunur (Hakkında sayfasındaki
@@ -469,9 +501,27 @@ impl ColorMap {
 /// eklenmesi yeterli olsun; bu yüzden `non_snake_case` uyarısı burada
 /// kasıtlı olarak bastırılıyor.
 ///
+<<<<<<< HEAD
 /// Yerleşim planı çizimindeki `PLAN_PIECE_EDGE`/`PLAN_BAR_EDGE`/`KERF_RED`
 /// kasıtlı olarak temaya bağlı DEĞİL: o çizim, PDF/PNG çıktısıyla aynı
 /// "kağıt üzerinde teknik çizim" görünümünü her zaman korur (bkz. `ui.rs`'teki
+=======
+<<<<<<< HEAD
+/// Yerleşim planı çizimindeki `PLAN_PIECE_EDGE`/`PLAN_BAR_EDGE`/`KERF_RED`
+/// kasıtlı olarak temaya bağlı DEĞİL: o çizim, PDF/PNG çıktısıyla aynı
+/// "kağıt üzerinde teknik çizim" görünümünü her zaman korur (bkz. `ui.rs`'teki
+=======
+<<<<<<< HEAD
+/// Yerleşim planı çizimindeki `PLAN_PIECE_EDGE`/`PLAN_BAR_EDGE`/`KERF_RED`
+/// kasıtlı olarak temaya bağlı DEĞİL: o çizim, PDF/PNG çıktısıyla aynı
+/// "kağıt üzerinde teknik çizim" görünümünü her zaman korur (bkz. `ui.rs`'teki
+=======
+/// Yerleşim planı çizimindeki `PLAN_PIECE_EDGE`/`PLAN_BAR_EDGE` kasıtlı
+/// olarak temaya bağlı DEĞİL: o çizim, PDF/PNG çıktısıyla aynı "kağıt
+/// üzerinde teknik çizim" görünümünü her zaman korur (bkz. `ui.rs`'teki
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// sabit `Color32::BLACK` metin ve açık renkli "kalan" dolgusu).
 #[allow(dead_code, non_snake_case)]
 pub mod theme {
@@ -511,24 +561,111 @@ pub mod theme {
     pub fn LIGHT_RED() -> Color32 { pick((254, 226, 226), (74, 30, 30)) }
     pub fn FIREBRICK() -> Color32 { pick((178, 34, 34), (205, 60, 60)) }
     // ---- tablo
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     // NOT: TABLE_HEAD bir DOLGU (başlık bandı arka planı) rengidir, metin
     // rengi değil — başlık yazısı zaten sabit beyazdır (bkz. `table_header`
     // içindeki `Color32::WHITE`). Bu yüzden koyu modda AÇIKLAŞTIRILMAZ;
     // sidebar gibi her iki temada da aynı koyu bant olarak kalır, aksi halde
     // "beyaz üstüne beyaza yakın" bir başlık ortaya çıkar.
     pub fn TABLE_HEAD() -> Color32 { pick((51, 65, 85), (51, 65, 85)) } // slate-700, her iki temada
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    pub fn TABLE_HEAD() -> Color32 { pick((51, 65, 85), (226, 232, 240)) } // slate-700 / slate-200
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     pub fn TABLE_GRID() -> Color32 { pick((233, 238, 245), (51, 65, 85)) } // sütun ayırıcı çizgisi
     pub fn ROW_ALT() -> Color32 { pick((248, 250, 252), (38, 48, 69)) } // slate-50 / koyu alternatif satır
     pub fn ROW_HOVER() -> Color32 { pick((239, 246, 255), (30, 58, 95)) } // blue-50 / koyu mavi
     pub fn ROW_SEL() -> Color32 { pick((219, 234, 254), (37, 56, 92)) } // blue-100 / koyu mavi
     pub fn ROW_BAD() -> Color32 { pick((255, 241, 242), (58, 28, 30)) } // hatalı satır zebra
     pub fn INPUT_BG() -> Color32 { pick((252, 253, 255), (23, 30, 45)) }
+<<<<<<< HEAD
     // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı) — kasıtlı olarak sabit, bkz. yukarıdaki not
+=======
+<<<<<<< HEAD
+    // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı) — kasıtlı olarak sabit, bkz. yukarıdaki not
+=======
+<<<<<<< HEAD
+    // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı) — kasıtlı olarak sabit, bkz. yukarıdaki not
+=======
+    pub fn KERF_RED() -> Color32 { pick((239, 68, 68), (248, 113, 113)) }
+    // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı) — kasıtlı olarak sabit, bkz. yukarıdaki not
+=======
+#[allow(dead_code)]
+pub mod theme {
+    use egui::Color32;
+
+    // ---- kenar çubuğu
+    pub const SIDEBAR: Color32 = Color32::from_rgb(15, 23, 42); // slate-900
+    pub const SIDEBAR_ITEM: Color32 = Color32::from_rgb(24, 33, 51); // öğe dolgusu
+    pub const SIDEBAR_HOVER: Color32 = Color32::from_rgb(30, 41, 59); // slate-800
+    pub const SIDEBAR_TEXT: Color32 = Color32::from_rgb(148, 163, 184); // slate-400
+    // ---- sayfa ve kartlar
+    pub const PAGE: Color32 = Color32::from_rgb(242, 245, 249);
+    pub const CARD: Color32 = Color32::WHITE;
+    pub const BORDER: Color32 = Color32::from_rgb(228, 233, 241);
+    pub const BORDER_STRONG: Color32 = Color32::from_rgb(203, 213, 225); // slate-300
+    pub const TEXT: Color32 = Color32::from_rgb(15, 23, 42);
+    pub const TEXT_2: Color32 = Color32::from_rgb(51, 65, 85); // slate-700
+    pub const MUTED: Color32 = Color32::from_rgb(100, 116, 139); // slate-500
+    pub const FAINT: Color32 = Color32::from_rgb(148, 163, 184); // slate-400
+    // ---- vurgular
+    pub const ACCENT: Color32 = Color32::from_rgb(37, 99, 235); // blue-600
+    pub const ACCENT_DARK: Color32 = Color32::from_rgb(29, 78, 216); // blue-700
+    pub const ACCENT_SOFT: Color32 = Color32::from_rgb(239, 246, 255); // blue-50
+    pub const GREEN: Color32 = Color32::from_rgb(22, 163, 74); // green-600
+    pub const GREEN_SOFT: Color32 = Color32::from_rgb(240, 253, 244);
+    pub const AMBER: Color32 = Color32::from_rgb(217, 119, 6); // amber-600
+    pub const AMBER_SOFT: Color32 = Color32::from_rgb(255, 251, 235);
+    pub const RED: Color32 = Color32::from_rgb(220, 38, 38); // red-600
+    pub const RED_SOFT: Color32 = Color32::from_rgb(254, 242, 242);
+    pub const NEUTRAL: Color32 = Color32::from_rgb(226, 232, 240);
+    pub const LIGHT_RED: Color32 = Color32::from_rgb(254, 226, 226);
+    pub const FIREBRICK: Color32 = Color32::from_rgb(178, 34, 34);
+    // ---- tablo
+    pub const TABLE_HEAD: Color32 = Color32::from_rgb(51, 65, 85); // slate-700
+    pub const TABLE_GRID: Color32 = Color32::from_rgb(233, 238, 245); // sütun ayırıcı çizgisi
+    pub const ROW_ALT: Color32 = Color32::from_rgb(248, 250, 252); // slate-50
+    pub const ROW_HOVER: Color32 = Color32::from_rgb(239, 246, 255); // blue-50
+    pub const ROW_SEL: Color32 = Color32::from_rgb(219, 234, 254); // blue-100
+    pub const ROW_BAD: Color32 = Color32::from_rgb(255, 241, 242); // hatalı satır zebra
+    pub const INPUT_BG: Color32 = Color32::from_rgb(252, 253, 255);
+    pub const KERF_RED: Color32 = Color32::from_rgb(239, 68, 68);
+    // ---- yerleşim planı (C# Pens.Black / Pens.Gray karşılığı)
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     /// Parça dikdörtgenlerinin kenarlığı — koyu, pastel dolgular üzerinde net görünür.
     pub const PLAN_PIECE_EDGE: Color32 = Color32::from_rgb(30, 41, 59);
     /// Çubuk (stok boyu) dış çerçevesi.
     pub const PLAN_BAR_EDGE: Color32 = Color32::from_rgb(51, 65, 85);
+<<<<<<< HEAD
     /// Kerf (bıçak payı) göstergesi — yerleşim planı çiziminde kullanılır,
     /// o çizim her zaman sabit/açık kaldığından bu renk de temadan bağımsızdır.
     pub const KERF_RED: Color32 = Color32::from_rgb(239, 68, 68);
+=======
+<<<<<<< HEAD
+    /// Kerf (bıçak payı) göstergesi — yerleşim planı çiziminde kullanılır,
+    /// o çizim her zaman sabit/açık kaldığından bu renk de temadan bağımsızdır.
+    pub const KERF_RED: Color32 = Color32::from_rgb(239, 68, 68);
+=======
+<<<<<<< HEAD
+    /// Kerf (bıçak payı) göstergesi — yerleşim planı çiziminde kullanılır,
+    /// o çizim her zaman sabit/açık kaldığından bu renk de temadan bağımsızdır.
+    pub const KERF_RED: Color32 = Color32::from_rgb(239, 68, 68);
+=======
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 }

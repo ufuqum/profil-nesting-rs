@@ -3,6 +3,10 @@
 
 use crate::fmt::parse_num;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// "1200x4" / "850×6" / "850*6" / "1200 x 4" biçimlerini, sayı-ayracı-sayı
 /// olarak " " ile ayırır. Ayracın iki yanındaki boşluklar atlanır, böylece
 /// kullanıcıların sık yazdığı boşluklu «1200 x 4» ifadesi de tanınır (H2).
@@ -23,6 +27,27 @@ fn split_between(line: &str) -> String {
             }
         }
         out.push(c);
+<<<<<<< HEAD
+=======
+=======
+/// "1200x4" / "850×6" / "850*6" biçimlerini, sayı-ayracı-sayı olarak " " ile ayırır.
+fn split_between(line: &str) -> String {
+    let chars: Vec<char> = line.chars().collect();
+    let mut out = String::new();
+    for i in 0..chars.len() {
+        let c = chars[i];
+        if (c == 'x' || c == 'X' || c == '×' || c == '*')
+            && i > 0
+            && i + 1 < chars.len()
+            && chars[i - 1].is_ascii_digit()
+            && chars[i + 1].is_ascii_digit()
+        {
+            out.push(' ');
+        } else {
+            out.push(c);
+        }
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     }
     out
 }
@@ -44,12 +69,24 @@ pub fn try_parse_line(line: &str) -> Option<(String, f64, i32)> {
     let n = toks.len();
     if n >= 2 {
         if let (Some(q), Some(l)) = (parse_num(toks[n - 1]), parse_num(toks[n - 2])) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             let qty = q.round();
             let name = toks[..n - 2].join(" ");
             if l > 0.0 && qty >= 1.0 {
                 // Adet üst sınırı (H3): büyük değerler burada kırpılır, i32'ye
                 // dönüşümde sessizce doyma (2,1 milyar) olmasın.
                 let qty = (qty.min(crate::models::QTY_MAX as f64)) as i32;
+<<<<<<< HEAD
+=======
+=======
+            let qty = q.round() as i32;
+            let name = toks[..n - 2].join(" ");
+            if l > 0.0 && qty >= 1 {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
                 return Some((name, l, qty));
             }
             return None;
@@ -80,6 +117,16 @@ mod tests {
         // "20x10" profil cinsi gibi yazımlar boy-adet olarak çözülmemeli
         // (burada ayrıştırıcı yalnız boy/adet görür; profil üstteki alanlardan alınır)
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 
     #[test]
     fn test_gecersiz_degerler_reddedilir() {
@@ -120,6 +167,10 @@ mod tests {
         assert_eq!(try_parse_line("1200×4").unwrap(), ("".into(), 1200.0, 4));
         assert_eq!(try_parse_line("1200*4").unwrap(), ("".into(), 1200.0, 4));
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 
     #[test]
     fn test_carpma_bosluklu_yazim() {
@@ -154,4 +205,14 @@ mod tests {
         // sınırin altındaki değerler değişmez
         assert_eq!(try_parse_line("A1 1200 4").unwrap(), ("A1".into(), 1200.0, 4));
     }
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 }

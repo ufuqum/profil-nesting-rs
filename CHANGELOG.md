@@ -7,6 +7,10 @@ izler.
 
 ## [Yayınlanmamış]
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 ## [1.12.1]
 
 ### Düzeltildi
@@ -54,6 +58,7 @@ izler.
   yapılmışsa ya da tüm parçalar silinmişse, değişiklikler kaydedilmeden
   kapatılabiliyordu ve otomatik kayıt da yazmıyordu; onay ve otomatik kayıt
   artık yalnız "kaydedilmemiş değişiklik var" koşuluna bakıyor (`app.rs`).
+<<<<<<< HEAD
 - **Profil cinsi hazır seçenek kolu (aşağı ok) görünmüyordu:** Hızlı giriş
   satırındaki ve parça listesindeki her satırdaki küçük açılır kol, egui'nin
   `widgets.inactive.bg_fill` dolgusuyla boyanıyordu; bu renk açık temada
@@ -69,6 +74,8 @@ izler.
   alanlarını kenardan kesebiliyordu; artık geniş düzen yalnız gerçekten
   sığması hâlinde kullanılıyor, aksi hâlde iki satırlık dar düzene geçiliyor
   (`ui.rs`).
+=======
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 
 ### Değiştirildi
 - README ve "Stok boyu" ayar ipucu, arayüzde bulunmayan "Stok Boyları"
@@ -84,6 +91,12 @@ izler.
 
 ## [1.12.0]
 
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 ### Düzeltildi (koyu tema ince ayar)
 - Tablo başlık bandı (`TABLE_HEAD`) koyu modda yanlışlıkla neredeyse beyaza
   dönüyordu (bir dolgu rengiydi, metin rengi gibi ele alınmıştı); artık her
@@ -91,6 +104,14 @@ izler.
 - `KERF_RED`, yerleşim planı çiziminde kullanıldığından (o çizim her zaman
   sabit/açık "kağıt" görünümünde kalır) temadan bağımsız sabit yapıldı.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 ### Eklendi (arayüz, devamı)
 - **Koyu tema**: Hakkında sayfasından açık/koyu geçiş; tercih kalıcıdır.
   Yerleşim planı çizimi (PDF/PNG ile aynı "kağıt" görünümü) kasıtlı olarak

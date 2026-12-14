@@ -15,6 +15,16 @@ struct Canvas {
 }
 
 impl Canvas {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     fn new(w: u32, h: u32) -> Result<Self, String> {
         let (reg, bold) = fonts::pair()?;
         let freg = Font::from_bytes(reg, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
@@ -26,6 +36,28 @@ impl Canvas {
             freg,
             fbold,
         })
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    fn new(w: u32, h: u32) -> Self {
+        let (reg, bold) = fonts::pair();
+        let freg = Font::from_bytes(reg, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
+            .expect("regular font");
+        let fbold = Font::from_bytes(bold, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
+            .expect("bold font");
+        Self {
+            pixmap: tiny_skia::Pixmap::new(w.max(1), h.max(1)).unwrap(),
+            freg,
+            fbold,
+        }
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     }
 
     fn fill(&mut self, x: f32, y: f32, w: f32, h: f32, rgba: (u8, u8, u8, u8)) {
@@ -359,10 +391,35 @@ pub fn render_plan_png(results: &[GroupResult], width: u32) -> Result<Vec<u8>, S
     };
 
     // ölçüm için geçici kanvas
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     let tmp = Canvas::new(inner_w.max(1.0) as u32, 10)?;
     let total_h = measure_only(&tmp);
 
     let mut c = Canvas::new(width, (total_h.ceil() as u32).max(1))?;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    let tmp = Canvas::new(inner_w.max(1.0) as u32, 10);
+    let total_h = measure_only(&tmp);
+
+    let mut c = Canvas::new(width, (total_h.ceil() as u32).max(1));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     c.pixmap.data_mut().fill(255); // beyaz zemin
 
     let mut colors = ColorMap::default();
@@ -444,6 +501,10 @@ fn draw_bar_png(c: &mut Canvas, bar: &Bar, x: f32, y: f32, w: f32, h: f32, max_l
         c.fill(px, y, pw, h, (cc.0, cc.1, cc.2, 255));
         c.stroke(px, y, pw, h, (0, 0, 0, 255), 1.0);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         // O5: ad ve boy satırları PDF/ekran çizimiyle aynı biçimde AYRI AYRI
         // ölçülür. Eski kod "ad\nboy" bütününü ölçüyordu; ölçüm fonksiyonu iki
         // satırı yan yana saydığından bazı etiketler ekranda ve PDF'te görünürken
@@ -459,6 +520,24 @@ fn draw_bar_png(c: &mut Canvas, bar: &Bar, x: f32, y: f32, w: f32, h: f32, max_l
         } else if w2 <= pw - 2.0 {
             let cx = px + pw / 2.0;
             c.text(&len_only, false, 7.5, cx - w2 / 2.0, y + h / 2.0 - 4.0, (0, 0, 0, 255));
+<<<<<<< HEAD
+=======
+=======
+        let full = format!("{}\n{}", p.name, fmt_n(p.length));
+        let len_only = fmt_n(p.length);
+        if c.measure(&full, false, 7.5) <= pw - 2.0 {
+            // iki satırlı metin
+            let cx = px + pw / 2.0;
+            let w1 = c.measure(&p.name, false, 7.5);
+            let w2 = c.measure(&len_only, false, 7.5);
+            c.text(&p.name, false, 7.5, cx - w1 / 2.0, y + h / 2.0 - 8.0, (0, 0, 0, 255));
+            c.text(&len_only, false, 7.5, cx - w2 / 2.0, y + h / 2.0 + 2.0, (0, 0, 0, 255));
+        } else if c.measure(&len_only, false, 7.5) <= pw - 2.0 {
+            let cx = px + pw / 2.0;
+            let w1 = c.measure(&len_only, false, 7.5);
+            c.text(&len_only, false, 7.5, cx - w1 / 2.0, y + h / 2.0 - 4.0, (0, 0, 0, 255));
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         }
 
         pos += p.length;

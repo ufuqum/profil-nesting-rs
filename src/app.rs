@@ -139,19 +139,61 @@ pub struct App {
     // ---- arayüz durumu
     pub page: Page,
     pub status: String,
+<<<<<<< HEAD
     /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
     /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
     pub status_set_at: Instant,
+=======
+<<<<<<< HEAD
+    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
+    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
+    pub status_set_at: Instant,
+=======
+<<<<<<< HEAD
+    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
+    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
+    pub status_set_at: Instant,
+=======
+<<<<<<< HEAD
+    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
+    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
+    pub status_set_at: Instant,
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     pub dirty: bool,
     pub current_file: Option<PathBuf>,
     pub selected: std::collections::BTreeSet<usize>,
     pub plan_filter: usize,
     pub exit_requested: bool,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     /// Parça listesi arama kutusu (yalnız görünümü süzer; `parts`'ı değiştirmez).
     pub parts_filter: String,
     /// true ise bir sonraki karede `tick()` gerçek hesaplamayı yapar; bu
     /// karede arayüz bir dönen gösterge çizebilir (bkz. `tick()`).
     pub calc_pending: bool,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 
     // ---- parça girişi
     pub entry_name: String,
@@ -264,14 +306,47 @@ impl App {
             results: Vec::new(),
             page: Page::Parts,
             status: crate::i18n::t("Hazır").into(),
+<<<<<<< HEAD
             status_set_at: Instant::now(),
+=======
+<<<<<<< HEAD
+            status_set_at: Instant::now(),
+=======
+<<<<<<< HEAD
+            status_set_at: Instant::now(),
+=======
+<<<<<<< HEAD
+            status_set_at: Instant::now(),
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             dirty: false,
             current_file: None,
             selected: Default::default(),
             plan_filter: 0,
             exit_requested: false,
+<<<<<<< HEAD
             parts_filter: String::new(),
             calc_pending: false,
+=======
+<<<<<<< HEAD
+            parts_filter: String::new(),
+            calc_pending: false,
+=======
+<<<<<<< HEAD
+            parts_filter: String::new(),
+            calc_pending: false,
+=======
+<<<<<<< HEAD
+            parts_filter: String::new(),
+            calc_pending: false,
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             entry_name: String::new(),
             entry_type: TYPE_PRESETS[0].to_string(),
             entry_thick: 2.0,
@@ -311,7 +386,22 @@ impl App {
     // ------------------------------------------------------------ durum
     pub fn set_status(&mut self, s: impl Into<String>) {
         self.status = s.into();
+<<<<<<< HEAD
         self.status_set_at = Instant::now();
+=======
+<<<<<<< HEAD
+        self.status_set_at = Instant::now();
+=======
+<<<<<<< HEAD
+        self.status_set_at = Instant::now();
+=======
+<<<<<<< HEAD
+        self.status_set_at = Instant::now();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     }
 
     pub fn mark_dirty(&mut self) {
@@ -569,8 +659,17 @@ impl App {
 
     pub fn confirm_dup_yes(&mut self, index: usize, add_qty: i32, name: String) {
         if let Some(p) = self.parts.get_mut(index) {
+<<<<<<< HEAD
             // H3: birleştirme sonrası adet üst sınırda kalır (200.000'i aşmasın).
             p.qty = (p.qty + add_qty).min(crate::models::QTY_MAX);
+=======
+<<<<<<< HEAD
+            // H3: birleştirme sonrası adet üst sınırda kalır (200.000'i aşmasın).
+            p.qty = (p.qty + add_qty).min(crate::models::QTY_MAX);
+=======
+            p.qty += add_qty;
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             self.entry_name = Self::next_name(&name);
             let q = p.qty;
             self.set_status(crate::tfmt!("{name}: adet {q} oldu.", "{name}: quantity set to {q}."));
@@ -628,8 +727,17 @@ impl App {
                             profile_type: cols[1].trim().to_string(),
                             thickness: th,
                             length: len,
+<<<<<<< HEAD
                             // H3: sekmeyle yapıştırılan tam satırlarda da adet sınırlı.
                             qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+<<<<<<< HEAD
+                            // H3: sekmeyle yapıştırılan tam satırlarda da adet sınırlı.
+                            qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+                            qty: q.round() as i32,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
                         });
                         added += 1;
                         continue;
@@ -742,7 +850,22 @@ impl App {
                 .then(a.thickness.partial_cmp(&b.thickness).unwrap_or(std::cmp::Ordering::Equal))
                 .then(b.length.partial_cmp(&a.length).unwrap_or(std::cmp::Ordering::Equal))
         });
+<<<<<<< HEAD
         self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         self.mark_dirty();
         self.set_status(crate::i18n::t("Liste profil cinsi, kalınlık ve boya göre sıralandı."));
     }
@@ -794,7 +917,22 @@ impl App {
             return;
         }
         self.parts = result;
+<<<<<<< HEAD
         self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         self.mark_dirty();
         self.set_status(crate::tfmt!("{merged} satır birleştirildi (adetler toplandı).", "{merged} rows merged (quantities summed)."));
     }
@@ -902,6 +1040,10 @@ impl App {
                 q
             })
             .collect();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         // H3: donma koruması — toplam parça adedi (üretim çarpanı dahil) üst
         // sınırın üstündeyse hesaplama hiç başlatılmaz ve kullanıcıya neden
         // gösterilir. Sınırın üstünde hesaplama arayüz iş parçacığını uzun süre kilitler.
@@ -918,6 +1060,11 @@ impl App {
             };
             return false;
         }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         self.results = engine::run(&calc_parts, &self.stocks, &s);
         self.plan_filter = 0;
 
@@ -988,9 +1135,19 @@ impl App {
     }
 
     pub fn request_new_project(&mut self) {
+<<<<<<< HEAD
         // O6: yalnız ayar/teklif değişikliği varsa ya da tüm parçalar silinmişse
         // de (liste boş ama proje kirli) kaydetme onayı sorulmalı.
         if self.dirty {
+=======
+<<<<<<< HEAD
+        // O6: yalnız ayar/teklif değişikliği varsa ya da tüm parçalar silinmişse
+        // de (liste boş ama proje kirli) kaydetme onayı sorulmalı.
+        if self.dirty {
+=======
+        if self.dirty && !self.parts.is_empty() {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             self.pending_action = Some(Action::NewProject);
             self.modal = Modal::Confirm {
                 title: "Profil Nesting".into(),
@@ -1027,7 +1184,15 @@ impl App {
                 .pick_file(),
         };
         if let Some(p) = path {
+<<<<<<< HEAD
             if self.dirty {
+=======
+<<<<<<< HEAD
+            if self.dirty {
+=======
+            if self.dirty && !self.parts.is_empty() {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
                 self.pending_action = Some(Action::Open(p));
                 self.modal = Modal::Confirm {
                     title: "Profil Nesting".into(),
@@ -1561,6 +1726,16 @@ impl App {
     }
 
     pub fn tick(&mut self, ctx: &egui::Context) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         // Bir kare önce "HESAPLA"/F5 tıklandıysa: gerçek hesaplamayı şimdi
         // yap. Böylece tıklamanın olduğu karede önce bir dönen gösterge
         // (spinner) çizilir, hesaplama bu karede donup sonucu getirir.
@@ -1573,6 +1748,17 @@ impl App {
             self.calc_pending = false;
             self.calculate(true, false);
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         // anlık görüntü zamanlayıcısı (600 ms)
         if let Some(t) = self.pending_snap {
             if t.elapsed().as_millis() >= 600 {
@@ -1580,8 +1766,18 @@ impl App {
                 self.commit_snapshot();
             }
         }
+<<<<<<< HEAD
         // otomatik kayıt (45 sn) — O6: parça listesi boş olsa da kirliyse yaz
         if self.dirty && self.last_autosave.elapsed().as_secs() >= 45 {
+=======
+<<<<<<< HEAD
+        // otomatik kayıt (45 sn) — O6: parça listesi boş olsa da kirliyse yaz
+        if self.dirty && self.last_autosave.elapsed().as_secs() >= 45 {
+=======
+        // otomatik kayıt (45 sn)
+        if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             self.last_autosave = Instant::now();
             let _ = std::fs::create_dir_all(quote::data_dir());
             let _ = project::save(&autosave_path(), &self.collect_project());
@@ -1589,6 +1785,10 @@ impl App {
         // kurtarma önerisi (ilk kare)
         if !self.recovery_prompted {
             self.recovery_prompted = true;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             match project::load(&autosave_path()) {
                 Ok(d) => {
                     if !d.parts.is_empty() {
@@ -1601,6 +1801,15 @@ impl App {
                     // O3: bozuk otomatik kayıt dosyası kurtarılamaz; eski
                     // davranış sessizce boş proje açıyordu. Dosyayı sil ki
                     // her açılışta yeniden denenmesin.
+<<<<<<< HEAD
+=======
+=======
+            if let Ok(d) = project::load(&autosave_path()) {
+                if !d.parts.is_empty() {
+                    self.modal = Modal::Recover { data: d };
+                } else {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
                     let _ = std::fs::remove_file(autosave_path());
                 }
             }
@@ -1621,8 +1830,17 @@ impl App {
 
     /// Kapatma düğmesine basıldığında: kirliyse onay penceresi aç.
     pub fn request_exit(&mut self) {
+<<<<<<< HEAD
         // O6: parça listesi boş olsa da ayar/teklif değişikliği kaybolmasın.
         if self.dirty {
+=======
+<<<<<<< HEAD
+        // O6: parça listesi boş olsa da ayar/teklif değişikliği kaybolmasın.
+        if self.dirty {
+=======
+        if self.dirty && !self.parts.is_empty() {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             self.pending_action = Some(Action::Exit);
             self.modal = Modal::Confirm {
                 title: "Profil Nesting".into(),

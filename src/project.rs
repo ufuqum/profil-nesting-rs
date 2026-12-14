@@ -38,6 +38,10 @@ pub fn save(path: &Path, data: &ProjectData) -> Result<(), String> {
 
 pub fn load(path: &Path) -> Result<ProjectData, String> {
     let txt = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     // C#/Windows araçlarının bırakabildiği UTF-8 BOM'unu temizle.
     let txt = txt.trim_start_matches('\u{feff}');
     // O3: bozuk/kesik JSON artık sessizce boş proje olarak açılmaz; açık hata
@@ -52,14 +56,35 @@ pub fn load(path: &Path) -> Result<ProjectData, String> {
 /// Alanlar RFC-4180 kurallarına göre kaçışlanır (O2): ayraç/tırnak/satır sonu
 /// içeren adlar çift tırnağa alınır, içerideki tırnak («"") ikiye katlanır —
 /// böylece «Kapak;Ozel» gibi adlar CSV'yi bozmaz, Excel de dosyayı doğru okur.
+<<<<<<< HEAD
+=======
+=======
+    serde_json::from_str(&txt)
+        .map_err(|e| format!("{e}"))
+        .or_else(|_| Ok(from_json(&txt)))
+}
+
+/// Parça listesini CSV'ye yazar (UTF-8 BOM ile, ';' ayracı).
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 pub fn export_csv(path: &Path, parts: &[PartItem]) -> Result<(), String> {
     let mut sb = String::new();
     sb.push_str("Ad;Profil;Kalinlik;Boy;Adet\n");
     for p in parts {
         sb.push_str(&format!(
             "{};{};{};{};{}\n",
+<<<<<<< HEAD
             csv_field(&p.name),
             csv_field(&p.profile_type),
+=======
+<<<<<<< HEAD
+            csv_field(&p.name),
+            csv_field(&p.profile_type),
+=======
+            p.name,
+            p.profile_type,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             fmt_invariant(p.thickness),
             fmt_invariant(p.length),
             p.qty
@@ -70,6 +95,10 @@ pub fn export_csv(path: &Path, parts: &[PartItem]) -> Result<(), String> {
     std::fs::write(path, out).map_err(|e| e.to_string())
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// CSV alanını gerekirse RFC-4180 biçiminde tırnaklar.
 fn csv_field(s: &str) -> String {
     if s.chars().any(|c| matches!(c, ';' | ',' | '\t' | '"' | '\r' | '\n')) {
@@ -79,6 +108,11 @@ fn csv_field(s: &str) -> String {
     }
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 fn fmt_invariant(v: f64) -> String {
     // CultureInfo.InvariantCulture genel gösterimi ("1200", "1.5")
     let s = format!("{v}");
@@ -89,6 +123,16 @@ fn fmt_invariant(v: f64) -> String {
     }
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// Windows-1254 (Türkçe) baytlarını UTF-8 metne çevirir. 0x00-0x7F ASCII ile aynıdır;
 /// 0xA0-0xFF ISO-8859-1 ile aynıdır, yalnızca Türkçe'ye özgü 6 harf farklıdır
 /// (Ğ ğ İ ş Ş ı); 0x80-0x9F aralığı ise Latin-1'in denetim karakterleri yerine
@@ -117,6 +161,10 @@ fn decode_cp1254(bytes: &[u8]) -> String {
         .collect()
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// İlk veri satırından (tırnak içindekiler sayılmadan) CSV ayracını sezer: ';', '\t' veya ','.
 fn sniff_sep(content: &str) -> char {
     for line in content.lines().take(3) {
@@ -197,6 +245,16 @@ fn parse_records(content: &str, sep: char) -> Vec<Vec<String>> {
     records
 }
 
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 /// CSV'den parça listesi okur. Ayraç: ';' veya '\t' veya ','. Başlık/hatalı satırlar atlanır.
 pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
@@ -206,6 +264,10 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     } else if let Ok(s) = String::from_utf8(bytes.clone()) {
         s
     } else {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
         decode_cp1254(&bytes)
     };
@@ -216,6 +278,42 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
             continue;
         }
         let (Some(th), Some(len), Some(qty)) = (parse_num(&c[2]), parse_num(&c[3]), parse_num(&c[4])) else {
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+=======
+        // Windows-1254 / Latin5 fallback (Türkçe CSV'ler için kabaca)
+        bytes.iter().map(|&b| b as char).collect()
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+    };
+    let mut list = Vec::new();
+    for raw in content.lines() {
+        let line = raw.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let sep = if line.contains(';') {
+            ';'
+        } else if line.contains('\t') {
+            '\t'
+        } else {
+            ','
+        };
+        let c: Vec<&str> = line.split(sep).collect();
+        if c.len() < 5 {
+            continue;
+        }
+        let (Some(th), Some(len), Some(qty)) = (parse_num(c[2]), parse_num(c[3]), parse_num(c[4])) else {
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
             continue; // başlık satırı veya hatalı satır
         };
         list.push(PartItem {
@@ -223,8 +321,17 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
             profile_type: c[1].trim().to_string(),
             thickness: th,
             length: len,
+<<<<<<< HEAD
             // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
             qty: (qty.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+<<<<<<< HEAD
+            // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
+            qty: (qty.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+            qty: qty.round() as i32,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
         });
     }
     Ok(list)
@@ -260,6 +367,16 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     fn test_decode_cp1254() {
         // ASCII 'G' + Ÿ(0x9F) + Ğ(0xD0) İ(0xDD) Ş(0xDE) ğ(0xF0) ı(0xFD) ş(0xFE) ç(0xE7) ö(0xF6) ü(0xFC)
         let raw: Vec<u8> = vec![b'G', 0x9F, 0xD0, 0xDD, 0xDE, 0xF0, 0xFD, 0xFE, 0xE7, 0xF6, 0xFC];
@@ -282,6 +399,17 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
     fn test_csv_roundtrip() {
         let parts = vec![
             PartItem { name: "A1".into(), profile_type: "20x10".into(), thickness: 1.5, length: 1200.0, qty: 4 },
@@ -305,6 +433,10 @@ mod tests {
         assert_eq!(back.len(), 1);
         let _ = std::fs::remove_file(&p);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 
     #[test]
     fn test_load_corrupt_file_is_error() {
@@ -400,6 +532,11 @@ mod tests {
         assert_eq!(back[0].length, 850.0);
         let _ = std::fs::remove_file(&p);
     }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
 }
 
 #[cfg(test)]
