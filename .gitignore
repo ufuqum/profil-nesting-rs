@@ -1,0 +1,9 @@
+# Derleme çıktıları
+target/
+dist/
+*.zip
+
+# İkili dosyalar depoda metin .b64 karşılıklarıyla durur (build.rs derlerken çözer);
+# gerçek ikililer ağacı kirletmesin diye hariç tutulur.
+app.ico
+assets/fonts/*.ttf
