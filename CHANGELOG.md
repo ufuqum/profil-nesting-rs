@@ -7,6 +7,7 @@ izler.
 
 ## [Yayınlanmamış]
 
+<<<<<<< HEAD
 ### Düzeltildi (koyu tema ince ayar)
 - Tablo başlık bandı (`TABLE_HEAD`) koyu modda yanlışlıkla neredeyse beyaza
   dönüyordu (bir dolgu rengiydi, metin rengi gibi ele alınmıştı); artık her
@@ -14,6 +15,8 @@ izler.
 - `KERF_RED`, yerleşim planı çiziminde kullanıldığından (o çizim her zaman
   sabit/açık "kağıt" görünümünde kalır) temadan bağımsız sabit yapıldı.
 
+=======
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 ### Eklendi (arayüz, devamı)
 - **Koyu tema**: Hakkında sayfasından açık/koyu geçiş; tercih kalıcıdır.
   Yerleşim planı çizimi (PDF/PNG ile aynı "kağıt" görünümü) kasıtlı olarak

@@ -15,6 +15,10 @@ struct Canvas {
 }
 
 impl Canvas {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     fn new(w: u32, h: u32) -> Result<Self, String> {
         let (reg, bold) = fonts::pair()?;
         let freg = Font::from_bytes(reg, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
@@ -26,6 +30,22 @@ impl Canvas {
             freg,
             fbold,
         })
+<<<<<<< HEAD
+=======
+=======
+    fn new(w: u32, h: u32) -> Self {
+        let (reg, bold) = fonts::pair();
+        let freg = Font::from_bytes(reg, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
+            .expect("regular font");
+        let fbold = Font::from_bytes(bold, FontSettings { collection_index: 0, scale: 40.0, load_substitutions: true })
+            .expect("bold font");
+        Self {
+            pixmap: tiny_skia::Pixmap::new(w.max(1), h.max(1)).unwrap(),
+            freg,
+            fbold,
+        }
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     }
 
     fn fill(&mut self, x: f32, y: f32, w: f32, h: f32, rgba: (u8, u8, u8, u8)) {
@@ -359,10 +379,23 @@ pub fn render_plan_png(results: &[GroupResult], width: u32) -> Result<Vec<u8>, S
     };
 
     // ölçüm için geçici kanvas
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     let tmp = Canvas::new(inner_w.max(1.0) as u32, 10)?;
     let total_h = measure_only(&tmp);
 
     let mut c = Canvas::new(width, (total_h.ceil() as u32).max(1))?;
+<<<<<<< HEAD
+=======
+=======
+    let tmp = Canvas::new(inner_w.max(1.0) as u32, 10);
+    let total_h = measure_only(&tmp);
+
+    let mut c = Canvas::new(width, (total_h.ceil() as u32).max(1));
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     c.pixmap.data_mut().fill(255); // beyaz zemin
 
     let mut colors = ColorMap::default();

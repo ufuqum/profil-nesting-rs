@@ -72,6 +72,10 @@ fn fmt_invariant(v: f64) -> String {
     }
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 /// Windows-1254 (Türkçe) baytlarını UTF-8 metne çevirir. 0x00-0x7F ASCII ile aynıdır;
 /// 0xA0-0xFF ISO-8859-1 ile aynıdır, yalnızca Türkçe'ye özgü 6 harf farklıdır
 /// (Ğ ğ İ ş Ş ı); 0x80-0x9F aralığı ise Latin-1'in denetim karakterleri yerine
@@ -100,6 +104,11 @@ fn decode_cp1254(bytes: &[u8]) -> String {
         .collect()
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 /// CSV'den parça listesi okur. Ayraç: ';' veya '\t' veya ','. Başlık/hatalı satırlar atlanır.
 pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
@@ -109,8 +118,18 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     } else if let Ok(s) = String::from_utf8(bytes.clone()) {
         s
     } else {
+<<<<<<< HEAD
         // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
         decode_cp1254(&bytes)
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+=======
+        // Windows-1254 / Latin5 fallback (Türkçe CSV'ler için kabaca)
+        bytes.iter().map(|&b| b as char).collect()
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     };
     let mut list = Vec::new();
     for raw in content.lines() {
@@ -173,6 +192,10 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     fn test_decode_cp1254() {
         // ASCII 'G' + Ÿ(0x9F) + Ğ(0xD0) İ(0xDD) Ş(0xDE) ğ(0xF0) ı(0xFD) ş(0xFE) ç(0xE7) ö(0xF6) ü(0xFC)
         let raw: Vec<u8> = vec![b'G', 0x9F, 0xD0, 0xDD, 0xDE, 0xF0, 0xFD, 0xFE, 0xE7, 0xF6, 0xFC];
@@ -195,6 +218,11 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     fn test_csv_roundtrip() {
         let parts = vec![
             PartItem { name: "A1".into(), profile_type: "20x10".into(), thickness: 1.5, length: 1200.0, qty: 4 },

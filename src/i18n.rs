@@ -12,19 +12,36 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+<<<<<<< HEAD
 use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+use std::sync::atomic::{AtomicU8, Ordering};
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 use std::sync::OnceLock;
 
 /// Uygulama deposu (Hakkında penceresi ve güncelleme modülü kullanır).
 pub const REPO_URL: &str = "https://github.com/ufuqum/profil-nesting-rs";
 /// Sürümler sayfası.
 pub const RELEASES_URL: &str = "https://github.com/ufuqum/profil-nesting-rs/releases/latest";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 /// Hata/istek bildirme sayfası (Hakkında penceresi kullanır).
 pub const ISSUES_URL: &str = "https://github.com/ufuqum/profil-nesting-rs/issues";
 /// Geliştiricinin GitHub profili (Hakkında penceresi kullanır).
 pub const AUTHOR_URL: &str = "https://github.com/ufuqum";
 /// Geliştirici kullanıcı adı (Hakkında penceresinde gösterilir).
 pub const AUTHOR_NAME: &str = "ufuqum";
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Lang {
@@ -34,6 +51,10 @@ pub enum Lang {
 
 static LANG: AtomicU8 = AtomicU8::new(0); // 0 = TR, 1 = EN
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 /// Koyu tema açık mı? (bkz. `models::theme`, Hakkında sayfasındaki anahtar)
 static DARK: AtomicU8 = AtomicU8::new(0); // 0 = açık, 1 = koyu
 
@@ -70,6 +91,11 @@ pub fn set_zoom(z: f32) {
     }
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 /// İngilizce arayüz etkin mi?
 pub fn is_en() -> bool {
     LANG.load(Ordering::Relaxed) == 1
@@ -127,7 +153,15 @@ fn prefs_path() -> Option<PathBuf> {
     Some(p)
 }
 
+<<<<<<< HEAD
 /// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+/// Açılışta settings.json'dan dili yükler.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 pub fn load_prefs() {
     let Some(p) = prefs_path() else { return };
     if let Ok(txt) = std::fs::read_to_string(&p) {
@@ -135,28 +169,55 @@ pub fn load_prefs() {
             if v.get("lang").and_then(|x| x.as_str()) == Some("en") {
                 LANG.store(1, Ordering::Relaxed);
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
             if let Some(z) = v.get("zoom").and_then(|x| x.as_f64()) {
                 ZOOM_BITS.store((z as f32).clamp(ZOOM_MIN, ZOOM_MAX).to_bits(), Ordering::Relaxed);
             }
             if v.get("dark").and_then(|x| x.as_bool()) == Some(true) {
                 DARK.store(1, Ordering::Relaxed);
             }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         }
     }
 }
 
+<<<<<<< HEAD
 /// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+/// Dil tercihini settings.json'a yazar.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 pub fn save_prefs() {
     if let Some(p) = prefs_path() {
         if let Some(dir) = p.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         let json = format!(
             "{{\"lang\":\"{}\",\"zoom\":{:.3},\"dark\":{}}}",
             if is_en() { "en" } else { "tr" },
             zoom(),
             dark_mode()
         );
+<<<<<<< HEAD
+=======
+=======
+        let json = format!("{{\"lang\":\"{}\"}}", if is_en() { "en" } else { "tr" });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         let _ = std::fs::write(&p, json);
     }
 }

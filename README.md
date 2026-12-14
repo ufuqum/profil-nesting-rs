@@ -12,6 +12,10 @@ parça etiketleri, teklif ve Excel çıktıları üretir. Modern, kart ve tablo
 tabanlı bir tasarım kullanır (yan menü: Parçalar / Stok Boyları / Yerleşim
 Planı / Özet / Teklif / Hakkında).
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 **Sürüm 1.11.1** — Çift dil desteği (Türkçe / İngilizce, tam çeviri), Hakkında
 sekmesi ve GitHub üzerinden güncelleme kontrolü eklendi.
 
@@ -19,6 +23,18 @@ Depo: <https://github.com/ufuqum/profil-nesting-rs>
 
 [![CI](https://github.com/ufuqum/profil-nesting-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/ufuqum/profil-nesting-rs/actions/workflows/ci.yml)
 
+<<<<<<< HEAD
+=======
+=======
+**Sürüm 1.11.2** — Hakkında sekmesi yenilendi (profesyonel düzen: özellik
+karoları, adım ızgarası, ayar formu). Önceki sürümde çift dil desteği
+(Türkçe / İngilizce, tam çeviri) ve GitHub üzerinden güncelleme kontrolü
+eklenmişti.
+
+Depo: <https://github.com/ufuqum/profil-nesting-rs>
+
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 ### Derleme (Windows)
 
 Gereksinim: Windows 10/11. Rust kurulu değilse **derlemeyi otomatik kurar**.
@@ -186,8 +202,20 @@ produces layout plans, cutting sheets, part labels, quotes and Excel outputs. It
 a modern, card- and table-based design (side menu: Parts / Stock Bars / Layout Plan /
 Summary / Quote / About).
 
+<<<<<<< HEAD
 **Version 1.11.1** — Bilingual support (Turkish / English, fully translated UI),
 an About tab and GitHub-based update checking were added.
+=======
+<<<<<<< HEAD
+**Version 1.11.1** — Bilingual support (Turkish / English, fully translated UI),
+an About tab and GitHub-based update checking were added.
+=======
+**Version 1.11.2** — The About tab was redesigned (professional layout:
+feature tiles, step grid, settings form). The previous release added
+bilingual support (Turkish / English, fully translated UI), the About tab
+and GitHub-based update checking.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 
 Repository: <https://github.com/ufuqum/profil-nesting-rs>
 

@@ -139,19 +139,37 @@ pub struct App {
     // ---- arayüz durumu
     pub page: Page,
     pub status: String,
+<<<<<<< HEAD
     /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
     /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
     pub status_set_at: Instant,
+=======
+<<<<<<< HEAD
+    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
+    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
+    pub status_set_at: Instant,
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     pub dirty: bool,
     pub current_file: Option<PathBuf>,
     pub selected: std::collections::BTreeSet<usize>,
     pub plan_filter: usize,
     pub exit_requested: bool,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     /// Parça listesi arama kutusu (yalnız görünümü süzer; `parts`'ı değiştirmez).
     pub parts_filter: String,
     /// true ise bir sonraki karede `tick()` gerçek hesaplamayı yapar; bu
     /// karede arayüz bir dönen gösterge çizebilir (bkz. `tick()`).
     pub calc_pending: bool,
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
 
     // ---- parça girişi
     pub entry_name: String,
@@ -264,14 +282,29 @@ impl App {
             results: Vec::new(),
             page: Page::Parts,
             status: crate::i18n::t("Hazır").into(),
+<<<<<<< HEAD
             status_set_at: Instant::now(),
+=======
+<<<<<<< HEAD
+            status_set_at: Instant::now(),
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
             dirty: false,
             current_file: None,
             selected: Default::default(),
             plan_filter: 0,
             exit_requested: false,
+<<<<<<< HEAD
             parts_filter: String::new(),
             calc_pending: false,
+=======
+<<<<<<< HEAD
+            parts_filter: String::new(),
+            calc_pending: false,
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
             entry_name: String::new(),
             entry_type: TYPE_PRESETS[0].to_string(),
             entry_thick: 2.0,
@@ -311,7 +344,14 @@ impl App {
     // ------------------------------------------------------------ durum
     pub fn set_status(&mut self, s: impl Into<String>) {
         self.status = s.into();
+<<<<<<< HEAD
         self.status_set_at = Instant::now();
+=======
+<<<<<<< HEAD
+        self.status_set_at = Instant::now();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
     }
 
     pub fn mark_dirty(&mut self) {
@@ -740,7 +780,14 @@ impl App {
                 .then(a.thickness.partial_cmp(&b.thickness).unwrap_or(std::cmp::Ordering::Equal))
                 .then(b.length.partial_cmp(&a.length).unwrap_or(std::cmp::Ordering::Equal))
         });
+<<<<<<< HEAD
         self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         self.mark_dirty();
         self.set_status(crate::i18n::t("Liste profil cinsi, kalınlık ve boya göre sıralandı."));
     }
@@ -792,7 +839,14 @@ impl App {
             return;
         }
         self.parts = result;
+<<<<<<< HEAD
         self.selected.clear();
+=======
+<<<<<<< HEAD
+        self.selected.clear();
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         self.mark_dirty();
         self.set_status(crate::tfmt!("{merged} satır birleştirildi (adetler toplandı).", "{merged} rows merged (quantities summed)."));
     }
@@ -1541,6 +1595,10 @@ impl App {
     }
 
     pub fn tick(&mut self, ctx: &egui::Context) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         // Bir kare önce "HESAPLA"/F5 tıklandıysa: gerçek hesaplamayı şimdi
         // yap. Böylece tıklamanın olduğu karede önce bir dönen gösterge
         // (spinner) çizilir, hesaplama bu karede donup sonucu getirir.
@@ -1553,6 +1611,11 @@ impl App {
             self.calc_pending = false;
             self.calculate(true, false);
         }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
         // anlık görüntü zamanlayıcısı (600 ms)
         if let Some(t) = self.pending_snap {
             if t.elapsed().as_millis() >= 600 {
