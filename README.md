@@ -9,16 +9,47 @@
 C# / WinForms ile yazılmış **ProfilNesting** uygulamasının **Rust** sürümüdür.
 Tek boyutlu (1D) profil kesim optimizasyonu yapar; yerleşim planı, kesim föyü,
 parça etiketleri, teklif ve Excel çıktıları üretir. Modern, kart ve tablo
+<<<<<<< HEAD
 tabanlı bir tasarım kullanır (yan menü: Parçalar / Stok Boyları / Yerleşim
 Planı / Özet / Teklif / Hakkında).
 
 **Sürüm 1.11.1** — Çift dil desteği (Türkçe / İngilizce, tam çeviri), Hakkında
 sekmesi ve GitHub üzerinden güncelleme kontrolü eklendi.
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+tabanlı bir tasarım kullanır (yan menü: Parçalar / Yerleşim Planı / Özet /
+Teklif / Hakkında).
+
+**Sürüm 1.12.1** — Koyu tema, çift dil desteği (Türkçe / İngilizce, tam çeviri),
+arayüz yakınlaştırma, tablo sütunlarını sürükleyerek boyutlandırma ve GitHub
+üzerinden güncelleme kontrolü. Bu sürümde ayrıca v1.12.0'da bulunan hatalar
+giderildi: Excel Özet sayfasının boş çıkan TOPLAM satırı, «1200 x 4» boşluklu
+girişinin yanlış çözümlenmesi, adet sınırları ve donma koruması, CSV özel
+karakter kaçışlaması ve bozuk .pnest dosyasında sessiz kalan hata.
+<<<<<<< HEAD
+=======
+=======
+tabanlı bir tasarım kullanır (yan menü: Parçalar / Stok Boyları / Yerleşim
+Planı / Özet / Teklif / Hakkında).
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+**Sürüm 1.11.1** — Çift dil desteği (Türkçe / İngilizce, tam çeviri), Hakkında
+sekmesi ve GitHub üzerinden güncelleme kontrolü eklendi.
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
 
 Depo: <https://github.com/ufuqum/profil-nesting-rs>
 
 [![CI](https://github.com/ufuqum/profil-nesting-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/ufuqum/profil-nesting-rs/actions/workflows/ci.yml)
 
+<<<<<<< HEAD
 ### İndirme
 
 En hızlı yol: [Releases](https://github.com/ufuqum/profil-nesting-rs/releases/latest)
@@ -33,6 +64,26 @@ sayfasından `ProfilNesting-vX.Y.Z-windows-x64.zip` dosyasını indirip içindek
 > çalıştır"** seçeneklerine tıklayın. Bu uyarıyı hiç görmek istemiyorsanız
 > aşağıdaki "Derleme" adımlarıyla kendi makinenizde derleyebilirsiniz.
 
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+**Sürüm 1.11.2** — Hakkında sekmesi yenilendi (profesyonel düzen: özellik
+karoları, adım ızgarası, ayar formu). Önceki sürümde çift dil desteği
+(Türkçe / İngilizce, tam çeviri) ve GitHub üzerinden güncelleme kontrolü
+eklenmişti.
+
+Depo: <https://github.com/ufuqum/profil-nesting-rs>
+
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
 ### Derleme (Windows)
 
 Gereksinim: Windows 10/11. Rust kurulu değilse **derlemeyi otomatik kurar**.
@@ -59,7 +110,23 @@ Rust elle kurmak isterseniz: https://rustup.rs
    (CSV içe aktarma da var: `Ad;Profil;Kalinlik;Boy;Adet` — Araçlar menüsü.)
 2. Kesim ayarları (kerf, baş/son kırpma, stok boyu, üretim adedi) giriş
    tablosunun **sağındaki sekmeli bölmede** durur ("Kesim ayarları" / "Gruplar" sekmeleri).
+<<<<<<< HEAD
    Gruba özel stok boyu **Stok Boyları** sayfasından değiştirilir ("Ek Boylar": `6500;12000`).
+=======
+<<<<<<< HEAD
+   **Stok boyu tüm gruplar için tek alandan** değiştirilir. Gruba özel stok
+   boyları ("Ek Boylar": `6500;12000`), kg/m ve Fiyat/m değerleri arayüzden
+   girilemez; yalnızca C# sürümüyle kaydedilmiş eski .pnest dosyalarından okunur.
+=======
+<<<<<<< HEAD
+   **Stok boyu tüm gruplar için tek alandan** değiştirilir. Gruba özel stok
+   boyları ("Ek Boylar": `6500;12000`), kg/m ve Fiyat/m değerleri arayüzden
+   girilemez; yalnızca C# sürümüyle kaydedilmiş eski .pnest dosyalarından okunur.
+=======
+   Gruba özel stok boyu **Stok Boyları** sayfasından değiştirilir ("Ek Boylar": `6500;12000`).
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
 3. **HESAPLA** → "Yerleşim Planı" sayfasında profil profil plan görünür.
 4. **PDF Kaydet** → A4 yatay rapor (genel özet, her grup için plan, parça adı/boy/adet).
 
@@ -197,6 +264,7 @@ MIT — [LICENSE](LICENSE).
 This is the **Rust** version of the **ProfilNesting** application originally written
 in C# / WinForms. It performs one-dimensional (1D) profile cutting optimization and
 produces layout plans, cutting sheets, part labels, quotes and Excel outputs. It uses
+<<<<<<< HEAD
 a modern, card- and table-based design (side menu: Parts / Stock Bars / Layout Plan /
 Summary / Quote / About).
 
@@ -219,6 +287,46 @@ and run the `ProfilNesting.exe` inside it (no installation needed).
 > rather not see this warning at all, build it yourself on your own machine
 > using the steps below.
 
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+a modern, card- and table-based design (side menu: Parts / Layout Plan /
+Summary / Quote / About).
+
+**Version 1.12.1** — Dark theme, bilingual support (Turkish / English, fully
+translated UI), UI zoom control, resizable table columns and GitHub-based
+update checking. This release also fixes the defects found in v1.12.0: the
+blank TOTAL row of the Excel summary sheet, the misparsed `1200 x 4` spaced
+input, quantity limits with a freeze guard, CSV special-character escaping,
+and the silent error on corrupt .pnest files.
+<<<<<<< HEAD
+=======
+=======
+a modern, card- and table-based design (side menu: Parts / Stock Bars / Layout Plan /
+Summary / Quote / About).
+
+<<<<<<< HEAD
+**Version 1.11.1** — Bilingual support (Turkish / English, fully translated UI),
+an About tab and GitHub-based update checking were added.
+=======
+<<<<<<< HEAD
+**Version 1.11.1** — Bilingual support (Turkish / English, fully translated UI),
+an About tab and GitHub-based update checking were added.
+=======
+**Version 1.11.2** — The About tab was redesigned (professional layout:
+feature tiles, step grid, settings form). The previous release added
+bilingual support (Turkish / English, fully translated UI), the About tab
+and GitHub-based update checking.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+
+Repository: <https://github.com/ufuqum/profil-nesting-rs>
+
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
 ### Build (Windows)
 
 Requirement: Windows 10/11. If Rust is not installed, the build script
@@ -246,8 +354,26 @@ To install Rust manually: https://rustup.rs
    (CSV import is also available: `Ad;Profil;Kalinlik;Boy;Adet` — Tools menu.)
 2. Cutting settings (kerf, head/tail trim, stock length, production count) are in the
    **tabbed pane to the right of the input table** ("Cut settings" / "Groups" tabs).
+<<<<<<< HEAD
    Group-specific stock lengths are edited on the **Stock Bars** page
    ("Extra lengths": `6500;12000`).
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+   The **stock length is a single field that applies to all groups**.
+   Group-specific stock lengths ("Extra lengths": `6500;12000`), kg/m and
+   Price/m values cannot be entered in the UI; they are only read from older
+   .pnest project files saved with the C# version.
+<<<<<<< HEAD
+=======
+=======
+   Group-specific stock lengths are edited on the **Stock Bars** page
+   ("Extra lengths": `6500;12000`).
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
 3. **CALCULATE** → the plan appears profile by profile on the "Layout Plan" page.
 4. **Save PDF** → A4 landscape report (general summary, plan per group, part
    name/length/qty).

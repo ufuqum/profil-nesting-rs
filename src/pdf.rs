@@ -33,7 +33,27 @@ struct Fonts {
 impl Fonts {
     /// fontdue ölçüm fontlarını yükler, TTF'leri VERİLEN dokümana gömer.
     fn load_into(doc: &mut PdfDocument) -> Result<Self, String> {
+<<<<<<< HEAD
         let (reg_ttf, bold_ttf) = fonts::pair()?;
+=======
+<<<<<<< HEAD
+        let (reg_ttf, bold_ttf) = fonts::pair()?;
+=======
+<<<<<<< HEAD
+        let (reg_ttf, bold_ttf) = fonts::pair()?;
+=======
+<<<<<<< HEAD
+        let (reg_ttf, bold_ttf) = fonts::pair()?;
+=======
+<<<<<<< HEAD
+        let (reg_ttf, bold_ttf) = fonts::pair()?;
+=======
+        let (reg_ttf, bold_ttf) = fonts::pair();
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
         let freg = fontdue::Font::from_bytes(
             reg_ttf,
             fontdue::FontSettings {
