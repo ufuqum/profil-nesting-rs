@@ -54,10 +54,19 @@ yeni bir kayıt açabilirsiniz. Mümkünse şunları ekleyin:
 `Cargo.toml`'daki `version` güncellenip commit edildikten sonra:
 
 ```bash
+<<<<<<< HEAD
 git tag v1.12.3
 git push origin v1.12.3
 ```
 
 Bu, `.github/workflows/release.yml` workflow'unu tetikler: Windows
 derlemesi otomatik yapılır ve `ProfilNesting-v1.12.3-windows-x64.zip`
+=======
+git tag v1.12.0
+git push origin v1.12.0
+```
+
+Bu, `.github/workflows/release.yml` workflow'unu tetikler: Windows
+derlemesi otomatik yapılır ve `ProfilNesting-v1.12.0-windows-x64.zip`
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
 olarak GitHub Releases'e yüklenir.

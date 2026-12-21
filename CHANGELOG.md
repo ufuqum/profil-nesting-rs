@@ -7,8 +7,12 @@ izler.
 
 ## [Yayınlanmamış]
 
+<<<<<<< HEAD
 ## [1.12.2] - 2026-12-21
 
+=======
+<<<<<<< HEAD
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
 ### Eklendi (uygulama içinden güncelleme — 2. aşama)
 - **Önemli not:** `update.rs`'teki indirme (`spawn_download`/`download_update`)
   ve uygulama (`apply_update_and_restart`) fonksiyonları bu oturumdan önce
@@ -56,6 +60,101 @@ izler.
 
 
 
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+## [1.12.1]
+
+### Düzeltildi
+- **Excel TOPLAM satırı:** Özet sayfasındaki TOPLAM satırı, tüm satırı kalın
+  biçimlemek isteyen döngü değerlerin üzerine boş metin yazdığı için tamamen
+  boş çıkıyordu; değerler artık doğrudan kalın biçimle yazılıyor ve birim
+  testiyle doğrulanıyor (`excel.rs`).
+- **Boşluklu çarpım ifadesi:** Serbest girişte `1200 x 4` gibi boşluklu yazım,
+  `1200 x` adında 4 mm uzunluğunda bir parçaya dönüşüyordu. Ayracın
+  (x/X/×/*) etrafındaki boşluklar artık atlanıyor; hızlı giriş alanı ve toplu
+  giriş aynı düzeltmeyi alıyor (`parser.rs`).
+- **Adet sınırları ve donma koruması:** Adet, tüm giriş yollarında (toplu
+  metin, CSV/Excel içe aktarma, .pnest yükleme, "aynı parça — ekle") en fazla
+  100.000'e kırpılıyor; eskiden 99 milyar gibi bir adet f64→i32 dönüşümünde
+  sessizce 2.147.483.647'de doyuyordu. Ayrıca hesaplama, toplam parça adedi
+  (üretim adedi çarpanı dahil) 50.000'i aştığında hiç başlamıyor ve kullanıcıya
+  açık bir uyarı gösteriyor (`models.rs`, `app.rs`).
+- **Motor performansı:** Yerleştirme döngüsünde her aday çubuk için kullanılan
+  boy, her seferinde çubuğun tüm parçalarını baştan toplayan `used()` yerine
+  artımlı izleniyor; iç döngü maliyeti büyük ölçüde düştü ve sonuçlar birebir
+  korundu (10.000 parçalık hesaplama eskiden arayüzü ~43 saniye kilitliyordu)
+  (`engine.rs`).
+- **Sürüm numarası:** `Cargo.toml` 1.11.1'de kalmıştı (paket v1.12.0
+  olduğu hâlde); Hakkında sayfası yanlış sürümü gösteriyor, güncelleme kontrolü
+  kullanıcının kendi sürümü için bile "yeni sürüm var" bildirimi yapıyordu.
+  Sürüm 1.12.1'e yükseltildi; uygulama sürümü tek kaynaktan (`Cargo.toml`
+  → `CARGO_PKG_VERSION`) okunmaya devam ediyor.
+- **Bozuk .pnest dosyası:** Kesik/geçersiz JSON içeren dosya sessizce boş
+  proje olarak açılıyordu; artık açık hata gösteriliyor. Bozuk otomatik kayıt
+  dosyası da temizleniyor (`project.rs`, `app.rs`).
+- **CSV özel karakterleri:** Ad/profil cinsi içindeki `;` `,` tırnak veya satır
+  sonu karakterleri CSV'yi bozuyordu (`Kapak;Ozel` adlı parça geri
+  okunamıyordu). Alanlar artık RFC-4180 kurallarına göre tırnaklanıyor;
+  okuyucu tırnaklı alanları, `""` kaçışlamasını ve alan içinde satır sonunu
+  destekliyor (`project.rs`).
+- **Kısayollar:** Ctrl+Z/Y/D ve Delete, bir metin kutusu/hücre odaktayken ve
+  bir onay/bilgi penceresi açıkken artık çalışmıyor; eskiden metin geri alması
+  ile parça listesi geri alması karışıyor, açık modalın satır indeksi
+  bayatlayabiliyordu (`ui.rs`).
+- **PNG etiket ölçümü:** Yerleşim planı PNG çıktısında parça etiketi
+  genişliği, ad ve boy satırlarını bütün halinde ölçtüğü için PDF/ekrandan
+  farklı davranıyor ve bazı etiketler yalnızca PNG'de eksiliyordu; ölçüm artık
+  iki satırı ayrı ayrı (PDF ile aynı biçimde) yapıyor (`render.rs`).
+- **Kaydetme onayı ve otomatik kayıt:** Yalnız ayar/teklif değişikliği
+  yapılmışsa ya da tüm parçalar silinmişse, değişiklikler kaydedilmeden
+  kapatılabiliyordu ve otomatik kayıt da yazmıyordu; onay ve otomatik kayıt
+  artık yalnız "kaydedilmemiş değişiklik var" koşuluna bakıyor (`app.rs`).
+<<<<<<< HEAD
+- **Profil cinsi hazır seçenek kolu (aşağı ok) görünmüyordu:** Hızlı giriş
+  satırındaki ve parça listesindeki her satırdaki küçük açılır kol, egui'nin
+  `widgets.inactive.bg_fill` dolgusuyla boyanıyordu; bu renk açık temada
+  (252,253,255) neredeyse beyaz olduğundan beyaz kart zemininde düğmenin
+  gövdesi seçilmiyor, geriye minicik bir chevron kalıyordu. Kol artık
+  uygulamanın kendi paletinden net bir düğme olarak boyanıyor (slate dolgu +
+  çerçeve, iki temada da ayrışır; üzerine gelindiğinde mavi vurgu) (`ui.rs`).
+- **Kol taşma koruması:** Sütunlar fareyle daraltıldığında hazır seçenek kolu
+  hücre sınırını taşıyıp yarıda kesilebiliyordu; metin alanı artık kalan
+  gerçek genişliğe göre küçülüyor, kol sığmayan kadar dar sütunlarda
+  gizleniyor. Hızlı giriş satırında geniş düzen, sabit alt sınırlar (clamp)
+  yüzünden 620–660 px satır genişliğinde 1–12 px taşıp KALINLIK ve + EKLE
+  alanlarını kenardan kesebiliyordu; artık geniş düzen yalnız gerçekten
+  sığması hâlinde kullanılıyor, aksi hâlde iki satırlık dar düzene geçiliyor
+  (`ui.rs`).
+=======
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+
+### Değiştirildi
+- README ve "Stok boyu" ayar ipucu, arayüzde bulunmayan "Stok Boyları"
+  sayfasına ve "Ek Boylar" alanına yönlendirme yapıyordu; metinler mevcut
+  durumla eşitlendi (gruba özel boylar yalnızca eski .pnest dosyalarından
+  gelir).
+
+### Eklendi
+- Düzeltmeleri sabitleyen 11 yeni birim testi (toplam 47 → 58): boşluklu
+  çarpım yazımı, adet kırpma (parser/CSV/Excel/.pnest), Excel TOPLAM satırı
+  doğrulaması, CSV RFC-4180 kaçışlama/çözümleme, bozuk dosya hatası, BOM
+  temizliği ve motor taşma/koruma denetimi.
+
+## [1.12.0]
+
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
 ### Düzeltildi (koyu tema ince ayar)
 - Tablo başlık bandı (`TABLE_HEAD`) koyu modda yanlışlıkla neredeyse beyaza
   dönüyordu (bir dolgu rengiydi, metin rengi gibi ele alınmıştı); artık her
@@ -63,6 +162,20 @@ izler.
 - `KERF_RED`, yerleşim planı çiziminde kullanıldığından (o çizim her zaman
   sabit/açık "kağıt" görünümünde kalır) temadan bağımsız sabit yapıldı.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
 ### Eklendi (arayüz, devamı)
 - **Koyu tema**: Hakkında sayfasından açık/koyu geçiş; tercih kalıcıdır.
   Yerleşim planı çizimi (PDF/PNG ile aynı "kağıt" görünümü) kasıtlı olarak
