@@ -1,0 +1,50 @@
+# Her push ve pull request'te: derleme, testler ve clippy.
+# Uygulama yalnızca Windows için dağıtıldığından (bkz. README) derleme
+# ve testler windows-latest üzerinde çalışır.
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test + Clippy (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Kodu çek
+        uses: actions/checkout@v4
+
+      - name: Rust toolchain kur
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cargo önbelleği
+        uses: Swatinem/rust-cache@v2
+
+      - name: cargo build
+        run: cargo build --verbose
+
+      - name: cargo test
+        run: cargo test --verbose
+
+      - name: cargo clippy
+        run: cargo clippy --all-targets --verbose
+        # Not: -D warnings henüz eklenmedi; mevcut clippy uyarıları önce
+        # elle gözden geçirilip temizlendikten sonra "-- -D warnings" ile
+        # sıkılaştırılması önerilir.
+
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+        continue-on-error: true
+        # Not: biçimlendirme henüz denetlenmedi; bu adım şimdilik
+        # pipeline'ı kırmaz, yalnız bilgi amaçlıdır. Depo bir kez
+        # "cargo fmt" ile temizlendikten sonra continue-on-error kaldırılabilir.
