@@ -31,6 +31,13 @@ pub fn from_json(json: &str) -> ProjectData {
     serde_json::from_str(json).unwrap_or_default()
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 /// Yalnız "Kesim ayarları" bölmesindeki değerleri (kerf, kırpmalar, stok boyu,
 /// üretim adedi, optimizasyon seçeneği) ayrı, taşınabilir bir dosyaya kaydeder.
 /// `.pnest` proje dosyasından farklıdır ve C# sürümüyle paylaşılan formatı
@@ -47,6 +54,14 @@ pub fn import_settings_profile(path: &Path) -> Result<NestSettings, String> {
     serde_json::from_str(&txt).map_err(|e| e.to_string())
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 pub fn save(path: &Path, data: &ProjectData) -> Result<(), String> {
     let json = serde_json::to_string_pretty(data).map_err(|e| e.to_string())?;
     std::fs::write(path, json).map_err(|e| e.to_string())
@@ -54,20 +69,86 @@ pub fn save(path: &Path, data: &ProjectData) -> Result<(), String> {
 
 pub fn load(path: &Path) -> Result<ProjectData, String> {
     let txt = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+    // C#/Windows araçlarının bırakabildiği UTF-8 BOM'unu temizle.
+    let txt = txt.trim_start_matches('\u{feff}');
+    // O3: bozuk/kesik JSON artık sessizce boş proje olarak açılmaz; açık hata
+    // döner ve arayüz kullanıcıya bildirir. Eksik alanlar serde `default`
+    // ile dolmaya, C# dosyalarındaki bilinmeyen alanlar yok sayılmaya devam
+    // eder; dev adetler `deserialize_qty_clamped` ile kırpılır (H3).
+    let d: ProjectData = serde_json::from_str(txt).map_err(|e| format!("{e}"))?;
+    Ok(d)
+}
+
+/// Parça listesini CSV'ye yazar (UTF-8 BOM ile, ';' ayracı).
+/// Alanlar RFC-4180 kurallarına göre kaçışlanır (O2): ayraç/tırnak/satır sonu
+/// içeren adlar çift tırnağa alınır, içerideki tırnak («"") ikiye katlanır —
+/// böylece «Kapak;Ozel» gibi adlar CSV'yi bozmaz, Excel de dosyayı doğru okur.
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     serde_json::from_str(&txt)
         .map_err(|e| format!("{e}"))
         .or_else(|_| Ok(from_json(&txt)))
 }
 
 /// Parça listesini CSV'ye yazar (UTF-8 BOM ile, ';' ayracı).
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 pub fn export_csv(path: &Path, parts: &[PartItem]) -> Result<(), String> {
     let mut sb = String::new();
     sb.push_str("Ad;Profil;Kalinlik;Boy;Adet\n");
     for p in parts {
         sb.push_str(&format!(
             "{};{};{};{};{}\n",
+<<<<<<< HEAD
             p.name,
             p.profile_type,
+=======
+<<<<<<< HEAD
+            p.name,
+            p.profile_type,
+=======
+<<<<<<< HEAD
+            p.name,
+            p.profile_type,
+=======
+<<<<<<< HEAD
+            csv_field(&p.name),
+            csv_field(&p.profile_type),
+=======
+<<<<<<< HEAD
+            csv_field(&p.name),
+            csv_field(&p.profile_type),
+=======
+            p.name,
+            p.profile_type,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
             fmt_invariant(p.thickness),
             fmt_invariant(p.length),
             p.qty
@@ -78,6 +159,33 @@ pub fn export_csv(path: &Path, parts: &[PartItem]) -> Result<(), String> {
     std::fs::write(path, out).map_err(|e| e.to_string())
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+/// CSV alanını gerekirse RFC-4180 biçiminde tırnaklar.
+fn csv_field(s: &str) -> String {
+    if s.chars().any(|c| matches!(c, ';' | ',' | '\t' | '"' | '\r' | '\n')) {
+        format!("\"{}\"", s.replace('"', "\"\""))
+    } else {
+        s.to_string()
+    }
+}
+
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 fn fmt_invariant(v: f64) -> String {
     // CultureInfo.InvariantCulture genel gösterimi ("1200", "1.5")
     let s = format!("{v}");
@@ -88,6 +196,25 @@ fn fmt_invariant(v: f64) -> String {
     }
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 /// Windows-1254 (Türkçe) baytlarını UTF-8 metne çevirir. 0x00-0x7F ASCII ile aynıdır;
 /// 0xA0-0xFF ISO-8859-1 ile aynıdır, yalnızca Türkçe'ye özgü 6 harf farklıdır
 /// (Ğ ğ İ ş Ş ı); 0x80-0x9F aralığı ise Latin-1'in denetim karakterleri yerine
@@ -116,6 +243,109 @@ fn decode_cp1254(bytes: &[u8]) -> String {
         .collect()
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+/// İlk veri satırından (tırnak içindekiler sayılmadan) CSV ayracını sezer: ';', '\t' veya ','.
+fn sniff_sep(content: &str) -> char {
+    for line in content.lines().take(3) {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let mut in_q = false;
+        let (mut n_semi, mut n_tab, mut n_comma) = (0_usize, 0_usize, 0_usize);
+        for ch in line.chars() {
+            match ch {
+                '"' => in_q = !in_q,
+                ';' if !in_q => n_semi += 1,
+                '\t' if !in_q => n_tab += 1,
+                ',' if !in_q => n_comma += 1,
+                _ => {}
+            }
+        }
+        if n_semi > 0 {
+            return ';';
+        }
+        if n_tab > 0 {
+            return '\t';
+        }
+        if n_comma > 0 {
+            return ',';
+        }
+        break;
+    }
+    ';'
+}
+
+/// RFC-4180 uyumlu kayıt ayrıştırıcı (O2): tırnak içindeki ayraç, tırnak ve satır
+/// sonu karakterleri alan parçası sayılır; «""» tek tırnağa iner. Alan içinde
+/// satır sonu taşıyan kayıtlar bile doğru bölünür.
+fn parse_records(content: &str, sep: char) -> Vec<Vec<String>> {
+    let mut records: Vec<Vec<String>> = Vec::new();
+    let mut record: Vec<String> = Vec::new();
+    let mut field = String::new();
+    let mut in_quotes = false;
+    let mut chars = content.chars().peekable();
+    while let Some(c) = chars.next() {
+        if in_quotes {
+            if c == '"' {
+                if chars.peek() == Some(&'"') {
+                    chars.next();
+                    field.push('"');
+                } else {
+                    in_quotes = false;
+                }
+            } else {
+                field.push(c); // ayraç/satır sonu dahil her şey alana yazılır
+            }
+            continue;
+        }
+        match c {
+            '"' => in_quotes = true, // açılış tırnağı alana yazılmaz
+            c if c == sep => {
+                record.push(field.trim().to_string());
+                field.clear();
+            }
+            '\r' | '\n' => {
+                if c == '\r' && chars.peek() == Some(&'\n') {
+                    chars.next();
+                }
+                if !field.is_empty() || !record.is_empty() {
+                    record.push(field.trim().to_string());
+                    records.push(std::mem::take(&mut record));
+                    field.clear();
+                }
+            }
+            c => field.push(c),
+        }
+    }
+    if !field.is_empty() || !record.is_empty() {
+        record.push(field.trim().to_string());
+        records.push(record);
+    }
+    records
+}
+
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 /// CSV'den parça listesi okur. Ayraç: ';' veya '\t' veya ','. Başlık/hatalı satırlar atlanır.
 pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
@@ -125,9 +355,54 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
     } else if let Ok(s) = String::from_utf8(bytes.clone()) {
         s
     } else {
+<<<<<<< HEAD
         // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
         decode_cp1254(&bytes)
     };
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+    };
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+    };
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+    };
+    let sep = sniff_sep(&content);
+    let mut list = Vec::new();
+    for c in parse_records(&content, sep) {
+        if c.len() < 5 {
+            continue;
+        }
+        let (Some(th), Some(len), Some(qty)) = (parse_num(&c[2]), parse_num(&c[3]), parse_num(&c[4])) else {
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+=======
+<<<<<<< HEAD
+        // Windows-1254 (Türkçe) fallback: Excel'in "CSV (ANSI)" olarak kaydettiği dosyalar.
+        decode_cp1254(&bytes)
+=======
+        // Windows-1254 / Latin5 fallback (Türkçe CSV'ler için kabaca)
+        bytes.iter().map(|&b| b as char).collect()
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+    };
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     let mut list = Vec::new();
     for raw in content.lines() {
         let line = raw.trim();
@@ -146,6 +421,17 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
             continue;
         }
         let (Some(th), Some(len), Some(qty)) = (parse_num(c[2]), parse_num(c[3]), parse_num(c[4])) else {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
             continue; // başlık satırı veya hatalı satır
         };
         list.push(PartItem {
@@ -153,7 +439,29 @@ pub fn import_csv(path: &Path) -> Result<Vec<PartItem>, String> {
             profile_type: c[1].trim().to_string(),
             thickness: th,
             length: len,
+<<<<<<< HEAD
             qty: qty.round() as i32,
+=======
+<<<<<<< HEAD
+            qty: qty.round() as i32,
+=======
+<<<<<<< HEAD
+            qty: qty.round() as i32,
+=======
+<<<<<<< HEAD
+            // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
+            qty: (qty.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+<<<<<<< HEAD
+            // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
+            qty: (qty.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+            qty: qty.round() as i32,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
         });
     }
     Ok(list)
@@ -165,6 +473,13 @@ mod tests {
     use crate::quote::QuoteInfo;
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     fn test_settings_profile_roundtrip() {
         let p = std::env::temp_dir().join("pn_test_settings_profile.json");
         let mut s = NestSettings::default();
@@ -184,6 +499,14 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     fn test_json_roundtrip_pascal_case() {
         let d = ProjectData {
             parts: vec![PartItem {
@@ -208,6 +531,25 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     fn test_decode_cp1254() {
         // ASCII 'G' + Ÿ(0x9F) + Ğ(0xD0) İ(0xDD) Ş(0xDE) ğ(0xF0) ı(0xFD) ş(0xFE) ç(0xE7) ö(0xF6) ü(0xFC)
         let raw: Vec<u8> = vec![b'G', 0x9F, 0xD0, 0xDD, 0xDE, 0xF0, 0xFD, 0xFE, 0xE7, 0xF6, 0xFC];
@@ -230,6 +572,26 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     fn test_csv_roundtrip() {
         let parts = vec![
             PartItem { name: "A1".into(), profile_type: "20x10".into(), thickness: 1.5, length: 1200.0, qty: 4 },
@@ -253,6 +615,119 @@ mod tests {
         assert_eq!(back.len(), 1);
         let _ = std::fs::remove_file(&p);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+
+    #[test]
+    fn test_load_corrupt_file_is_error() {
+        // O3: kesik/geçersiz JSON sessizce boş proje olarak açılmamalı.
+        let p = std::env::temp_dir().join("pn_corrupt.pnest");
+        std::fs::write(&p, "{\"Parts\": [{\"Name\": \"A1\"").unwrap();
+        assert!(load(&p).is_err());
+        std::fs::write(&p, "bu bir json değil").unwrap();
+        assert!(load(&p).is_err());
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_load_strips_bom() {
+        // C#/Windows editörlerinin bıraktığı UTF-8 BOM dosyayı bozmamalı.
+        let p = std::env::temp_dir().join("pn_bom.pnest");
+        let mut bytes: Vec<u8> = vec![0xEF, 0xBB, 0xBF];
+        bytes.extend_from_slice(b"{\"Parts\":[],\"Stocks\":[],\"Settings\":{\"Kerf\":3.5}}");
+        std::fs::write(&p, bytes).unwrap();
+        let d = load(&p).unwrap();
+        assert_eq!(d.settings.kerf, 3.5);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_load_clamps_huge_qty() {
+        // H3: elle şişirilmiş .pnest dosyasındaki dev adet sınıra kırpılmalı.
+        let p = std::env::temp_dir().join("pn_bigqty.pnest");
+        std::fs::write(
+            &p,
+            r#"{"Parts":[{"Name":"A1","ProfileType":"20x10","Thickness":2,"Length":1200,"Qty":999999999999}]}"#,
+        )
+        .unwrap();
+        let d = load(&p).unwrap();
+        assert_eq!(d.parts[0].qty, crate::models::QTY_MAX);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_csv_special_chars_roundtrip() {
+        // O2: ayraç, tırnak ve satır sonu içeren adlar RFC-4180 kaçışlamasıyla
+        // kaydedilip geri okunabilmeli (eski kod «Kapak;Ozel» adını bozuyordu).
+        let parts = vec![
+            PartItem { name: "Kapak;Ozel".into(), profile_type: "20x10".into(), thickness: 2.0, length: 850.0, qty: 3 },
+            PartItem { name: "Oem\"X".into(), profile_type: "20x10".into(), thickness: 2.0, length: 850.0, qty: 2 },
+            PartItem { name: "Sıra 1, çift".into(), profile_type: "40x40".into(), thickness: 2.0, length: 700.0, qty: 1 },
+        ];
+        let p = std::env::temp_dir().join("pn_test_ozel.csv");
+        export_csv(&p, &parts).unwrap();
+        let back = import_csv(&p).unwrap();
+        assert_eq!(back.len(), 3);
+        assert_eq!(back[0].name, "Kapak;Ozel");
+        assert_eq!(back[1].name, "Oem\"X");
+        assert_eq!(back[2].name, "Sıra 1, çift");
+        assert_eq!(back[0].qty, 3);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_import_csv_quoted_comma_separated() {
+        // Virgül ayraçlı + tırnaklı alan içeren (başka araçlardan gelen) dosya.
+        let p = std::env::temp_dir().join("pn_test_comma.csv");
+        std::fs::write(&p, "\"Ad, Kısa\",\"20x10\",2,850,6\n").unwrap();
+        let back = import_csv(&p).unwrap();
+        assert_eq!(back.len(), 1);
+        assert_eq!(back[0].name, "Ad, Kısa");
+        assert_eq!(back[0].profile_type, "20x10");
+        assert_eq!(back[0].thickness, 2.0);
+        assert_eq!(back[0].length, 850.0);
+        assert_eq!(back[0].qty, 6);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_import_csv_qty_clamped() {
+        // H3: CSV'den gelen dev adet sınıra kırpılmalı.
+        let p = std::env::temp_dir().join("pn_test_qty.csv");
+        std::fs::write(&p, "Ad;Profil;Kalinlik;Boy;Adet\nA1;20x10;2;1200;999999999999\n").unwrap();
+        let back = import_csv(&p).unwrap();
+        assert_eq!(back.len(), 1);
+        assert_eq!(back[0].qty, crate::models::QTY_MAX);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_import_csv_newline_in_quoted_field() {
+        // Alan içinde satır sonu taşıyan kayıt tek parça olarak okunmalı.
+        let p = std::env::temp_dir().join("pn_test_nl.csv");
+        std::fs::write(&p, "\"Satır 1\nSatır 2\";20x10;2;850;1\n").unwrap();
+        let back = import_csv(&p).unwrap();
+        assert_eq!(back.len(), 1);
+        assert_eq!(back[0].name, "Satır 1\nSatır 2");
+        assert_eq!(back[0].length, 850.0);
+        let _ = std::fs::remove_file(&p);
+    }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
 }
 
 #[cfg(test)]

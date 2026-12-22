@@ -58,7 +58,29 @@ pub fn import_parts(path: &Path) -> Result<Vec<PartItem>, String> {
             profile_type: cell_str(1).trim().to_string(),
             thickness: th,
             length: len,
+<<<<<<< HEAD
             qty: q.round() as i32,
+=======
+<<<<<<< HEAD
+            qty: q.round() as i32,
+=======
+<<<<<<< HEAD
+            qty: q.round() as i32,
+=======
+<<<<<<< HEAD
+            // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
+            qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+<<<<<<< HEAD
+            // H3: içe aktarılan adet üst sınırı (i32 doyması 2,1 milyar olurdu).
+            qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
+=======
+            qty: q.round() as i32,
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
         });
     }
     Ok(list)
@@ -169,6 +191,32 @@ pub fn export(
         let _ = c;
         r += 1;
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+    // TOPLAM satırı: değerler doğrudan kalın biçimle yazılır. (H1: değer yazıp
+    // ardından write_with_format ile boş metin yazan eski döngü, rust_xlsxwriter'da
+    // aynı hücreye ikinci yazma ilk değeri sildiği için satırı tamamen boşaltıyordu.)
+    let sum_bar: f64 = results.iter().map(|g| g.bar_count()).sum::<usize>() as f64;
+    let sum_piece: f64 = results.iter().map(|g| g.piece_count()).sum::<usize>() as f64;
+    ws.write_with_format(r, 0, "TOPLAM", &bf).map_err(|e| e.to_string())?;
+    ws.write_with_format(r, 3, sum_bar, &bf).map_err(|e| e.to_string())?;
+    ws.write_with_format(r, 4, sum_piece, &bf).map_err(|e| e.to_string())?;
+    ws.write_with_format(r, 9, round2(results.iter().map(|g| g.stock_cost()).sum()), &bf).map_err(|e| e.to_string())?;
+    ws.write_with_format(r, 11, round2(results.iter().map(|g| g.waste_cost()).sum()), &bf).map_err(|e| e.to_string())?;
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     ws.write_with_format(r, 0, "TOPLAM", &bf).map_err(|e| e.to_string())?;
     ws.write(r, 3, results.iter().map(|g| g.bar_count()).sum::<usize>() as f64).map_err(|e| e.to_string())?;
     ws.write(r, 4, results.iter().map(|g| g.piece_count()).sum::<usize>() as f64).map_err(|e| e.to_string())?;
@@ -177,6 +225,17 @@ pub fn export(
     for col in 0..heads.len() as u16 {
         ws.write_with_format(r, col, "", &bf).ok();
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
     let _ = head_row;
     ws.autofit();
 
@@ -257,10 +316,85 @@ mod tests {
         let p = std::env::temp_dir().join("pn_test.xlsx");
         export(&p, &results, &parts, &NestSettings::default(), &ReportInfo::default()).unwrap();
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+        // H1: Özet sayfasındaki TOPLAM satırı dolu gelmeli — eski hata, satırı
+        // biçim döngüsü nedeniyle tamamen boşaltıyordu.
+        let total_bar: usize = results.iter().map(|g| g.bar_count()).sum();
+        let total_piece: usize = results.iter().map(|g| g.piece_count()).sum();
+        {
+            let mut wb = open_workbook::<Xlsx<std::io::BufReader<std::fs::File>>, _>(&p).unwrap();
+            let range = wb.worksheet_range_at(0).unwrap().unwrap(); // 0 = Özet
+            let mut found = false;
+            for row in range.rows() {
+                let label = row.first().and_then(|c| c.as_string());
+                if label.as_deref() == Some("TOPLAM") {
+                    found = true;
+                    let bars = row.get(3).and_then(|c| c.as_f64());
+                    let pieces = row.get(4).and_then(|c| c.as_f64());
+                    assert_eq!(bars, Some(total_bar as f64), "TOPLAM satırındaki Boy Profil adedi boş/yanlış");
+                    assert_eq!(pieces, Some(total_piece as f64), "TOPLAM satırındaki parça adedi boş/yanlış");
+                    assert!(total_bar > 0 && total_piece > 0);
+                }
+            }
+            assert!(found, "Özet sayfasında TOPLAM satırı bulunamadı");
+        }
+
+        // Özet sayfası ilk sırada; Parça Listesi 3. sayfada → import ilk sayfadan okur (başlık atlanır)
+        assert!(results.len() >= 1);
+        let _ = std::fs::remove_file(&p);
+    }
+
+    #[test]
+    fn test_excel_import_qty_clamped() {
+        // H3: dev adet hücresi içe aktarımda QTY_MAX'a kırpılmalı; i32'ye
+        // dönüşümde 2.147.483.647'de sessizce doymamalı.
+        let p = std::env::temp_dir().join("pn_test_qty.xlsx");
+        let mut wb = Workbook::new();
+        let ws = wb.add_worksheet();
+        let _ = ws.write_string(0, 0, "Ad");
+        let _ = ws.write_string(0, 1, "Profil");
+        let _ = ws.write_string(0, 2, "Kalinlik");
+        let _ = ws.write_string(0, 3, "Boy");
+        let _ = ws.write_string(0, 4, "Adet");
+        let _ = ws.write_string(1, 0, "A1");
+        let _ = ws.write_string(1, 1, "20x10");
+        let _ = ws.write_number(1, 2, 2.0);
+        let _ = ws.write_number(1, 3, 1200.0);
+        let _ = ws.write_number(1, 4, 99_999_999_999.0);
+        wb.save(&p).unwrap();
+        let imported = import_parts(&p).unwrap();
+        assert_eq!(imported.len(), 1);
+        assert_eq!(imported[0].qty, crate::models::QTY_MAX);
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
         let imported = import_parts(&p).unwrap();
         // Özet sayfası ilk sırada; Parça Listesi 3. sayfada → import ilk sayfadan okur (başlık atlanır)
         assert!(results.len() >= 1);
         let _ = imported;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
         let _ = std::fs::remove_file(&p);
     }
 }
