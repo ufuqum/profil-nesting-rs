@@ -43,31 +43,10 @@ pub enum Action {
     ExportCsv,
     LoadSample,
     AutoKg(f64),
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// Yeni sürümü (varsa) indirmeyi arka planda başlatır; bkz. `update_result`.
     DownloadUpdate,
     /// İndirilmiş güncellemeyi uygula ve yeniden başlat (bkz. `update_ready_exe`).
     ApplyUpdate,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
 
 #[derive(Debug, Clone, Default)]
@@ -164,109 +143,19 @@ pub struct App {
     // ---- arayüz durumu
     pub page: Page,
     pub status: String,
-<<<<<<< HEAD
     /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
     /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
     pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
-<<<<<<< HEAD
-    /// `status` en son ne zaman değiştirildi (durum çubuğu metnini bir süre
-    /// sonra donuklaştırmak için; metin asla silinmez, yalnız rengi solar).
-    pub status_set_at: Instant,
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     pub dirty: bool,
     pub current_file: Option<PathBuf>,
     pub selected: std::collections::BTreeSet<usize>,
     pub plan_filter: usize,
     pub exit_requested: bool,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// Parça listesi arama kutusu (yalnız görünümü süzer; `parts`'ı değiştirmez).
     pub parts_filter: String,
     /// true ise bir sonraki karede `tick()` gerçek hesaplamayı yapar; bu
     /// karede arayüz bir dönen gösterge çizebilir (bkz. `tick()`).
     pub calc_pending: bool,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 
     // ---- parça girişi
     pub entry_name: String,
@@ -312,32 +201,11 @@ pub struct App {
     pub update_rx: Option<std::sync::mpsc::Receiver<Result<crate::update::ReleaseInfo, String>>>,
     pub update_result: Option<Result<crate::update::ReleaseInfo, String>>,
     pub update_checking: bool,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     // ---- güncelleme indirme (uygulama içinden "indir ve kur")
     pub update_download_rx: Option<std::sync::mpsc::Receiver<Result<std::path::PathBuf, String>>>,
     pub update_downloading: bool,
     /// İndirilmiş, henüz uygulanmamış (eskinin üzerine yazılmamış) yeni exe.
     pub update_ready_exe: Option<std::path::PathBuf>,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
 
 // GroupResult'a UI içinde doğrudan erişilir; takma ad yalnız okunabilirlik içindir.
@@ -405,83 +273,14 @@ impl App {
             results: Vec::new(),
             page: Page::Parts,
             status: crate::i18n::t("Hazır").into(),
-<<<<<<< HEAD
             status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
-<<<<<<< HEAD
-            status_set_at: Instant::now(),
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             dirty: false,
             current_file: None,
             selected: Default::default(),
             plan_filter: 0,
             exit_requested: false,
-<<<<<<< HEAD
             parts_filter: String::new(),
             calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
-<<<<<<< HEAD
-            parts_filter: String::new(),
-            calc_pending: false,
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             entry_name: String::new(),
             entry_type: TYPE_PRESETS[0].to_string(),
             entry_thick: 2.0,
@@ -511,30 +310,9 @@ impl App {
             update_rx: Some(crate::update::spawn_check()),
             update_result: None,
             update_checking: true,
-<<<<<<< HEAD
             update_download_rx: None,
             update_downloading: false,
             update_ready_exe: None,
-=======
-<<<<<<< HEAD
-            update_download_rx: None,
-            update_downloading: false,
-            update_ready_exe: None,
-=======
-<<<<<<< HEAD
-            update_download_rx: None,
-            update_downloading: false,
-            update_ready_exe: None,
-=======
-<<<<<<< HEAD
-            update_download_rx: None,
-            update_downloading: false,
-            update_ready_exe: None,
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         };
         app.snap_current = app.snapshot();
         app.load_sample();
@@ -545,38 +323,7 @@ impl App {
     // ------------------------------------------------------------ durum
     pub fn set_status(&mut self, s: impl Into<String>) {
         self.status = s.into();
-<<<<<<< HEAD
         self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
-<<<<<<< HEAD
-        self.status_set_at = Instant::now();
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     }
 
     pub fn mark_dirty(&mut self) {
@@ -834,33 +581,7 @@ impl App {
 
     pub fn confirm_dup_yes(&mut self, index: usize, add_qty: i32, name: String) {
         if let Some(p) = self.parts.get_mut(index) {
-<<<<<<< HEAD
             p.qty += add_qty;
-=======
-<<<<<<< HEAD
-            p.qty += add_qty;
-=======
-<<<<<<< HEAD
-            p.qty += add_qty;
-=======
-<<<<<<< HEAD
-            p.qty += add_qty;
-=======
-<<<<<<< HEAD
-            // H3: birleştirme sonrası adet üst sınırda kalır (200.000'i aşmasın).
-            p.qty = (p.qty + add_qty).min(crate::models::QTY_MAX);
-=======
-<<<<<<< HEAD
-            // H3: birleştirme sonrası adet üst sınırda kalır (200.000'i aşmasın).
-            p.qty = (p.qty + add_qty).min(crate::models::QTY_MAX);
-=======
-            p.qty += add_qty;
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             self.entry_name = Self::next_name(&name);
             let q = p.qty;
             self.set_status(crate::tfmt!("{name}: adet {q} oldu.", "{name}: quantity set to {q}."));
@@ -918,33 +639,7 @@ impl App {
                             profile_type: cols[1].trim().to_string(),
                             thickness: th,
                             length: len,
-<<<<<<< HEAD
                             qty: q.round() as i32,
-=======
-<<<<<<< HEAD
-                            qty: q.round() as i32,
-=======
-<<<<<<< HEAD
-                            qty: q.round() as i32,
-=======
-<<<<<<< HEAD
-                            qty: q.round() as i32,
-=======
-<<<<<<< HEAD
-                            // H3: sekmeyle yapıştırılan tam satırlarda da adet sınırlı.
-                            qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
-=======
-<<<<<<< HEAD
-                            // H3: sekmeyle yapıştırılan tam satırlarda da adet sınırlı.
-                            qty: (q.round().min(crate::models::QTY_MAX as f64)) as i32,
-=======
-                            qty: q.round() as i32,
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
                         });
                         added += 1;
                         continue;
@@ -1057,38 +752,7 @@ impl App {
                 .then(a.thickness.partial_cmp(&b.thickness).unwrap_or(std::cmp::Ordering::Equal))
                 .then(b.length.partial_cmp(&a.length).unwrap_or(std::cmp::Ordering::Equal))
         });
-<<<<<<< HEAD
         self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         self.mark_dirty();
         self.set_status(crate::i18n::t("Liste profil cinsi, kalınlık ve boya göre sıralandı."));
     }
@@ -1140,38 +804,7 @@ impl App {
             return;
         }
         self.parts = result;
-<<<<<<< HEAD
         self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
-<<<<<<< HEAD
-        self.selected.clear();
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         self.mark_dirty();
         self.set_status(crate::tfmt!("{merged} satır birleştirildi (adetler toplandı).", "{merged} rows merged (quantities summed)."));
     }
@@ -1279,43 +912,6 @@ impl App {
                 q
             })
             .collect();
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
-        // H3: donma koruması — toplam parça adedi (üretim çarpanı dahil) üst
-        // sınırın üstündeyse hesaplama hiç başlatılmaz ve kullanıcıya neden
-        // gösterilir. Sınırın üstünde hesaplama arayüz iş parçacığını uzun süre kilitler.
-        let total_pieces: i64 = calc_parts.iter().map(|p| p.qty as i64).sum();
-        if total_pieces > crate::models::TOTAL_PIECES_MAX {
-            self.modal = Modal::Info {
-                title: crate::i18n::t("Uyarı").into(),
-                msg: crate::tfmt!(
-                    "Toplam parça adedi çok yüksek: {toplam} (üretim adedi çarpanı dahil). Hesaplama en fazla {sinir} adede kadar yapılabilir; bu sınırı aşan hesaplama arayüzü uzun süre kilitlenir. Adetleri veya üretim adedini düşürün.",
-                    "Total part quantity is too high: {toplam} (including the production multiplier). Calculation supports at most {sinir} pieces; beyond that the UI would freeze for a long time. Reduce the quantities or the production multiplier.",
-                    toplam = total_pieces,
-                    sinir = crate::models::TOTAL_PIECES_MAX
-                ),
-            };
-            return false;
-        }
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         self.results = engine::run(&calc_parts, &self.stocks, &s);
         self.plan_filter = 0;
 
@@ -1386,35 +982,7 @@ impl App {
     }
 
     pub fn request_new_project(&mut self) {
-<<<<<<< HEAD
         if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        // O6: yalnız ayar/teklif değişikliği varsa ya da tüm parçalar silinmişse
-        // de (liste boş ama proje kirli) kaydetme onayı sorulmalı.
-        if self.dirty {
-=======
-<<<<<<< HEAD
-        // O6: yalnız ayar/teklif değişikliği varsa ya da tüm parçalar silinmişse
-        // de (liste boş ama proje kirli) kaydetme onayı sorulmalı.
-        if self.dirty {
-=======
-        if self.dirty && !self.parts.is_empty() {
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             self.pending_action = Some(Action::NewProject);
             self.modal = Modal::Confirm {
                 title: "Profil Nesting".into(),
@@ -1427,16 +995,6 @@ impl App {
         }
     }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// Güncellemeyi uygulamadan (program kapanıp kendini yeni sürümle
     /// değiştirmeden) önce kaydedilmemiş değişiklik var mı diye sorar —
     /// aksi halde `apply_update_and_restart`'ın çağırdığı `std::process::exit`
@@ -1456,17 +1014,6 @@ impl App {
         }
     }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     pub fn new_project_confirmed(&mut self) {
         self.parts.clear();
         self.stocks.clear();
@@ -1491,31 +1038,7 @@ impl App {
                 .pick_file(),
         };
         if let Some(p) = path {
-<<<<<<< HEAD
             if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-            if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-            if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-            if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-            if self.dirty {
-=======
-<<<<<<< HEAD
-            if self.dirty {
-=======
-            if self.dirty && !self.parts.is_empty() {
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
                 self.pending_action = Some(Action::Open(p));
                 self.modal = Modal::Confirm {
                     title: "Profil Nesting".into(),
@@ -1590,16 +1113,6 @@ impl App {
     }
 
     // ------------------------------------------------------------ CSV / Excel
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// "Kesim ayarları" bölmesindeki değerleri taşınabilir bir .json dosyasına
     /// kaydeder (birden fazla makinede/kullanıcıda aynı ayarları paylaşmak için;
     /// `.pnest` proje dosyasını ya da C# uyumluluğunu etkilemez).
@@ -1644,17 +1157,6 @@ impl App {
         }
     }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     pub fn import_csv_dialog(&mut self) {
         let path = rfd::FileDialog::new()
             .add_filter("CSV (*.csv;*.txt)", &["csv", "txt"])
@@ -2086,16 +1588,6 @@ impl App {
                 self.set_status(crate::i18n::t("Örnek veri yüklendi."));
             }
             Action::AutoKg(d) => self.auto_kg_per_meter(d),
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             Action::DownloadUpdate => {
                 if let Some(Ok(info)) = self.update_result.clone() {
                     if info.asset_url.is_some() && !self.update_downloading {
@@ -2116,17 +1608,6 @@ impl App {
                     }
                 }
             }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         }
     }
 
@@ -2154,16 +1635,6 @@ impl App {
         }
     }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// İndirme işini (bkz. `Action::DownloadUpdate`) arka plandan toplar;
     /// bittiğinde `update_ready_exe`'yi doldurur (başarılıysa) ya da bir
     /// hata penceresi gösterir (başarısızsa). Henüz hiçbir dosya DEĞİŞTİRİLMEZ
@@ -2192,28 +1663,6 @@ impl App {
     }
 
     pub fn tick(&mut self, ctx: &egui::Context) {
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
-    pub fn tick(&mut self, ctx: &egui::Context) {
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         // Bir kare önce "HESAPLA"/F5 tıklandıysa: gerçek hesaplamayı şimdi
         // yap. Böylece tıklamanın olduğu karede önce bir dönen gösterge
         // (spinner) çizilir, hesaplama bu karede donup sonucu getirir.
@@ -2226,29 +1675,6 @@ impl App {
             self.calc_pending = false;
             self.calculate(true, false);
         }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         // anlık görüntü zamanlayıcısı (600 ms)
         if let Some(t) = self.pending_snap {
             if t.elapsed().as_millis() >= 600 {
@@ -2256,38 +1682,8 @@ impl App {
                 self.commit_snapshot();
             }
         }
-<<<<<<< HEAD
         // otomatik kayıt (45 sn)
         if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-<<<<<<< HEAD
-        // otomatik kayıt (45 sn)
-        if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-<<<<<<< HEAD
-        // otomatik kayıt (45 sn)
-        if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-<<<<<<< HEAD
-        // otomatik kayıt (45 sn)
-        if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-<<<<<<< HEAD
-        // otomatik kayıt (45 sn) — O6: parça listesi boş olsa da kirliyse yaz
-        if self.dirty && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-<<<<<<< HEAD
-        // otomatik kayıt (45 sn) — O6: parça listesi boş olsa da kirliyse yaz
-        if self.dirty && self.last_autosave.elapsed().as_secs() >= 45 {
-=======
-        // otomatik kayıt (45 sn)
-        if self.dirty && !self.parts.is_empty() && self.last_autosave.elapsed().as_secs() >= 45 {
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             self.last_autosave = Instant::now();
             let _ = std::fs::create_dir_all(quote::data_dir());
             let _ = project::save(&autosave_path(), &self.collect_project());
@@ -2295,77 +1691,17 @@ impl App {
         // kurtarma önerisi (ilk kare)
         if !self.recovery_prompted {
             self.recovery_prompted = true;
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
-            match project::load(&autosave_path()) {
-                Ok(d) => {
-                    if !d.parts.is_empty() {
-                        self.modal = Modal::Recover { data: d };
-                    } else {
-                        let _ = std::fs::remove_file(autosave_path());
-                    }
-                }
-                Err(_) => {
-                    // O3: bozuk otomatik kayıt dosyası kurtarılamaz; eski
-                    // davranış sessizce boş proje açıyordu. Dosyayı sil ki
-                    // her açılışta yeniden denenmesin.
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             if let Ok(d) = project::load(&autosave_path()) {
                 if !d.parts.is_empty() {
                     self.modal = Modal::Recover { data: d };
                 } else {
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
                     let _ = std::fs::remove_file(autosave_path());
                 }
             }
         }
         // GitHub güncelleme kontrolü (arka plan işi)
         self.poll_update();
-<<<<<<< HEAD
         self.poll_download();
-=======
-<<<<<<< HEAD
-        self.poll_download();
-=======
-<<<<<<< HEAD
-        self.poll_download();
-=======
-<<<<<<< HEAD
-        self.poll_download();
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         // pencere başlığı
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(self.title()));
     }
@@ -2380,33 +1716,7 @@ impl App {
 
     /// Kapatma düğmesine basıldığında: kirliyse onay penceresi aç.
     pub fn request_exit(&mut self) {
-<<<<<<< HEAD
         if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        if self.dirty && !self.parts.is_empty() {
-=======
-<<<<<<< HEAD
-        // O6: parça listesi boş olsa da ayar/teklif değişikliği kaybolmasın.
-        if self.dirty {
-=======
-<<<<<<< HEAD
-        // O6: parça listesi boş olsa da ayar/teklif değişikliği kaybolmasın.
-        if self.dirty {
-=======
-        if self.dirty && !self.parts.is_empty() {
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             self.pending_action = Some(Action::Exit);
             self.modal = Modal::Confirm {
                 title: "Profil Nesting".into(),

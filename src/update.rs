@@ -5,26 +5,8 @@
 //! döner. Güncelleme akışı GitHub sayfası üzerinden yürür (uygulama içinde
 //! dosya indirilmez; "Sürümler sayfası" düğmesi tarayıcıyı açar).
 
-<<<<<<< HEAD
 use std::io::Read;
 use std::path::{Path, PathBuf};
-=======
-<<<<<<< HEAD
-use std::io::Read;
-use std::path::{Path, PathBuf};
-=======
-<<<<<<< HEAD
-use std::io::Read;
-use std::path::{Path, PathBuf};
-=======
-<<<<<<< HEAD
-use std::io::Read;
-use std::path::{Path, PathBuf};
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 use std::sync::mpsc::{channel, Receiver};
 use std::thread;
 use std::time::Duration;
@@ -40,16 +22,6 @@ pub struct ReleaseInfo {
     pub tag: String,
     /// Sürümler sayfası bağlantısı.
     pub url: String,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     /// Windows x64 zip varlığının doğrudan indirme adresi (varsa).
     /// `release.yml` iş akışının ürettiği `ProfilNesting-vX.Y.Z-windows-x64.zip`
     /// adlı varlık aranır; böyle bir varlık yoksa (ör. taslak/el ile açılmış
@@ -58,17 +30,6 @@ pub struct ReleaseInfo {
     /// GitHub'ın bildirdiği varlık boyutu (bayt) — indirilen dosyanın
     /// bütünlüğünü kabaca denetlemek için.
     pub asset_size: Option<u64>,
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
 
 /// Sürüm kontrolünü arka plan işinde başlatır; sonuç kanaldan tek kez gelir.
@@ -103,16 +64,6 @@ fn fetch_latest() -> Result<ReleaseInfo, String> {
         .and_then(|x| x.as_str())
         .unwrap_or(crate::i18n::RELEASES_URL)
         .to_string();
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     let mut asset_url = None;
     let mut asset_size = None;
     if let Some(assets) = v.get("assets").and_then(|a| a.as_array()) {
@@ -254,18 +205,6 @@ pub fn apply_update_and_restart(new_exe: &Path) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
         std::process::exit(0);
     }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
-    Ok(ReleaseInfo { tag, url })
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
 
 /// `latest` sürümü `current`'dan yeniyse true ("v" öneki ve -beta son eki yok sayılır).
@@ -288,28 +227,6 @@ pub fn is_newer(latest: &str, current: &str) -> bool {
     false
 }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 /// `url`'nin güvenle açılabilir olup olmadığını denetler: yalnızca
 /// `https://github.com/...` adresleri kabul edilir ve kabukça özel anlam
 /// taşıyabilecek karakterler (`&`, `|`, `^`, `"`, `%`, boşluk, vb.) reddedilir.
@@ -331,31 +248,6 @@ pub fn open_url(url: &str) {
     if !is_safe_url(url) {
         return;
     }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
-/// Bağlantıyı varsayılan tarayıcıda açar.
-pub fn open_url(url: &str) {
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     #[cfg(target_os = "windows")]
     {
         let _ = std::process::Command::new("cmd").args(["/C", "start", "", url]).spawn();
@@ -383,28 +275,6 @@ mod tests {
         assert!(!is_newer("1.9.0", "1.10.0"));
         assert!(!is_newer("1.10.0-beta", "1.10.0"));
     }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 
     #[test]
     fn test_is_safe_url() {
@@ -422,16 +292,6 @@ mod tests {
         assert!(!is_safe_url("https://github.com/%PATH%"));
         assert!(!is_safe_url(""));
     }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 
     #[test]
     fn test_download_update_rejects_foreign_host() {
@@ -453,26 +313,4 @@ mod tests {
         let info = ReleaseInfo { tag: "v1.12.0".into(), url: crate::i18n::RELEASES_URL.into(), asset_url: None, asset_size: None };
         assert!(download_update(&info).is_err());
     }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
->>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
->>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
->>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
->>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
->>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
->>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
->>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
