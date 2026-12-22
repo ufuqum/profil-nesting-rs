@@ -12,19 +12,96 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+<<<<<<< HEAD
 use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+<<<<<<< HEAD
+use std::sync::atomic::{AtomicU32, AtomicU8, Ordering};
+=======
+use std::sync::atomic::{AtomicU8, Ordering};
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 use std::sync::OnceLock;
 
 /// Uygulama deposu (Hakkında penceresi ve güncelleme modülü kullanır).
 pub const REPO_URL: &str = "https://github.com/ufuqum/profil-nesting-rs";
 /// Sürümler sayfası.
 pub const RELEASES_URL: &str = "https://github.com/ufuqum/profil-nesting-rs/releases/latest";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 /// Hata/istek bildirme sayfası (Hakkında penceresi kullanır).
 pub const ISSUES_URL: &str = "https://github.com/ufuqum/profil-nesting-rs/issues";
 /// Geliştiricinin GitHub profili (Hakkında penceresi kullanır).
 pub const AUTHOR_URL: &str = "https://github.com/ufuqum";
 /// Geliştirici kullanıcı adı (Hakkında penceresinde gösterilir).
 pub const AUTHOR_NAME: &str = "ufuqum";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Lang {
@@ -34,6 +111,28 @@ pub enum Lang {
 
 static LANG: AtomicU8 = AtomicU8::new(0); // 0 = TR, 1 = EN
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 /// Koyu tema açık mı? (bkz. `models::theme`, Hakkında sayfasındaki anahtar)
 static DARK: AtomicU8 = AtomicU8::new(0); // 0 = açık, 1 = koyu
 
@@ -70,6 +169,29 @@ pub fn set_zoom(z: f32) {
     }
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 /// İngilizce arayüz etkin mi?
 pub fn is_en() -> bool {
     LANG.load(Ordering::Relaxed) == 1
@@ -127,7 +249,39 @@ fn prefs_path() -> Option<PathBuf> {
     Some(p)
 }
 
+<<<<<<< HEAD
 /// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+<<<<<<< HEAD
+/// Açılışta settings.json'dan dili ve yakınlaştırma tercihini yükler.
+=======
+/// Açılışta settings.json'dan dili yükler.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 pub fn load_prefs() {
     let Some(p) = prefs_path() else { return };
     if let Ok(txt) = std::fs::read_to_string(&p) {
@@ -135,28 +289,151 @@ pub fn load_prefs() {
             if v.get("lang").and_then(|x| x.as_str()) == Some("en") {
                 LANG.store(1, Ordering::Relaxed);
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             if let Some(z) = v.get("zoom").and_then(|x| x.as_f64()) {
                 ZOOM_BITS.store((z as f32).clamp(ZOOM_MIN, ZOOM_MAX).to_bits(), Ordering::Relaxed);
             }
             if v.get("dark").and_then(|x| x.as_bool()) == Some(true) {
                 DARK.store(1, Ordering::Relaxed);
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         }
     }
 }
 
+<<<<<<< HEAD
 /// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+=======
+/// Dil tercihini settings.json'a yazar.
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 pub fn save_prefs() {
     if let Some(p) = prefs_path() {
         if let Some(dir) = p.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         let json = format!(
             "{{\"lang\":\"{}\",\"zoom\":{:.3},\"dark\":{}}}",
             if is_en() { "en" } else { "tr" },
             zoom(),
             dark_mode()
         );
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        let json = format!("{{\"lang\":\"{}\"}}", if is_en() { "en" } else { "tr" });
+>>>>>>> e8ac39c92e05b08d58aee3f955c0101b4a973fd5
+>>>>>>> cd8c5c8cf7c5b0563ba6badd62b10d51179f24b2
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         let _ = std::fs::write(&p, json);
     }
 }
@@ -209,6 +486,16 @@ mod tests {
         let r = crate::tfmt!("Parçalar", "Parts");
         assert!(r == "Parçalar" || r == "Parts");
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 
     /// `i18n::t("...")` ile çağrılan her Türkçe dizgenin DICT'te bir
     /// İngilizce karşılığı olmalı; aksi halde İngilizce arayüzde o metin
@@ -272,4 +559,15 @@ mod tests {
             syn::visit::visit_expr_call(self, node);
         }
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }

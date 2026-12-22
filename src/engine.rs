@@ -209,15 +209,79 @@ fn optimize(sorted: &[CutPiece], lengths: &[f64], s: &NestSettings) -> PackResul
 fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings, best_fit: bool) -> PackResult {
     let mut res = PackResult::default();
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+    // H3(b): her çubuğun o anki kullanılan boyu paralel dizide artımlı izlenir.
+    // Eski kod iç döngüde b.used() çağırıyordu; bu her seferinde çubuğun tüm
+    // parçalarını baştan topladığından 10.000 parçada hesaplama ~43 sn sürüyordu.
+    // Paralel diziyle aynı sonuçlar korunarak iç döngü O(1)'e iner.
+    let mut used_lens: Vec<f64> = Vec::new();
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
     let new_usable = new_len - s.trim_start - s.trim_end;
     for p in order {
         let mut target: Option<usize> = None;
         let mut best_left = f64::MAX;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+        for (bi, b) in res.bars.iter().enumerate() {
+            let need = if b.pieces.is_empty() {
+                p.length
+            } else {
+                used_lens[bi] + s.kerf + p.length
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         for (bi, b) in res.bars.iter_mut().enumerate() {
             let need = if b.pieces.is_empty() {
                 p.length
             } else {
                 b.used() + s.kerf + p.length
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
             };
             if need <= b.usable() + EPS {
                 if !best_fit {
@@ -242,6 +306,26 @@ fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings,
                         kerf: s.kerf,
                         pieces: Vec::new(),
                     });
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+                    used_lens.push(0.0);
+=======
+<<<<<<< HEAD
+                    used_lens.push(0.0);
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
                     res.bars.len() - 1
                 } else {
                     res.unplaced.push(p.clone());
@@ -249,6 +333,35 @@ fn pack(order: &[CutPiece], new_len: f64, all_lengths: &[f64], s: &NestSettings,
                 }
             }
         };
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+        // Artımlı güncelleme: ilk parça doğrudan, sonraki parçalar kerf ile eklenir
+        // (Bar::used() = Σ parça + kerf × (parça-1) değişmezinin ta kendisi).
+        let is_first = res.bars[target].pieces.is_empty();
+        if is_first {
+            used_lens[target] = p.length;
+        } else {
+            used_lens[target] += s.kerf + p.length;
+        }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
         res.bars[target].pieces.push(p.clone());
     }
     res.bars.retain(|b| !b.pieces.is_empty());
@@ -316,4 +429,58 @@ mod tests {
         let res = run(&parts, &[], &NestSettings::default());
         assert_eq!(res[0].piece_count(), 3);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+
+    #[test]
+    fn test_pack_many_pieces_no_overfill() {
+        // H3(b): artımlı kullanım takibi, çok parçalı yerleşimde de taşma
+        // yapmamalı ve hiçbir parça kaybolmamalı.
+        let mut parts = Vec::new();
+        for i in 0..20 {
+            parts.push(PartItem {
+                name: format!("P{i}"),
+                profile_type: "20x10".into(),
+                thickness: 2.0,
+                length: 173.0 + (i as f64) * 61.7,
+                qty: 13,
+            });
+        }
+        let stocks = vec![StockSetting { profile_type: "20x10".into(), thickness: 2.0, stock_length: 6000.0, extra_lengths: "3000".into(), ..Default::default() }];
+        let res = run(&parts, &stocks, &NestSettings::default());
+        assert_eq!(res.len(), 1);
+        let g = &res[0];
+        let total_qty: i64 = parts.iter().map(|p| p.qty as i64).sum();
+        let placed = g.piece_count() as i64 + g.rejected.len() as i64;
+        assert_eq!(placed, total_qty, "yerleşen + reddedilen = girilen parça sayısı olmalı");
+        for b in &g.bars {
+            assert!(
+                b.used() <= b.usable() + 1e-9,
+                "çubuk taşması: used={} usable={}",
+                b.used(),
+                b.usable()
+            );
+            // kullanılan boy, çubuğun kendi stok boyundan küçük olmalı
+            assert!(b.used() + b.trim_start + b.trim_end <= b.stock_length + 1e-9);
+        }
+    }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 4a500f5e4a4556995e158e9f19b855999cba9ea1
+>>>>>>> 00ccf086c0b20e51862b59291bc751acf37f5a8a
+>>>>>>> 6ab49f52401e89810090d0bb8aa9964c755a8c9e
+>>>>>>> f6b3c5641a9b16e2c10462e04dd8e6c36a780b10
+>>>>>>> 80504ff82fd2d84f495d9411ada35ee632c2b6a7
+>>>>>>> 37dbeabe5cba01a4b4d252fdfb6765e546f689da
 }
