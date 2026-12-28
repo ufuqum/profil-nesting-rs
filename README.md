@@ -13,7 +13,11 @@ C# / WinForms ile yazılmış **ProfilNesting** uygulamasının **Rust** sürüm
 Tek boyutlu (1D) profil kesim optimizasyonu yapar; yerleşim planı, kesim föyü,
 parça etiketleri, teklif ve Excel çıktıları üretir.
 
+<<<<<<< HEAD
 **Sürüm 1.12.4** — ayrıntılar için [CHANGELOG.md](CHANGELOG.md).
+=======
+**Sürüm 1.12.3** — ayrıntılar için [CHANGELOG.md](CHANGELOG.md).
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 Depo: <https://github.com/ufuqum/profil-nesting-rs>
 
 ### İçindekiler
@@ -101,9 +105,13 @@ Kaynak kodun yapısı, bağımlılıklar ve C# sürümünden farklar için
 - **Renk açıklaması hep görünür**: Yerleşim Planı sayfasında parça renkleri,
   kerf payı ve kırpma lejantı planın üstünde durur (kaydırılsa bile kaybolmaz).
   Parçalar koyu kenarlıklı çizilir (bitişik aynı renk parçalar net ayrışır).
+<<<<<<< HEAD
 - HESAPLA/F5 hesaplamayı arka planda yapar; arayüz donmaz, "Hesaplanıyor..."
   göstergesi çıkar ve bitince plan sayfasına geçilir (büyük projelerde —
   binlerce parça — birkaç saniye sürebilir).
+=======
+- HESAPLA/F5 tıklandığında kısa bir hesaplama göstergesi (spinner) görünür.
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 
 #### Teklif ve raporlama
 - kg/m ve Fiyat/m → ağırlık ve maliyet raporu; kg/m otomatik hesap (çelik/paslanmaz/alüminyum).
@@ -169,7 +177,11 @@ This is the **Rust** version of the **ProfilNesting** application originally wri
 in C# / WinForms. It performs one-dimensional (1D) profile cutting optimization and
 produces layout plans, cutting sheets, part labels, quotes and Excel outputs.
 
+<<<<<<< HEAD
 **Version 1.12.4** — see [CHANGELOG.md](CHANGELOG.md) for details.
+=======
+**Version 1.12.3** — see [CHANGELOG.md](CHANGELOG.md) for details.
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 Repository: <https://github.com/ufuqum/profil-nesting-rs>
 
 ### Table of contents
@@ -265,10 +277,14 @@ For the source layout, dependencies and differences from the C# version, see
   allowance and trim legend stay above the plan (they do not disappear when
   scrolling). Parts are drawn with dark borders (adjacent same-colored parts
   are clearly separated).
+<<<<<<< HEAD
 - CALCULATE/F5 runs the calculation in the background; the interface stays
   responsive, a "Calculating..." indicator appears, and it switches to the
   plan page when done (large projects — thousands of parts — can take a
   few seconds).
+=======
+- A short calculation indicator (spinner) appears when you click CALCULATE/F5.
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 
 #### Quotes and reporting
 - kg/m and Price/m → weight and cost report; automatic kg/m calculation

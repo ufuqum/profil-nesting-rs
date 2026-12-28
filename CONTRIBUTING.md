@@ -79,6 +79,7 @@ tartışılmalı.
 - Veri dosyaları, ayar klasörü ve rapor içerikleri C# sürümüyle aynıdır (bkz.
   yukarıdaki ".pnest / C# uyumluluğu").
 
+<<<<<<< HEAD
 ## Kod imzalama
 
 Şu an `.exe` imzasız (bkz. README'deki SmartScreen notu). Araştırdığım kadarıyla
@@ -90,6 +91,8 @@ Başvuru ve onay süreci depo sahibinin kendisi tarafından yapılmalı
 (<https://about.signpath.io/product/open-source>); burada yalnız seçeneği
 not ediyorum, başvuruyu kimse otomatik yapmıyor.
 
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 ## Değişiklik göndermeden önce
 
 1. `cargo test` tüm testleri geçmeli.
@@ -117,10 +120,19 @@ yeni bir kayıt açabilirsiniz. Mümkünse şunları ekleyin:
 `Cargo.toml`'daki `version` güncellenip commit edildikten sonra:
 
 ```bash
+<<<<<<< HEAD
 git tag v1.12.5
 git push origin v1.12.5
 ```
 
 Bu, `.github/workflows/release.yml` workflow'unu tetikler: Windows
 derlemesi otomatik yapılır ve `ProfilNesting-v1.12.5-windows-x64.zip`
+=======
+git tag v1.12.4
+git push origin v1.12.4
+```
+
+Bu, `.github/workflows/release.yml` workflow'unu tetikler: Windows
+derlemesi otomatik yapılır ve `ProfilNesting-v1.12.4-windows-x64.zip`
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
 olarak GitHub Releases'e yüklenir.
