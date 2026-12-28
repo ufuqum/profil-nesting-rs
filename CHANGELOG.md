@@ -7,10 +7,6 @@ izler.
 
 ## [Yayınlanmamış]
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 ## [1.12.4] - 2026-12-25
 
 ### Değiştirildi (performans)
@@ -34,11 +30,6 @@ izler.
   (açık kaynak projeleri için). Başvuru depo sahibinin kendisini gerektiriyor;
   ayrıntı [CONTRIBUTING.md](CONTRIBUTING.md)'de.
 
-<<<<<<< HEAD
-=======
-=======
->>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
->>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 ## [1.12.3] - 2026-12-22
 
 ### Değiştirildi (arayüz)

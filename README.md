@@ -55,7 +55,7 @@ Rust'ı elle kurmak için: <https://rustup.rs>. Kaynak yapısı, bağımlılıkl
 
 #### Parça Girişi ve Liste Yönetimi
 - **Tek satır giriş & canlı önizleme:** Yazdıkça alt satırda (`Eklenecek: P10 • 20x10 / 2 mm • 1300 mm × 5 adet`) önizleme güncellenir; geçersiz giriş kırmızı uyarılır.
-- **Otomatik adlandırma ve çift tıkla yükleme:** Boş adlar `P1`, `P2`, … olarak adlandırılır; satıra çift tıklayınca forma yüklenir.
+- **Otomatik adlandırma ve çift tıklamayla yükleme:** Boş adlar `P1`, `P2`, … olarak adlandırılır; satıra çift tıklanınca forma yüklenir.
 - **Arama, süzme ve toplu işlemler:** Ad veya profil cinsine göre süzme (toplamlar tüm listeyi gösterir), toplu giriş (`Ad Boy Adet` / `Boy x Adet` / sekmeli satır), yapıştırma, birleştirme, sıralama, toplu düzenleme, çoğaltma (`Ctrl+D`) ve set çarpanı.
 - **Klavye ve tablo ergonomisi:** Odak metin kutusunda değilken `Delete` ile silme, `Ctrl+Z` / `Ctrl+Y` geri al/yinele, son eklenen satır vurgusu ve otomatik kaydırma, sürüklenebilir sütun genişlikleri, hatalı satır vurgusu.
 
@@ -139,7 +139,7 @@ Manual Rust installation: <https://rustup.rs>. See [CONTRIBUTING.md](CONTRIBUTIN
 
 #### Part Entry and List Management
 - **Single-row input & live preview:** Updates below (`To add: P10 • 20x10 / 2 mm • 1300 mm × 5 pcs`) as you type and flags invalid entries in red.
-- **Auto-naming & double-click load:** Empty names get `P1`, `P2`, …; double-clicking a row loads it into the form.
+- **Auto-naming & double-click loading:** Empty names get `P1`, `P2`, …; double-clicking a row loads it into the form.
 - **Search, filter & bulk ops:** Filter by name or profile type (totals always reflect the full list), bulk entry (`Name Length Qty` / `Length x Qty` / tab-delimited), paste, merge, sort, bulk edit, duplicate (`Ctrl+D`), and set multiplier.
 - **Keyboard & table UX:** `Delete` removal when no input is focused, `Ctrl+Z` / `Ctrl+Y` undo/redo, last-added highlight and auto-scroll, resizable columns, and invalid-row highlighting.
 
