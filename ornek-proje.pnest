@@ -1,0 +1,117 @@
+{
+  "Parts": [
+    {
+      "Name": "Kolon A1",
+      "ProfileType": "20x10",
+      "Thickness": 1.5,
+      "Length": 1200,
+      "Qty": 4
+    },
+    {
+      "Name": "Kolon A2",
+      "ProfileType": "20x10",
+      "Thickness": 1.5,
+      "Length": 850,
+      "Qty": 6
+    },
+    {
+      "Name": "Kiriş B1",
+      "ProfileType": "40x40",
+      "Thickness": 3,
+      "Length": 2400,
+      "Qty": 3
+    },
+    {
+      "Name": "Kiriş B2",
+      "ProfileType": "40x40",
+      "Thickness": 3,
+      "Length": 1800,
+      "Qty": 4
+    },
+    {
+      "Name": "Dikme C1",
+      "ProfileType": "100x100",
+      "Thickness": 3,
+      "Length": 3100,
+      "Qty": 2
+    }
+  ],
+  "Stocks": [
+    {
+      "ProfileType": "20x10",
+      "Thickness": 1.5,
+      "StockLength": 6000,
+      "ExtraLengths": "6500;12000",
+      "KgPerMeter": 1.27,
+      "PricePerMeter": 95.5,
+      "Kerf": 0
+    },
+    {
+      "ProfileType": "40x40",
+      "Thickness": 3,
+      "StockLength": 6000,
+      "ExtraLengths": "",
+      "KgPerMeter": 3.6,
+      "PricePerMeter": 210,
+      "Kerf": 0
+    },
+    {
+      "ProfileType": "100x100",
+      "Thickness": 3,
+      "StockLength": 6000,
+      "ExtraLengths": "",
+      "KgPerMeter": 9.2,
+      "PricePerMeter": 480,
+      "Kerf": 0
+    }
+  ],
+  "Offcuts": [
+    {
+      "ProfileType": "20x10",
+      "Thickness": 1.5,
+      "Length": 1450,
+      "Qty": 2
+    }
+  ],
+  "Report": {
+    "Company": "",
+    "CompanyAddress": "",
+    "CompanyPhone": "",
+    "CompanyEmail": "",
+    "JobNo": "İş-2026-001",
+    "Customer": "Örnek Müşteri Ltd.",
+    "CustomerPhone": "",
+    "CustomerEmail": "",
+    "PreparedBy": "",
+    "Note": "",
+    "LogoPath": ""
+  },
+  "Quote": {
+    "QuoteNo": "",
+    "ValidDays": 15,
+    "Delivery": "2-3 hafta",
+    "Payment": "Siparişte %50 peşin, kalan tutar teslimatta ödenir.",
+    "Note": "Fiyatlara KDV dahil değildir. Kesim ölçüleri müşteri tarafından verilen liste / çizime göre yapılır. Teslim süresi sipariş onayından itibaren başlar.",
+    "Currency": "TL",
+    "Supplier": 0,
+    "Basis": 0,
+    "MaterialMarkupPct": 10,
+    "Method": 0,
+    "CutMode": 0,
+    "CutUnitPrice": 5,
+    "LaserUnitPrice": 0,
+    "MinCutCharge": 100,
+    "DiscountPct": 0,
+    "VatPct": 20,
+    "Withholding": ""
+  },
+  "Settings": {
+    "Kerf": 3,
+    "TrimStart": 0,
+    "TrimEnd": 0,
+    "DefaultStockLength": 6000,
+    "Multiplier": 1,
+    "Optimize": true,
+    "MinOffcut": 300
+  }
+}

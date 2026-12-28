@@ -1,0 +1,5 @@
+# Metin dosyalarini depoda LF olarak normallestir.
+* text=auto
+
+# Windows batch dosyalari her zaman CRLF olarak cikar (cmd goto/etiket uyumlulugu).
+*.bat text eol=crlf
