@@ -70,6 +70,10 @@ pub fn set_zoom(z: f32) {
     }
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 /// Son görülen sürüm ("Yenilikler" penceresinin tekrar tekrar çıkmaması için).
 static LAST_SEEN_VERSION: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 
@@ -87,6 +91,11 @@ pub fn set_last_seen_version(v: &str) {
     save_prefs();
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 /// İngilizce arayüz etkin mi?
 pub fn is_en() -> bool {
     LANG.load(Ordering::Relaxed) == 1
@@ -158,21 +167,42 @@ pub fn load_prefs() {
             if v.get("dark").and_then(|x| x.as_bool()) == Some(true) {
                 DARK.store(1, Ordering::Relaxed);
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
             if let Some(lv) = v.get("last_version").and_then(|x| x.as_str()) {
                 if let Ok(mut g) = LAST_SEEN_VERSION.lock() {
                     *g = lv.to_string();
                 }
             }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         }
     }
 }
 
+<<<<<<< HEAD
 /// Dil, yakınlaştırma, tema ve "son görülen sürüm" tercihini settings.json'a yazar.
+=======
+<<<<<<< HEAD
+/// Dil, yakınlaştırma, tema ve "son görülen sürüm" tercihini settings.json'a yazar.
+=======
+/// Dil, yakınlaştırma ve tema tercihini settings.json'a yazar.
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 pub fn save_prefs() {
     if let Some(p) = prefs_path() {
         if let Some(dir) = p.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         // Sürüm dizgesi her zaman basit semver (rakam/nokta); yine de JSON'u
         // bozabilecek bir karakter varsa (teorik) alanı tamamen atlıyoruz.
         let lv = last_seen_version();
@@ -183,6 +213,13 @@ pub fn save_prefs() {
         };
         let json = format!(
             "{{\"lang\":\"{}\",\"zoom\":{:.3},\"dark\":{}{lv_field}}}",
+<<<<<<< HEAD
+=======
+=======
+        let json = format!(
+            "{{\"lang\":\"{}\",\"zoom\":{:.3},\"dark\":{}}}",
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
             if is_en() { "en" } else { "tr" },
             zoom(),
             dark_mode()

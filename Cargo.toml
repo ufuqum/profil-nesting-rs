@@ -1,6 +1,14 @@
 [package]
 name = "profil-nesting"
+<<<<<<< HEAD
 version = "1.12.4"
+=======
+<<<<<<< HEAD
+version = "1.12.4"
+=======
+version = "1.12.3"
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 edition = "2021"
 description = "Profil Nesting - Kesim Planı (Rust / egui)"
 default-run = "ProfilNesting"

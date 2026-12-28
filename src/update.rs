@@ -179,7 +179,14 @@ pub fn apply_update_and_restart(new_exe: &Path) -> Result<(), String> {
              setlocal\r\n\
              set \"OLD={current_s}\"\r\n\
              set \"NEW={new_s}\"\r\n\
+<<<<<<< HEAD
              copy /y \"%OLD%\" \"%OLD%.bak\" >nul 2>&1\r\n\
+=======
+<<<<<<< HEAD
+             copy /y \"%OLD%\" \"%OLD%.bak\" >nul 2>&1\r\n\
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
              set count=0\r\n\
              :retry\r\n\
              set /a count+=1\r\n\

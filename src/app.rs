@@ -153,10 +153,22 @@ pub struct App {
     pub exit_requested: bool,
     /// Parça listesi arama kutusu (yalnız görünümü süzer; `parts`'ı değiştirmez).
     pub parts_filter: String,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     /// true iken `tick()`'teki `poll_calc` arka plan hesaplamasının
     /// sonucunu bekliyor demektir (bkz. `request_calculate`).
     pub calc_running: bool,
     calc_job_rx: Option<std::sync::mpsc::Receiver<(Vec<GroupResultRaw>, usize, bool, bool)>>,
+<<<<<<< HEAD
+=======
+=======
+    /// true ise bir sonraki karede `tick()` gerçek hesaplamayı yapar; bu
+    /// karede arayüz bir dönen gösterge çizebilir (bkz. `tick()`).
+    pub calc_pending: bool,
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 
     // ---- parça girişi
     pub entry_name: String,
@@ -248,6 +260,10 @@ fn safe_file_name(s: &str) -> String {
         .collect()
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 /// CHANGELOG.md'den `version` için olan bölümü (başlık hariç, bir sonraki
 /// "## [" başlığına kadar) çıkarır; dosya derlemeye `include_str!` ile
 /// gömülüdür (çalışma anında diskten okunmaz, dosya sistemine bağımlı değil).
@@ -268,6 +284,11 @@ fn extract_changelog_section(changelog: &str, version: &str) -> Option<String> {
     if section.is_empty() { None } else { Some(section.to_string()) }
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 impl App {
     pub fn new() -> Self {
         crate::i18n::load_prefs();
@@ -301,8 +322,17 @@ impl App {
             plan_filter: 0,
             exit_requested: false,
             parts_filter: String::new(),
+<<<<<<< HEAD
             calc_running: false,
             calc_job_rx: None,
+=======
+<<<<<<< HEAD
+            calc_running: false,
+            calc_job_rx: None,
+=======
+            calc_pending: false,
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
             entry_name: String::new(),
             entry_type: TYPE_PRESETS[0].to_string(),
             entry_thick: 2.0,
@@ -339,6 +369,10 @@ impl App {
         app.snap_current = app.snapshot();
         app.load_sample();
         app.dirty = false;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 
         // "Yenilikler" penceresi: bir önceki çalıştırmada görülen sürüm
         // (settings.json'daki last_version) şimdikinden farklıysa ve BOŞ
@@ -360,6 +394,11 @@ impl App {
         }
         crate::i18n::set_last_seen_version(crate::update::CURRENT_VERSION);
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         app
     }
 
@@ -931,10 +970,20 @@ impl App {
     }
 
     // ------------------------------------------------------------ hesap
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     /// `calculate`/`request_calculate` ortak ilk adımı: geçerli parçaları
     /// süzer, üretim adedi çarpanını uygular, kesim ayarlarını klonlar.
     /// Hesaplanacak parça yoksa uyarı gösterip `None` döner.
     fn build_calc_job(&mut self) -> Option<(Vec<PartItem>, Vec<StockSetting>, NestSettings, usize)> {
+<<<<<<< HEAD
+=======
+=======
+    pub fn calculate(&mut self, show_plan: bool, quiet: bool) -> bool {
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         let valid: Vec<PartItem> = self.parts.iter().filter(|p| p.is_valid()).cloned().collect();
         let bad = self.parts.len() - valid.len();
         if valid.is_empty() {
@@ -942,7 +991,15 @@ impl App {
                 title: crate::i18n::t("Uyarı").into(),
                 msg: crate::i18n::t("Hesaplanacak parça yok. Profil cinsi, kalınlık, boy ve adet değerlerini kontrol edin.").into(),
             };
+<<<<<<< HEAD
             return None;
+=======
+<<<<<<< HEAD
+            return None;
+=======
+            return false;
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         }
         self.sync_stocks();
         let mut s = self.settings.clone();
@@ -958,6 +1015,10 @@ impl App {
                 q
             })
             .collect();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         Some((calc_parts, self.stocks.clone(), s, bad))
     }
 
@@ -965,6 +1026,12 @@ impl App {
     /// uygulanmış duruma (sonuçlar, durum metni, sayfa geçişi, uyarılar) çevirir.
     fn apply_calc_result(&mut self, results: Vec<GroupResultRaw>, bad: usize, show_plan: bool, quiet: bool) {
         self.results = results;
+<<<<<<< HEAD
+=======
+=======
+        self.results = engine::run(&calc_parts, &self.stocks, &s);
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         self.plan_filter = 0;
 
         let bars: usize = self.results.iter().map(|r| r.bar_count()).sum();
@@ -977,9 +1044,19 @@ impl App {
         if rej > 0 {
             notes.push(crate::tfmt!("UYARI: {rej} parça stok boyuna sığmadı!", "WARNING: {rej} parts do not fit any stock length!"));
         }
+<<<<<<< HEAD
         self.set_status(crate::tfmt!(
             "{} grup, toplam {} Boy Profil.{}",
             "{} groups, {} stock bars in total.{}",
+=======
+<<<<<<< HEAD
+        self.set_status(crate::tfmt!(
+            "{} grup, toplam {} Boy Profil.{}",
+            "{} groups, {} stock bars in total.{}",
+=======
+        self.set_status(            crate::tfmt!("{} grup, toplam {} Boy Profil.{}", "{} groups, {} stock bars in total.{}",
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
             self.results.len(),
             bars,
             if notes.is_empty() { String::new() } else { format!("  {}", notes.join("  •  ")) }
@@ -1001,13 +1078,27 @@ impl App {
             names.truncate(8);
             self.modal = Modal::Info {
                 title: crate::i18n::t("Uyarı").into(),
+<<<<<<< HEAD
                 msg: crate::tfmt!(
                     "{rej} parça en uzun stok boyundan uzun olduğu için yerleştirilemedi:\n\n{}\n\nStok boyunu (veya Ek Boylar'ı) artırın ya da parça boyunu düzeltin.",
                     "{rej} parts could not be placed because they exceed the longest stock length:\n\n{}\n\nIncrease the stock length (or Extra lengths) or fix the part lengths.",
+=======
+<<<<<<< HEAD
+                msg: crate::tfmt!(
+                    "{rej} parça en uzun stok boyundan uzun olduğu için yerleştirilemedi:\n\n{}\n\nStok boyunu (veya Ek Boylar'ı) artırın ya da parça boyunu düzeltin.",
+                    "{rej} parts could not be placed because they exceed the longest stock length:\n\n{}\n\nIncrease the stock length (or Extra lengths) or fix the part lengths.",
+=======
+                msg:                     crate::tfmt!("{rej} parça en uzun stok boyundan uzun olduğu için yerleştirilemedi:\n\n{}\n\nStok boyunu (veya Ek Boylar'ı) artırın ya da parça boyunu düzeltin.", "{rej} parts could not be placed because they exceed the longest stock length:\n\n{}\n\nIncrease the stock length (or Extra lengths) or fix the part lengths.",
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
                     names.join("\n")
                 ),
             };
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     }
 
     /// Senkron hesaplama — dışa aktarım akışları (`export_*_dialog`) bunu
@@ -1064,6 +1155,14 @@ impl App {
         }
     }
 
+<<<<<<< HEAD
+=======
+=======
+        true
+    }
+
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     // ------------------------------------------------------------ proje dosyası
     fn collect_project(&self) -> ProjectData {
         ProjectData {
@@ -1772,7 +1871,26 @@ impl App {
     }
 
     pub fn tick(&mut self, ctx: &egui::Context) {
+<<<<<<< HEAD
         self.poll_calc();
+=======
+<<<<<<< HEAD
+        self.poll_calc();
+=======
+        // Bir kare önce "HESAPLA"/F5 tıklandıysa: gerçek hesaplamayı şimdi
+        // yap. Böylece tıklamanın olduğu karede önce bir dönen gösterge
+        // (spinner) çizilir, hesaplama bu karede donup sonucu getirir.
+        // Gerçek arka-plan thread'ine taşımadık: PDF/Excel/PNG dışa aktarım
+        // akışları hesaplamanın hemen ardından senkron olarak sonucu
+        // kullanıyor (bkz. export_*_dialog) ve zaten engelleyici bir
+        // dosya kaydetme penceresi açıyor; bu yüzden gerçek thread'leme
+        // oradaki ~10 akışın da yeniden yazılmasını gerektirir.
+        if self.calc_pending {
+            self.calc_pending = false;
+            self.calculate(true, false);
+        }
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
         // anlık görüntü zamanlayıcısı (600 ms)
         if let Some(t) = self.pending_snap {
             if t.elapsed().as_millis() >= 600 {
@@ -1841,6 +1959,10 @@ mod tests {
     use super::*;
 
     #[test]
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     fn test_extract_changelog_section() {
         let sample = "# Değişiklik Günlüğü\n\n\
                        ## [Yayınlanmamış]\n\n\
@@ -1857,6 +1979,11 @@ mod tests {
     }
 
     #[test]
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     fn test_parse_len_text_plain() {
         // yalnız sayı — adet/ad override yok
         assert_eq!(App::parse_len_text("1200"), Some((1200.0, None, None)));

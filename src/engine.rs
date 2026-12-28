@@ -316,6 +316,10 @@ mod tests {
         let res = run(&parts, &[], &NestSettings::default());
         assert_eq!(res[0].piece_count(), 3);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 
     /// Gerçekçi büyük bir proje: 20 profil cinsi × her birinde 30 farklı boy
     /// satırı = 600 satır, adetlerle birlikte binlerce parça. Hem motorun bu
@@ -370,4 +374,9 @@ mod tests {
             "her parça ya yerleştirilmeli ya da reddedilenler listesinde olmalı, kaybolan olmamalı"
         );
     }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
 }

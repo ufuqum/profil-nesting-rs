@@ -44,7 +44,15 @@ pub fn update(app: &mut App, ui: &mut egui::Ui) {
         )
     });
     if f5 {
+<<<<<<< HEAD
         app.request_calculate(true, false);
+=======
+<<<<<<< HEAD
+        app.request_calculate(true, false);
+=======
+        app.calc_pending = true;
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     }
     if ctrl_s {
         app.save_project();
@@ -1076,12 +1084,26 @@ fn top_bar(ui: &mut egui::Ui, app: &mut App) {
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_space(16.0);
             if btn_success(ui, crate::i18n::t("HESAPLA")).clicked() {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
                 app.request_calculate(true, false);
             }
             if app.calc_running {
                 ui.add_space(4.0);
                 ui.add(egui::Spinner::new().color(theme::ACCENT()).size(16.0));
                 ui.label(RichText::new(crate::i18n::t("Hesaplanıyor...")).size(11.5).color(theme::MUTED()));
+<<<<<<< HEAD
+=======
+=======
+                app.calc_pending = true;
+            }
+            if app.calc_pending {
+                ui.add_space(4.0);
+                ui.add(egui::Spinner::new().color(theme::ACCENT()).size(16.0));
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
             }
             if !narrow && btn_primary(ui, crate::i18n::t("PDF Kaydet")).clicked() {
                 app.export_pdf_dialog();

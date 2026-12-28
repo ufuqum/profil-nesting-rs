@@ -488,7 +488,14 @@ pub static DICT: &[(&str, &str)] = &[
     ("İndirilemedi", "Download failed"),
     ("Güncelleme uygulanamadı", "Could not apply update"),
     ("Güncelleme indirildi, kurulmaya hazır.", "Update downloaded, ready to install."),
+<<<<<<< HEAD
     ("Hesaplanıyor...", "Calculating..."),
+=======
+<<<<<<< HEAD
+    ("Hesaplanıyor...", "Calculating..."),
+=======
+>>>>>>> b5f143dcaa7b1014cf83a3b59f9573df8b9f72db
+>>>>>>> c440ad791cd7577bf64611c8d91bf5672faf4d2d
     ("Beklenmeyen indirme adresi.", "Unexpected download address."),
     ("Bu platformda uygulama içinden otomatik güncelleme desteklenmiyor.", "In-app automatic updating is not supported on this platform."),
     ("Bu sürüm için indirilebilir bir Windows paketi bulunamadı.", "No downloadable Windows package was found for this version."),
